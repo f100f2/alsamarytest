@@ -10,6 +10,13 @@
 <meta name="theme-color" content="#0e0c0a">
 <title>شجرة العائلة</title>
 <script>
+// ═══ V70: فصل بيانات المتصفح بين الموقع الأصلي والنسخة التجريبية ═══
+// الموقع الأصلي: ''  —  النسخة التجريبية: 'test:' (حتى لا تختلط الإعدادات والشعار والدخول المحفوظ على نفس النطاق)
+window.LS_NS='test:';
+(function(n){if(!n)return;try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+  S.getItem=function(k){return g.call(this,n+k);};S.setItem=function(k,v){return s.call(this,n+k,v);};S.removeItem=function(k){return r.call(this,n+k);};}catch(e){}})(window.LS_NS);
+</script>
+<script>
 /* منع وميض الوضع الخاطئ قبل تحميل الأنماط */
 try{if(localStorage.getItem('familyThemeMode')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}
 /* أيقونة الشاشة الرئيسية من آخر زيارة — متاحة فوراً لآيفون */
@@ -617,6 +624,7 @@ img{-webkit-user-drag:none}
 .about-block{background:var(--white);border:1px solid var(--sand3);border-radius:var(--r);padding:1.4rem;box-shadow:var(--shadow);font-size:clamp(1rem,.95rem + .25vw,1.08rem);line-height:2;color:var(--ink2);position:relative;overflow:hidden}
 .about-block::before{content:'';position:absolute;top:0;right:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--gold),transparent);box-shadow:var(--glow)}
 /* V59: نسب الأسرة — بدون بطاقة، في المنتصف، بخط العناوين وأكبر من خط النبذة */
+.test-ribbon{position:fixed;top:calc(env(safe-area-inset-top,0px) + 60px);left:10px;z-index:9000;background:#c0392b;color:#fff;font-size:.68rem;font-weight:800;padding:.22rem .6rem;border-radius:999px;pointer-events:none;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .ftree{display:flex;flex-direction:column;align-items:center;gap:.8rem;text-align:center}
 .ftree-img{display:block;max-width:min(260px,70vw);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s var(--spring)}
 a.ftree-img:hover{transform:translateY(-3px)}
@@ -1052,7 +1060,7 @@ input:focus,select:focus,textarea:focus,button:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V69 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V71 · شجرة العائلة</div>
 </div>
 
 <!-- ═══ MODALS ═══ -->
@@ -1282,6 +1290,7 @@ input:focus,select:focus,textarea:focus,button:focus{outline:none}
       <button class="btn btn-primary" style="width:100%" onclick="doPhoneLogin()">دخول</button>
       <button class="btn btn-ghost" style="width:100%;font-size:.85rem;color:var(--gold)" onclick="closeOv('ov-phone-login');openRegisterRequest()">📝 طلب تسجيل</button>
     </div>
+    <div style="text-align:center;margin-top:.35rem"><button type="button" class="btn btn-ghost btn-sm" style="font-size:.72rem;color:var(--ink3)" onclick="adminEmailLogin()">🔐 دخول المدير بالبريد الإلكتروني</button></div>
   </div>
 </div>
 
@@ -1811,10 +1820,14 @@ const firebaseConfig={
 };
 // ── المدير: بريد حساب المدير في Firebase Authentication (يمكن إضافة أكثر من بريد) ──
 // ⚠️ يجب أن تطابق هذه القائمة القائمة الموجودة في ملف firestore.rules
+// V70: شارة «نسخة تجريبية» تظهر تلقائياً عندما LS_NS غير فارغ
+if(window.LS_NS)document.addEventListener('DOMContentLoaded',function(){
+  const b=document.createElement('div');b.className='test-ribbon';b.textContent='🧪 نسخة تجريبية';document.body.appendChild(b);
+});
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V69';
+const APP_VERSION='V71';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -4571,7 +4584,7 @@ function initA2HS(){
 function applySettings(){
   applyTopLogo();
   try{updateAppIcons();}catch(e){console.warn('appIcons:',e);}
-  document.title=siteSettings.siteName||'شجرة العائلة';
+  document.title=(window.LS_NS?'🧪 ':'')+(siteSettings.siteName||'شجرة العائلة');
   const footer=byId('drawer-footer');
   if(footer)footer.textContent=APP_VERSION+' · '+(siteSettings.siteName||'شجرة العائلة');
   applySettingsRest();
@@ -5971,7 +5984,15 @@ window.phoneLogout=function(){
   setTimeout(function(){const lp=byId('login-phone');if(lp)lp.value='';openOv('ov-phone-login');},500);
 };
 
+// V71: دخول المدير بالبريد من شاشة الترحيب (مهم لموقع جديد بلا أرقام جوال بعد)
+window.adminEmailLogin=function(){
+  closeOv('ov-phone-login');
+  openLogin();
+  _emailLogin=true;renderLoginWho();
+  setTimeout(function(){const e=byId('adm-email');if(e)e.focus();},250);
+};
 function checkPhoneLogin(){
+  if(isAdmin||isEditor)return; // داخل مسبقاً بالبريد
   const stored=localStorage.getItem('familyPhoneLogin');
   if(stored){
     loggedInMemberId=stored;
@@ -7870,6 +7891,7 @@ function renderPermIndexStatus(){
 function setRole(role,root){
   isAdmin=role==='admin';
   isEditor=role==='editor';
+  if(isAdmin||isEditor)closeOv('ov-phone-login');
   editorRootId=isEditor?root:null;
   if(!isEditor)editorProfile=null;
   if(!role){myProfile=null;myDemoAccount=null;}
