@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V72 «الأرشيف»
+   شجرة العائلة — V74 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -939,6 +939,26 @@ input:focus,select:focus,textarea:focus{outline:none}
 .tree-legend .lg-leaf{width:18px;height:11px;border-radius:0 100% 0 100%;background:#43a052;border-color:#2f8a45!important}
 .tree-legend .lg-leaf.dead{background:#9aa38f;border-color:#7e8a74!important}
 @media(min-width:700px){#page-itree{max-width:1180px}#itree-wrap{height:calc(100vh - 270px);min-height:540px}}
+/* ══ V73: شريط الأجيال + إضاءة السلالة ══ */
+#itree-gens{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;display:flex;align-items:center;gap:.45rem;background:var(--glass);border:1px solid var(--glass-brd);border-radius:16px;padding:.3rem .45rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);z-index:3}
+#itree-gens .ig-lbl{font-size:.72rem;font-weight:800;color:var(--gold);white-space:nowrap;padding-inline:.35rem .15rem}
+#itree-gens .ig-row{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;direction:rtl;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#itree-gens .ig-row::-webkit-scrollbar{display:none}
+#itree-gens button{flex:0 0 auto;min-width:42px;height:44px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink3);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,transform .15s}
+#itree-gens button:active{transform:scale(.93)}
+#itree-gens button b{font-size:.98rem;font-weight:800}
+#itree-gens button small{font-size:.58rem;opacity:.75;margin-top:3px;font-weight:600}
+#itree-gens button.in{color:var(--ink);background:color-mix(in srgb,var(--gold) 13%,transparent)}
+#itree-gens button.on{background:linear-gradient(140deg,var(--gold2),var(--gold));color:var(--on-gold,#1a1208);box-shadow:var(--glow)}
+#itree-lin{position:absolute;bottom:4.7rem;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:.5rem;background:var(--glass);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--ink);font-size:.78rem;font-weight:700;padding:.3rem .3rem .3rem .9rem;padding-inline:.85rem .3rem;border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow);z-index:3;max-width:calc(100% - 1.4rem);white-space:nowrap}
+#itree-lin.on{display:flex;animation:linIn .35s var(--spring,ease) both}
+#itree-lin #itree-lin-txt{overflow:hidden;text-overflow:ellipsis}
+#itree-lin .il-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);flex-shrink:0}
+#itree-lin button{width:28px;height:28px;border-radius:50%;border:none;background:var(--surface2);color:var(--ink2);cursor:pointer;flex-shrink:0;font-size:.8rem}
+@keyframes linIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+#itree-hint{bottom:4.7rem}
+@media(max-width:1099px){#itree-wrap{height:calc(100dvh - 385px);min-height:400px}}
+@media(max-width:520px){#itree-gens{left:.45rem;right:.45rem;padding:.25rem .3rem;gap:.2rem}#itree-gens .ig-lbl{display:none}#itree-gens .ig-row{gap:.15rem}#itree-gens button{flex:1 0 29px;min-width:29px;height:42px;border-radius:10px}#itree-gens button b{font-size:.9rem}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -1203,7 +1223,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V72 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V74 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1226,7 +1246,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V72'); } catch (e) { f.setAttribute('data-v', 'V72'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V74'); } catch (e) { f.setAttribute('data-v', 'V74'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -1991,7 +2011,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V72';
+const APP_VERSION='V74';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2094,18 +2114,37 @@ async function init(){
 
   // وضع Firebase
   try{
-    const fbApp=firebase.initializeApp(firebaseConfig);
-    const fsdb=fbApp.firestore();
+    let fbApp=firebase.initializeApp(firebaseConfig);
+    let fsdb=fbApp.firestore();
     db=fsdb;
-    // تخزين محلي للعمل السريع وبدون اتصال (آمن إذا فشل)
-    try{await fsdb.enablePersistence({synchronizeTabs:true});}catch(e){}
+    // V73.1: مهلة زمنية — التخزين المحلي (IndexedDB) قد يتعطل في بعض المتصفحات (خاصة Safari على الجوال)
+    // فيبقى الموقع على «جاري التحميل…» للأبد. عند تجاوز المهلة نتصل مباشرة بدون تخزين محلي.
+    const _wait=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+    let _direct=false;
+    const _goDirect=()=>{
+      if(_direct)return;_direct=true;
+      console.warn('Firestore: switching to direct connection (no offline cache)');
+      fbApp=firebase.initializeApp(firebaseConfig,'direct');
+      fsdb=fbApp.firestore();db=fsdb;
+    };
+    // تخزين محلي للعمل السريع وبدون اتصال (آمن إذا فشل أو تأخر)
+    try{await _wait(fsdb.enablePersistence({synchronizeTabs:true}),4000);}
+    catch(e){if(e&&e.message==='timeout')_goDirect();}
 
-    const[ms,es,ns,ps]=await Promise.all([
+    const _fetchAll=()=>Promise.all([
       fsdb.collection('members').get(),
       fsdb.collection('events').get(),
       fsdb.collection('news').get(),
       fsdb.collection('photos').get()
     ]);
+    let _res;
+    try{_res=await _wait(_fetchAll(),12000);}
+    catch(e){
+      if(_direct)throw e;
+      _goDirect();
+      _res=await _wait(_fetchAll(),20000);
+    }
+    const[ms,es,ns,ps]=_res;
     members=normMembers(ms.docs.map(d=>({id:d.id,...d.data()})));
     events =es.docs.map(d=>({id:d.id,...d.data()}));
     news   =ns.docs.map(d=>({id:d.id,...d.data()}));
@@ -2138,6 +2177,14 @@ async function init(){
   try{window.Capacitor?.Plugins?.SplashScreen?.hide();}catch(e){}
 }
 function hideLoader(){setTimeout(()=>byId('loader').classList.add('out'),400);}
+// V73.1: حماية أخيرة — لا يبقى الموقع على شاشة التحميل أكثر من 25 ثانية مهما حدث
+setTimeout(function(){
+  var ld=document.getElementById('loader');
+  if(ld&&!ld.classList.contains('out')){
+    ld.classList.add('out');
+    try{toast('تأخر تحميل البيانات — تحقق من الاتصال ثم حدّث الصفحة',true);}catch(e){}
+  }
+},25000);
 
 function loadDemo(){
   members=[
@@ -8590,7 +8637,7 @@ if(document.readyState==='loading'){
 </script>
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  V72: الشجرة التفاعلية — شجرة واقعية للعائلة
+//  V73: الشجرة التفاعلية — شجرة واقعية للعائلة
 //  الجذع = الجد الأكبر · أغصان كبيرة لأبنائه، وكل من له أبناء غصن أصغر يحمل اسمه
 //  الأوراق الخضراء = من ليس له أبناء (الاسم داخل الورقة) · الضغط على أي اسم يفتح معلومات العضو
 //  التاج على شكل قبة: لكل عائلة جهة من التاج بقدر أفرادها، والأبناء والأوراق حول أبيهم مباشرة
@@ -8606,6 +8653,7 @@ if(document.readyState==='loading'){
     R: 1000, D: 1, leaves: 0,
     grow: 1, grown: false, built: false, dirty: true,
     hl: null, hlT: 0, labels: [], pal: null, font: 'Tajawal, sans-serif',
+    gen: null, lit: null, litT: 0, sel: null,
     raf: 0, tw: null
   };
   W.IT = IT;
@@ -8616,7 +8664,7 @@ if(document.readyState==='loading'){
   var GAP = 4;           // أقل مسافة بين اسمين
   var PHI = 2.6;         // اتساع قبة التاج (راديان)
   var STUB = 14;         // أقصر ساق
-  var LAYOUT_VER = 'v72-1';
+  var LAYOUT_VER = 'v73-7';
   var PROBE = 'عبدالرحمن محمد';
   // البحث عن المكان: الأوراق تنتشر حول أبيها، والأغصان تميل لجهة عائلتها من التاج
   var K = { LPH: 1.7, IPH: 1.3, LNA: 15, INA: 11, KAL: 0.3, KAI: 1.0, KF: 0.15, LDOWN: 0.45, IDOWN: 0.1, FHI: 0.35, IW: 0.6 };
@@ -8645,11 +8693,11 @@ if(document.readyState==='loading'){
     return false;
   };
   Grid.prototype.add = function (o) { var m = this.m; this.each(o, function (k) { (m[k] = m[k] || []).push(o); return false; }); };
-  Grid.prototype.hit = function (o, gap) {
+  Grid.prototype.hit = function (o, gap, skip) {
     var m = this.m, st = ++this.st;
     return this.each(o, function (k) {
       var a = m[k]; if (!a) return false;
-      for (var i = 0; i < a.length; i++) { var q = a[i]; if (q._st === st) continue; q._st = st; if (segDist(o.s, q.s) < o.r + q.r + gap) return true; }
+      for (var i = 0; i < a.length; i++) { var q = a[i]; if (q._st === st) continue; q._st = st; if (skip && skip(q)) continue; if (segDist(o.s, q.s) < o.r + q.r + gap) return true; }
       return false;
     });
   };
@@ -8712,7 +8760,7 @@ if(document.readyState==='loading'){
       sig.push(n.id + ':' + Math.round(n.tw) + ':' + n.ch.map(function (c) { return c.id; }).join(','));
     })(top);
     IT.D = Math.max(1, maxD); IT.leaves = top.nl;
-    // الترتيب مكلف قليلاً مع العائلات الكبيرة: نحفظ آخر ثلاثة ونعيد استخدامها ما لم تتغير البيانات
+    // الترتيب مكلف قليلاً مع العائلات الكبيرة: نحفظ آخر ترتيب ونعيد استخدامه ما لم تتغير البيانات
     var key = String(hash(sig.join('|'))) + ':' + IT.nodes.length, cached = null, hitC = null;
     try { cached = JSON.parse(localStorage.getItem('itreeLayout') || 'null'); } catch (e) {}
     if (!cached || !Array.isArray(cached.list)) cached = { list: [] };
@@ -8724,13 +8772,13 @@ if(document.readyState==='loading'){
       layout(top);
       IT.layoutMs = Math.round(performance.now() - t0);
       var lst = cached.list.filter(function (e) { return e.k !== key; }); lst.unshift({ k: key, d: saveCache() });
-      try { localStorage.setItem('itreeLayout', JSON.stringify({ list: lst.slice(0, 3) })); } catch (e) { try { localStorage.setItem('itreeLayout', JSON.stringify({ list: lst.slice(0, 1) })); } catch (e2) {} }
+      try { localStorage.removeItem('itreeLayout'); localStorage.setItem('itreeLayout', JSON.stringify({ list: lst.slice(0, 1) })); } catch (e) {}
     }
     finish();
   }
   function saveCache() {
     var d = {};
-    IT.nodes.forEach(function (n) { if (n.parent && n.ux != null) d[n.id] = [+n.x0.toFixed(1), +n.y0.toFixed(1), +n.ux.toFixed(4), +n.uy.toFixed(4)]; });
+    IT.nodes.forEach(function (n) { if (n.parent && n.ux != null) d[n.id] = [Math.round(n.x0 * 10) / 10, Math.round(n.y0 * 10) / 10, +n.ux.toFixed(3), +n.uy.toFixed(3)].concat(n.leaf ? [Math.round((n.ax || 0) * 10) / 10, Math.round((n.ay || 0) * 10) / 10, +n.sc.toFixed(3)] : []); });
     return d;
   }
   function applyCache(d) {
@@ -8738,6 +8786,7 @@ if(document.readyState==='loading'){
       var n = IT.nodes[i]; if (!n.parent) continue;
       var r = d[n.id]; if (!r) return false;
       n.x0 = r[0]; n.y0 = r[1]; n.ux = r[2]; n.uy = r[3];
+      if (n.leaf) { if (r.length < 7) return false; n.ax = r[4]; n.ay = r[5]; n.sc = r[6]; n.lw = LW * n.sc; n.fs = WF * n.sc; n.ll = (n.tw + LEAF_X) * n.sc; }
     }
     return true;
   }
@@ -8754,8 +8803,24 @@ if(document.readyState==='loading'){
     root.x0 = 0; root.y0 = 0; root.ux = 0; root.uy = -1;
     grid.add({ s: [0, 0, 0, 100000], r: root.w * 0.75 });   // الجذع
     function polar(x, y) { return Math.atan2(x, -y); }
+    function branchSegs(n, c, px, py, ux, uy) {   // نفس منحنى الرسم في finish
+      var sx = px - ux * c.pill, sy = py - uy * c.pill, dx = sx - n.x0, dy = sy - n.y0, d = Math.hypot(dx, dy), k1 = d * 0.42, k2 = d * 0.38;
+      var bz = [n.x0, n.y0, n.x0 + n.ux * k1, n.y0 + n.uy * k1, sx - ux * k2, sy - uy * k2, sx, sy], out = [], N = Math.max(2, Math.min(10, Math.round(d / 30))), prev = null;
+      for (var i = 0; i <= N; i++) { var t = i / N, u = 1 - t, x = u * u * u * bz[0] + 3 * u * u * t * bz[2] + 3 * u * t * t * bz[4] + t * t * t * bz[6], y = u * u * u * bz[1] + 3 * u * u * t * bz[3] + 3 * u * t * t * bz[5] + t * t * t * bz[7]; if (prev) out.push([prev[0], prev[1], x, y]); prev = [x, y]; }
+      return out;
+    }
+    function corridorBlocked(n, c, px, py, ux, uy) {
+      var segs = branchSegs(n, c, px, py, ux, uy), skipR = n.w * 0.9 + c.w;
+      var skip = function (q) { return q.id === n.id || (q.kind === 'branch' && q.pid === n.id) || !q.kind; };
+      for (var i = 0; i < segs.length; i++) {
+        var g = segs[i];
+        if (Math.hypot(g[2] - n.x0, g[3] - n.y0) < skipR) continue;       // عقدة التفرع عند الأب
+        if (grid.hit({ s: g, r: c.w * 0.45 }, 1, skip)) return true;
+      }
+      return false;
+    }
     function placeOne(n, c) {
-      var best = null, fh = (n.a1 - n.a0) / 2;
+      var best = null, fb = null, fh = (n.a1 - n.a0) / 2;
       var ac = c.leaf ? (n.a0 + n.a1) / 2 : (c.a0 + c.a1) / 2;
       var half = c.leaf ? Math.max(fh, 0.03) : Math.max((c.a1 - c.a0) / 2, fh * K.FHI, 0.02);
       var na = Math.atan2(n.uy, n.ux);
@@ -8780,10 +8845,17 @@ if(document.readyState==='loading'){
             var cj = Math.cos(c.lj), sj = Math.sin(c.lj), vx = ux * cj - uy * sj, vy = ux * sj + uy * cj;
             o = { s: [px + vx * c.lw * 0.45, py + vy * c.lw * 0.45, px + vx * (c.ll - c.lw * 0.45), py + vy * (c.ll - c.lw * 0.45)], r: c.lw / 2, ux: vx, uy: vy, x: px, y: py };
           } else o = { s: [px - ux * (c.pill - c.w / 2), py - uy * (c.pill - c.w / 2), px, py], r: c.w / 2, ux: ux, uy: uy, x: px, y: py };
-          if (!grid.hit(o, GAP)) { var cost = d * pen; if (!best || cost < best.cost) best = { cost: cost, o: o }; break; }
+          if (!grid.hit(o, GAP)) {
+            var cost = d * pen;
+            // مسار الغصن من مفصل الأب حتى اسم الابن لا يمر تحت أوراق أو أسماء
+            if (!c.leaf && corridorBlocked(n, c, px, py, ux, uy)) { cost *= 2.5; if (!fb || cost < fb.cost) fb = { cost: cost, o: o }; break; }
+            if (!best || cost < best.cost) best = { cost: cost, o: o };
+            break;
+          }
           d += c.leaf ? 4 : 5;
         }
       }
+      if (!best && fb) best = fb;
       if (!best) { // احتياط نادر: نبتعد مباشرة للأعلى حتى نجد مكاناً
         var dd = c.leaf ? STUB : c.pill + STUB;
         for (var k2 = 0; k2 < 4000; k2++) {
@@ -8795,15 +8867,79 @@ if(document.readyState==='loading'){
         }
         if (!best) best = { o: oo };
       }
+      best.o.id = c.id; best.o.pid = n.id; best.o.kind = c.leaf ? 'leaf' : 'pill';
       grid.add(best.o);
       c.x0 = best.o.x; c.y0 = best.o.y; c.ux = best.o.ux; c.uy = best.o.uy;
+      // جسم الغصن نفسه يصبح مساحة محجوزة: لا تنبت عليه أوراق أو أسماء عائلات أخرى
+      if (!c.leaf) branchSegs(n, c, c.x0, c.y0, c.ux, c.uy).forEach(function (g) { grid.add({ s: g, r: c.w * 0.45, id: c.id, pid: n.id, kind: 'branch' }); });
     }
-    // الأبناء أولاً ثم عائلة كل ابن ثم أوراق الأب (لتبقى الأوراق قريبة من أبيها)
+    // نقاط نمو الأوراق: طرف غصن الأب ثم على جانبي اسمه ثم على طول غصنه (الأقرب للاسم أولاً)
+    function leafAnchors(n) {
+      var out = [];
+      if (!n.parent) { out.push({ x: 0, y: 0, a: -Math.PI / 2, k: 0, end: true, pen: 0 }); return out; }
+      var p = n.parent, A = Math.atan2(n.uy, n.ux);
+      out.push({ x: n.x0, y: n.y0, a: A, k: 0, end: true, pen: 0 });
+      var sx = n.x0 - n.ux * n.pill, sy = n.y0 - n.uy * n.pill, t;
+      for (t = 0.8; t > 0.1; t -= 0.2) out.push({ x: sx + (n.x0 - sx) * t, y: sy + (n.y0 - sy) * t, a: A, k: out.length, pen: (1 - t) * n.pill * 0.15 });
+      // نفس منحنى الغصن المرسوم: من مفصل الأب إلى بداية الاسم
+      var dx = sx - p.x0, dy = sy - p.y0, d = Math.hypot(dx, dy), k1 = d * 0.42, k2 = d * 0.38;
+      var bz = [p.x0, p.y0, p.x0 + p.ux * k1, p.y0 + p.uy * k1, sx - n.ux * k2, sy - n.uy * k2, sx, sy];
+      var N = Math.max(1, Math.floor(d / 16));
+      for (var i = N - 1; i >= 1; i--) {
+        t = i / N; var u = 1 - t;
+        var x = u * u * u * bz[0] + 3 * u * u * t * bz[2] + 3 * u * t * t * bz[4] + t * t * t * bz[6], y = u * u * u * bz[1] + 3 * u * u * t * bz[3] + 3 * u * t * t * bz[5] + t * t * t * bz[7];
+        var tx = 3 * u * u * (bz[2] - bz[0]) + 6 * u * t * (bz[4] - bz[2]) + 3 * t * t * (bz[6] - bz[4]), ty = 3 * u * u * (bz[3] - bz[1]) + 6 * u * t * (bz[5] - bz[3]) + 3 * t * t * (bz[7] - bz[5]);
+        if (Math.hypot(x - p.x0, y - p.y0) < p.w) break;          // لا نقترب من مفصل الجد
+        out.push({ x: x, y: y, a: Math.atan2(ty, tx), k: out.length, pen: n.pill * 0.15 + (1 - t) * d * 0.35 });
+      }
+      return out;
+    }
+    // الورقة تنبت من غصن أبيها قرب اسمه بساق قصيرة
+    function placeLeaf(n, c) {
+      var anchors = n._anch || (n._anch = leafAnchors(n)), k;
+      var best = null, hw = n.w / 2;
+      var hasSons = n.ch.some(function (x) { return !x.leaf; });
+      var skipOwn = function (q) { return q.kind === 'branch' && q.id === n.id; };
+      var cj = Math.cos(c.lj * 0.5), sj = Math.sin(c.lj * 0.5);
+      var sc0 = c.sc;
+      for (var pass = 0; pass < 4 && !best; pass++) {
+        // محاولة ثانية: ورقة أصغر قليلاً ومسافة أضيق، قبل أن نبتعد عن الغصن
+        if (pass === 1) { var k0 = Math.min(1, 0.8 / (c.sc / 0.88)); c.sc *= 0.84; c.lw = LW * c.sc; c.fs = WF * c.sc; c.ll = (c.tw + LEAF_X) * c.sc; }
+        if (pass === 2) { c.sc = sc0; c.lw = LW * c.sc; c.fs = WF * c.sc; c.ll = (c.tw + LEAF_X) * c.sc; }
+        var gp = pass === 1 ? 2 : GAP;
+        var cap = hw + (pass <= 1 ? 40 : pass === 2 ? 100 : 240);
+        for (var ai = 0; ai < anchors.length; ai++) {
+          var A = anchors[ai];
+          // طرف الغصن محجوز لأغصان الأبناء؛ الأوراق على الجانبين (إلا إن لم يكن له أبناء)
+          var phis = A.end ? (hasSons ? [-1.4, -1.15, 1.15, 1.4] : [-1.35, -1.05, -0.75, -0.45, -0.15, 0.15, 0.45, 0.75, 1.05, 1.35]) : [-1.4, -1.15, -0.9, -0.65, 0.65, 0.9, 1.15, 1.4];
+          if (best && A.pen >= best.cost) continue;
+          for (var pi = 0; pi < phis.length; pi++) {
+            var ph = phis[pi] + (hash(c.id + 'p' + A.k + '_' + pi) - 0.5) * 0.2, a = A.a + ph, ux = Math.cos(a), uy = Math.sin(a);
+            if (uy > K.LDOWN) continue;
+            var vx = ux * cj - uy * sj, vy = ux * sj + uy * cj;
+            for (var d = (A.end ? hw * 0.4 : hw * 0.85) + 2; d <= cap; d += 3) {
+              var cost = d + A.pen + Math.abs(ph) * 2;
+              if (best && cost >= best.cost) break;
+              var px = A.x + ux * d, py = A.y + uy * d;
+              var o = { s: [px + vx * c.lw * 0.45, py + vy * c.lw * 0.45, px + vx * (c.ll - c.lw * 0.45), py + vy * (c.ll - c.lw * 0.45)], r: c.lw / 2, ux: vx, uy: vy, x: px, y: py };
+              if (!grid.hit(o, gp, skipOwn)) { best = { cost: cost, o: o, ax: A.x, ay: A.y }; break; }
+            }
+          }
+        }
+      }
+      if (!best) { placeOne(n, c); c.ax = n.x0; c.ay = n.y0; return; }
+      best.o.id = c.id; best.o.pid = n.id; best.o.kind = 'leaf';
+      grid.add(best.o);
+      c.x0 = best.o.x; c.y0 = best.o.y; c.ux = best.o.ux; c.uy = best.o.uy; c.ax = best.ax; c.ay = best.ay;
+    }
+    // أوراق الأب أولاً (ملاصقة لغصنه واسمه)، ثم أغصان أبنائه، ثم عائلة كل ابن
+    function leavesOf(n) { for (var i = 0; i < n.ch.length; i++) if (n.ch[i].leaf) placeLeaf(n, n.ch[i]); }
+    leavesOf(root);
     (function rec(n) {
       var i;
       for (i = 0; i < n.ch.length; i++) if (!n.ch[i].leaf) placeOne(n, n.ch[i]);
+      for (i = 0; i < n.ch.length; i++) if (!n.ch[i].leaf) leavesOf(n.ch[i]);   // نحجز مكان أوراق كل ابن حول غصنه مباشرة
       for (i = 0; i < n.ch.length; i++) if (!n.ch[i].leaf) rec(n.ch[i]);
-      for (i = 0; i < n.ch.length; i++) if (n.ch[i].leaf) placeOne(n, n.ch[i]);
     })(root);
   }
 
@@ -8819,7 +8955,13 @@ if(document.readyState==='loading'){
       var p = n.parent;
       n.px = p.x0; n.py = p.y0;
       if (n.leaf) {
+        if (n.ax == null) { n.ax = p.x0; n.ay = p.y0; }
+        n.px = n.ax; n.py = n.ay;
         n.bx = n.x0; n.by = n.y0;
+        // ساق قصيرة تبدأ من حافة غصن الأب
+        var tdx = n.bx - n.ax, tdy = n.by - n.ay, td = Math.hypot(tdx, tdy) || 1;
+        var off = Math.min(td * 0.6, p.parent ? p.w * 0.42 : 0);
+        n.qx = n.ax + tdx / td * off; n.qy = n.ay + tdy / td * off;
         n.tx = n.bx + n.ux * n.ll; n.ty = n.by + n.uy * n.ll;
         n.x = (n.bx + n.tx) / 2; n.y = (n.by + n.ty) / 2;
         n.bb = [Math.min(n.px, n.bx, n.tx) - n.lw, Math.min(n.py, n.by, n.ty) - n.lw, Math.max(n.px, n.bx, n.tx) + n.lw, Math.max(n.py, n.by, n.ty) + n.lw];
@@ -8841,6 +8983,22 @@ if(document.readyState==='loading'){
       pts.push([n.x0, n.y0]);
       for (i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       n.pts = pts; n.acc = acc;
+      // شريط لحاء متدرج السماكة: أعرض عند أصله ويستقر عند اسمه (بلا حدود داكنة)
+      var wE = n.w * 0.94, wS = Math.max(wE, Math.min(n.w * 1.32, p.w * (p.parent ? 0.9 : 0.8)));
+      var aPill = acc[pts.length - 2] || 1, L = [], Rr = [], sh = [], hs = [];
+      var mid = pts[Math.floor(pts.length / 2)], sg = 1;
+      for (i = 0; i < pts.length; i++) {
+        var a0 = pts[Math.max(0, i - 1)], a1 = pts[Math.min(pts.length - 1, i + 1)];
+        var tx = a1[0] - a0[0], ty = a1[1] - a0[1], tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
+        var h = (wS + (wE - wS) * Math.min(1, acc[i] / aPill)) / 2;
+        hs.push(h);
+        L.push([pts[i][0] + nx * h, pts[i][1] + ny * h]); Rr.push([pts[i][0] - nx * h, pts[i][1] - ny * h]);
+        if (i === Math.floor(pts.length / 2) && ny > 0) sg = -1;
+        sh.push([nx, ny]);
+      }
+      n.rib = L.concat(Rr.reverse()); n.hs = hs; n.wS = wS; n.wE = wE;
+      // لمعة على الجانب العلوي من الغصن
+      n.sheen = pts.map(function (q, j) { return [q[0] + sh[j][0] * sg * hs[j] * 0.38, q[1] + sh[j][1] * sg * hs[j] * 0.38]; });
       var bx0 = 1e18, by0 = 1e18, bx1 = -1e18, by1 = -1e18;
       pts.forEach(function (q) { if (q[0] < bx0) bx0 = q[0]; if (q[0] > bx1) bx1 = q[0]; if (q[1] < by0) by0 = q[1]; if (q[1] > by1) by1 = q[1]; });
       n.bb = [bx0 - n.w, by0 - n.w, bx1 + n.w, by1 + n.w];
@@ -8874,7 +9032,7 @@ if(document.readyState==='loading'){
       leaves: dark ? ['#2f8a45', '#3a9550', '#277a3d', '#43a052', '#348f4a'] : ['#2f8a45', '#3b9a4f', '#25753a', '#45a456', '#33904a'],
       leafDead: dark ? '#6f7d66' : '#8a9580', leafEdge: dark ? 'rgba(10,30,15,.55)' : 'rgba(20,60,30,.35)',
       leafShade: 'rgba(0,30,10,.16)', leafVein: dark ? 'rgba(220,255,210,.3)' : 'rgba(255,255,255,.45)',
-      leafInk: '#ffffff', barkInk: '#fff6e6',
+      leafInk: '#ffffff', barkInk: '#fff3dc', barkShadow: 'rgba(28,16,6,.9)', glow: dark ? '#ffd27a' : '#e0a23a',
       ink: cssVar('--ink', dark ? '#f2eee6' : '#1a1612'), ink3: cssVar('--ink3', '#8e988f'),
       branchInk: dark ? '#f6e7cf' : '#3b2614', gold: cssVar('--gold', '#b8935a'),
       ground: dark ? 'rgba(120,90,60,.22)' : 'rgba(120,90,60,.16)', grass: dark ? '#2e5b38' : '#4b8a4f'
@@ -8882,8 +9040,21 @@ if(document.readyState==='loading'){
   }
 
   // ── الكاميرا ──
+  function visCrown() {
+    if (IT.gen == null || !IT.root) return IT.crown;
+    IT.vbc = IT.vbc || {};
+    if (IT.vbc[IT.gen]) return IT.vbc[IT.gen];
+    var x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+    function ext(x, y, r) { if (x - r < x0) x0 = x - r; if (x + r > x1) x1 = x + r; if (y - r < y0) y0 = y - r; if (y + r > y1) y1 = y + r; }
+    IT.nodes.forEach(function (n) {
+      if (!n.parent || n.depth > IT.gen) return;
+      if (n.leaf) { ext(n.tx, n.ty, n.lw); ext(n.bx, n.by, n.lw); } else { ext(n.x0, n.y0, n.w); ext(n.sx, n.sy, n.w); }
+    });
+    if (x0 > x1) { x0 = -IT.trunkW * 2; x1 = IT.trunkW * 2; y0 = -IT.trunkW * 2; y1 = 0; }
+    return (IT.vbc[IT.gen] = { x0: x0, y0: y0, x1: x1, y1: y1 });
+  }
   function bounds() {
-    var c = IT.crown || { x0: -500, y0: -1000, x1: 500, y1: 0 }, pad = 30;
+    var c = visCrown() || { x0: -500, y0: -1000, x1: 500, y1: 0 }, pad = 30;
     return { x0: Math.min(c.x0, -IT.trunkW * 2) - pad, y0: c.y0 - pad, x1: Math.max(c.x1, IT.trunkW * 2) + pad, y1: (IT.trunkH || 0) + 30 };
   }
   function fitCam() {
@@ -8994,6 +9165,7 @@ if(document.readyState==='loading'){
     c.bezierCurveTo(tt * 1.1, ty + TH * 0.22 * gT, tb * 0.86, TH - TH * 0.45 * gT, tb * 0.92, TH - TW * 0.9);
     c.bezierCurveTo(tb * 0.95, TH - TW * 0.5, tb * 1.05, TH - TW * 0.08, tb * 1.9, TH + 4);
     c.closePath(); c.fill();
+    if (IT.lit && IT.litT > 0) { c.save(); c.globalAlpha = 0.55 * IT.litT; c.strokeStyle = P.glow; c.lineWidth = Math.max(4, TW * 0.08); c.stroke(); c.restore(); }
     // جذور
     c.fillStyle = P.bark3;
     [[-1, 1], [1, 1], [-1, 0.55], [1, 0.6]].forEach(function (rt) {
@@ -9025,88 +9197,125 @@ if(document.readyState==='loading'){
       c.globalAlpha = 1;
     }
 
-    // الأغصان (السميك أولاً): ظل داكن، ثم لون اللحاء، ثم لمعة — فتبدو أسطوانية
+    // التصفية بالأجيال + إضاءة سلالة العضو المختار
+    var GEN = IT.gen, LIT = IT.lit, LT = LIT ? IT.litT : 0, DIM = 1 - 0.8 * LT;
+    function shown(nn) { return GEN == null || nn.depth <= GEN; }
+    function lit(nn) { return !LIT || LIT[nn.id]; }
+
+    // الأغصان: شريط لحاء متدرج (أعرض عند أصله) بلا حدود، مع لمعة خفيفة — السميك أولاً
     var order = IT.sorted, drawn = [];
     for (i = 0; i < order.length; i++) {
       n = order[i];
+      if (!shown(n)) continue;
       f = clamp(G * Dm - n.depth + 0.3, 0, 1);
       if (f <= 0 || !vis(n.bb, view)) continue;
       drawn.push(n); n._f = f;
-      c.beginPath(); branchLine(c, n, f);
-      c.strokeStyle = P.bark3; c.lineWidth = n.w * 1.08; c.stroke();
-      c.strokeStyle = P.bark1; c.lineWidth = n.w * 0.78; c.stroke();
     }
-    if (s * 8 > 2) {
+    // توهّج ذهبي خلف أغصان السلالة المختارة
+    if (LIT && LT > 0) {
+      c.strokeStyle = P.glow; c.globalAlpha = 0.5 * LT;
+      for (i = 0; i < drawn.length; i++) { n = drawn[i]; if (!LIT[n.id]) continue; c.beginPath(); branchLine(c, n, n._f); c.lineWidth = n.wS + Math.min(10 / s, n.wS * 1.2); c.stroke(); }
+      c.globalAlpha = 1;
+    }
+    c.fillStyle = P.bark1; c.strokeStyle = P.bark1;
+    for (i = 0; i < drawn.length; i++) {
+      n = drawn[i]; c.globalAlpha = lit(n) ? 1 : DIM;
+      if (n._f < 1) { c.beginPath(); branchLine(c, n, n._f); c.lineWidth = n.wE; c.stroke(); continue; }
+      var R = n.rib; c.beginPath(); c.moveTo(R[0][0], R[0][1]);
+      for (var q = 1; q < R.length; q++) c.lineTo(R[q][0], R[q][1]);
+      c.closePath(); c.fill();
+      c.beginPath(); c.arc(n.x0, n.y0, n.wE / 2, 0, Math.PI * 2); c.fill();               // طرف مستدير يلتحم بالأبناء
+      c.beginPath(); c.arc(n.pts[0][0], n.pts[0][1], n.wS / 2, 0, Math.PI * 2); c.fill();  // أصل يلتحم بالأب
+    }
+    if (s * 6 > 1.5) {
+      // لمعة على الجانب العلوي (تعطي إحساس الاستدارة)
       c.strokeStyle = P.barkHi;
       for (i = 0; i < drawn.length; i++) {
-        n = drawn[i]; var pxh = -n.uy, pyh = n.ux; if (pyh > 0) { pxh = -pxh; pyh = -pyh; }
-        c.save(); c.translate(pxh * n.w * 0.22, pyh * n.w * 0.22);
-        c.beginPath(); branchLine(c, n, n._f); c.lineWidth = n.w * 0.18; c.stroke(); c.restore();
+        n = drawn[i]; if (n._f < 1) continue; c.globalAlpha = lit(n) ? 1 : DIM;
+        var S = n.sheen; c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (var q2 = 1; q2 < S.length; q2++) c.lineTo(S[q2][0], S[q2][1]);
+        c.lineWidth = n.wE * 0.22; c.stroke();
       }
+      // خطوط لحاء دقيقة عند التقريب
+      if (s > 0.8) {
+        c.strokeStyle = P.barkLine; c.lineWidth = 0.9;
+        for (i = 0; i < drawn.length; i++) {
+          n = drawn[i]; if (n._f < 1) continue; c.globalAlpha = (lit(n) ? 1 : DIM) * 0.7;
+          var Pp = n.pts, hs = n.hs, sgn = (hash(n.id + 'l') > 0.5 ? 1 : -1);
+          c.beginPath();
+          for (var q3 = 0; q3 < Pp.length - 1; q3++) {
+            var ddx = Pp[q3 + 1][0] - Pp[q3][0], ddy = Pp[q3 + 1][1] - Pp[q3][1], dl = Math.hypot(ddx, ddy) || 1, nx2 = -ddy / dl, ny2 = ddx / dl, o2 = hs[q3] * 0.45 * sgn;
+            if (q3 === 0) c.moveTo(Pp[q3][0] + nx2 * o2, Pp[q3][1] + ny2 * o2); else c.lineTo(Pp[q3][0] + nx2 * o2, Pp[q3][1] + ny2 * o2);
+          }
+          c.stroke();
+        }
+      }
+      c.globalAlpha = 1;
     }
-    // أعناق الأوراق
-    var leaves = IT.leafNodes, lf;
-    c.strokeStyle = P.twig; c.lineWidth = 2.4;
-    c.beginPath();
-    for (i = 0; i < leaves.length; i++) {
-      L = leaves[i]; lf = clamp((G * Dm - L.depth + 0.3) * 1.6, 0, 1);
-      if (lf <= 0 || !vis(L.bb, view)) continue;
-      var mx = (L.px + L.bx) / 2 + (L.parent.ux) * 6, my = (L.py + L.by) / 2 + (L.parent.uy) * 6;
-      c.moveTo(L.px, L.py); c.quadraticCurveTo(mx, my, L.px + (L.bx - L.px) * lf, L.py + (L.by - L.py) * lf);
+    // أعناق الأوراق (قصيرة، تخرج من حافة غصن الأب)
+    var leaves = IT.leafNodes, lf, vleaves = [];
+    for (i = 0; i < leaves.length; i++) { L = leaves[i]; if (shown(L) && vis(L.bb, view)) vleaves.push(L); }
+    c.strokeStyle = P.twig; c.lineWidth = 2.6;
+    for (var pass = 0; pass < 2; pass++) {
+      c.globalAlpha = pass ? 1 : DIM; c.beginPath();
+      for (i = 0; i < vleaves.length; i++) {
+        L = vleaves[i]; if ((lit(L) ? 1 : 0) !== pass && LIT) continue; if (!LIT && pass === 0) continue;
+        lf = clamp((G * Dm - L.depth + 0.3) * 1.6, 0, 1); if (lf <= 0) continue;
+        var mx = (L.qx + L.bx) / 2 + (L.parent.ux) * 3, my = (L.qy + L.by) / 2 + (L.parent.uy) * 3;
+        c.moveTo(L.qx, L.qy); c.quadraticCurveTo(mx, my, L.qx + (L.bx - L.qx) * lf, L.qy + (L.by - L.qy) * lf);
+      }
+      c.stroke();
     }
-    c.stroke();
+    c.globalAlpha = 1;
     // الأوراق
     var detail = s * LW > 9;
-    for (i = 0; i < leaves.length; i++) {
-      L = leaves[i]; lf = clamp((G * Dm - L.depth - 0.2) * 1.6, 0, 1);
-      if (lf <= 0 || !vis(L.bb, view)) continue;
+    for (i = 0; i < vleaves.length; i++) {
+      L = vleaves[i]; lf = clamp((G * Dm - L.depth - 0.2) * 1.6, 0, 1);
+      if (lf <= 0) continue;
+      var isLit = lit(L);
       var dead = L.m && L.m.status === 'متوفى';
       var col = dead ? P.leafDead : P.leaves[Math.floor(L.tone * P.leaves.length)];
       var bend = (hash(L.id + 'b') - 0.5) * 0.5;
       var LK = clamp(4 / (L.lw * s), 1, 3.2);   // من بعيد تكبر الأوراق قليلاً فيبدو التاج كثيفاً
+      c.globalAlpha = isLit ? 1 : DIM;
       c.save(); c.translate(L.bx, L.by); c.rotate(L.A); c.scale(lf * LK, lf * LK);
-      if (LK > 1) c.translate(-L.ll * (1 - 1 / LK) / 2 * 0, 0);
       leafPath(c, L.ll, L.lw / 2, bend);
       c.fillStyle = col; c.fill();
       if (detail) {
-        // ظل نصف الورقة السفلي + العرق الأوسط + الحافة
         c.save(); c.clip();
         c.fillStyle = P.leafShade; c.fillRect(0, 0, L.ll, L.lw);
         c.restore();
         c.strokeStyle = P.leafVein; c.lineWidth = 1.1; c.beginPath(); c.moveTo(1, 0); c.quadraticCurveTo(L.ll * 0.5, bend * L.lw * 0.3, L.ll * 0.94, bend * L.lw * 0.25); c.stroke();
-        c.strokeStyle = P.leafEdge; c.lineWidth = 1 / s; leafPath(c, L.ll, L.lw / 2, bend); c.stroke();
       }
+      if (LIT && isLit && LT > 0) { c.globalAlpha = LT; c.strokeStyle = P.glow; c.lineWidth = Math.max(2, 2.4 / (s * LK)); leafPath(c, L.ll, L.lw / 2, bend); c.stroke(); }
       c.restore();
     }
+    c.globalAlpha = 1;
 
-    // الأسماء (فوق كل شيء حتى لا يغطيها غصن أو ورقة)
+    // الأسماء: تُكتب مباشرة على اللحاء وداخل الأوراق (فوق كل شيء)
     var showAll = WF * s >= 5.5 && G >= 0.999;
     var sx = function (x) { return x * s + IT.ox; }, sy = function (y) { return y * s + IT.oy; };
     function reg(nn, x, y, a, hw, hh) { IT.labels.push({ n: nn, x: sx(x), y: sy(y), a: a, hw: hw * s, hh: hh * s }); }
     c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
     if (showAll) {
-      // لوحة الاسم على الغصن (تُعاد فوق أي غصن يمر خلفها)
+      c.font = '800 ' + WF + 'px ' + IT.font;
       for (i = 0; i < drawn.length; i++) {
         n = drawn[i]; if (n._f < 1) continue;
-        c.beginPath(); c.moveTo(n.sx, n.sy); c.lineTo(n.x0, n.y0);
-        c.strokeStyle = P.bark3; c.lineWidth = n.w * 1.08; c.stroke();
-        c.strokeStyle = P.bark1; c.lineWidth = n.w * 0.86; c.stroke();
-      }
-      c.font = '800 ' + WF + 'px ' + IT.font; c.fillStyle = P.barkInk;
-      for (i = 0; i < drawn.length; i++) {
-        n = drawn[i]; if (n._f < 1) continue;
-        var a = upright(n.A);
-        c.save(); c.translate(n.lx, n.ly); c.rotate(a); c.fillText(nameOf(n.m), 0, 0.5); c.restore();
+        var a = upright(n.A), al = lit(n) ? 1 : Math.max(0.3, DIM);
+        c.save(); c.translate(n.lx, n.ly); c.rotate(a);
+        c.globalAlpha = al * 0.55; c.fillStyle = P.barkShadow; c.fillText(nameOf(n.m), 0.7, 1.3);
+        c.globalAlpha = al; c.fillStyle = P.barkInk; c.fillText(nameOf(n.m), 0, 0.5);
+        c.restore();
         reg(n, n.lx, n.ly, a, n.pill / 2, n.w / 2);
       }
-      c.fillStyle = P.leafInk;
-      for (i = 0; i < leaves.length; i++) {
-        L = leaves[i]; if (!vis(L.bb, view)) continue;
+      for (i = 0; i < vleaves.length; i++) {
+        L = vleaves[i];
         var a2 = upright(L.A);
-        c.font = '700 ' + L.fs.toFixed(1) + 'px ' + IT.font;
+        c.globalAlpha = lit(L) ? 1 : Math.max(0.3, DIM);
+        c.font = '700 ' + L.fs.toFixed(1) + 'px ' + IT.font; c.fillStyle = P.leafInk;
         c.save(); c.translate(L.x, L.y); c.rotate(a2); c.fillText(nameOf(L.m), 0, 0.5); c.restore();
         reg(L, L.x, L.y, a2, L.ll / 2, L.lw / 2);
       }
+      c.globalAlpha = 1;
     }
     // اسم الجد الأكبر على الجذع
     if (gT >= 1) {
@@ -9155,7 +9364,7 @@ if(document.readyState==='loading'){
       if (gT >= 1 && clamp(TW * 0.36, 14, 40) * s < 5) scrLabel(root, 0, TH * 0.55, -Math.PI / 2, IT.w < 600 ? 13 : 14, 1);
       var BF = IT.w < 600 ? 11.5 : 12.5, tops = IT.topLabels;
       for (i = 0; i < tops.length; i++) {
-        n = tops[i];
+        n = tops[i]; if (GEN != null && n.depth > GEN) continue;
         var bl = clamp((G * Dm - n.depth) * 1.5 - 0.4, 0, 1); if (bl <= 0) continue;
         scrLabel(n, n.lx, n.ly, n.A, BF * (n.depth === 1 ? 1.1 : 1), bl);
       }
@@ -9178,7 +9387,7 @@ if(document.readyState==='loading'){
     // ثم الأوراق وأسماء الأغصان في إحداثيات العالم (مع هامش للأصابع)
     var s = IT.s, wx = (px - IT.ox) / s, wy = (py - IT.oy) / s, tol = 10 / s, best = null, bd = 1e9;
     for (i = 0; i < IT.nodes.length; i++) {
-      var n = IT.nodes[i]; if (!n.parent) continue;
+      var n = IT.nodes[i]; if (!n.parent || (IT.gen != null && n.depth > IT.gen)) continue;
       var d = n.leaf ? dPS(wx, wy, n.bx, n.by, n.tx, n.ty) - n.lw / 2 : dPS(wx, wy, n.sx, n.sy, n.x0, n.y0) - n.w / 2;
       if (d < tol && d < bd) { bd = d; best = n; }
     }
@@ -9186,16 +9395,79 @@ if(document.readyState==='loading'){
     if (Math.abs(wx) < IT.trunkW * 0.6 + tol && wy > -tol && wy < IT.trunkH + tol) return IT.root;
     // أخيراً: جسم الغصن نفسه
     for (i = 0; i < IT.sorted.length; i++) {
-      var b = IT.sorted[i], P = b.pts;
+      var b = IT.sorted[i], P = b.pts; if (IT.gen != null && b.depth > IT.gen) continue;
       for (var j = 1; j < P.length; j++) { var dd = dPS(wx, wy, P[j - 1][0], P[j - 1][1], P[j][0], P[j][1]) - b.w / 2; if (dd < tol && dd < bd) { bd = dd; best = b; } }
     }
     return best;
   }
   function openMember(n) {
-    if (!n || n.virtual) return;
+    if (!n) { clearLineage(); return; }       // الضغط على مكان فارغ يلغي الإضاءة
+    setLineage(n.id);
+    if (n.virtual) return;
     IT.hl = n.id; IT.hlT = performance.now(); draw();
-    if (typeof W.showDetail === 'function') W.showDetail(n.id);
+    // نترك لحظة لرؤية إضاءة السلالة ثم نفتح المعلومات
+    clearTimeout(IT._openT);
+    IT._openT = setTimeout(function () { if (typeof W.showDetail === 'function') W.showDetail(n.id); }, 450);
   }
+  // ── إضاءة السلالة: الآباء والأجداد حتى الجذع + كل الأبناء والأحفاد ──
+  function tweenLit(to, done) {
+    if (IT._ltw) { IT._ltw.kill ? IT._ltw.kill() : cancelAnimationFrame(IT._ltw.id); IT._ltw = null; }
+    var reduce = false; try { reduce = W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { IT.litT = to; draw(); if (done) done(); return; }
+    if (W.gsap) { IT._ltw = W.gsap.to(IT, { litT: to, duration: 0.55, ease: 'power2.out', onUpdate: draw, onComplete: function () { IT._ltw = null; if (done) done(); draw(); } }); return; }
+    var from = IT.litT, t0 = performance.now(), h = { id: 0 };
+    (function tick(now) { var p = clamp((now - t0) / 550, 0, 1); IT.litT = from + (to - from) * (1 - Math.pow(1 - p, 2)); draw(); if (p < 1) h.id = requestAnimationFrame(tick); else { IT._ltw = null; if (done) done(); } })(t0);
+    IT._ltw = h;
+  }
+  function setLineage(id) {
+    var n = IT.byId[id]; if (!n) return;
+    var lit = {}, cnt = 0;
+    for (var a = n; a; a = a.parent) { lit[a.id] = 1; cnt++; }
+    (function down(k) { k.ch.forEach(function (c) { lit[c.id] = 1; cnt++; down(c); }); })(n);
+    var same = IT.sel === id && IT.lit;
+    IT.sel = id; IT.lit = lit;
+    var chip = byId('itree-lin'), tx = byId('itree-lin-txt');
+    if (tx) tx.textContent = 'سلالة ' + nameOf(n.m) + ' · ' + (cnt - (IT.virtualRoot ? 1 : 0)) + ' فرد';
+    if (chip) chip.classList.add('on');
+    if (!same) { IT.litT = 0; tweenLit(1); } else draw();
+  }
+  function clearLineage() {
+    if (!IT.lit) return;
+    var chip = byId('itree-lin'); if (chip) chip.classList.remove('on');
+    tweenLit(0, function () { IT.lit = null; IT.sel = null; });
+  }
+  W.itreeClearLineage = clearLineage;
+  // ── شريط الأجيال: اختيار جيل يُظهر الأجيال من الأول حتى المختار ──
+  function genOffset() { return IT.virtualRoot ? 0 : 1; }       // رقم الجيل = العمق + 1 (الجد الأكبر = الجيل الأول)
+  function buildGenBar() {
+    var row = byId('itree-gen-row'); if (!row) return;
+    var cnt = [];
+    IT.nodes.forEach(function (n) { if (!n.virtual) cnt[n.depth] = (cnt[n.depth] || 0) + 1; });
+    var off = genOffset(), html = '';
+    for (var d = IT.virtualRoot ? 1 : 0; d <= IT.D; d++) {
+      var g = d + off;
+      html += '<button type="button" data-gd="' + d + '" title="الجيل ' + g + ' · ' + (cnt[d] || 0) + ' فرد"><b>' + g + '</b><small>' + (cnt[d] || 0) + '</small></button>';
+    }
+    row.innerHTML = html;
+    if (IT.gen != null && IT.gen >= IT.D) IT.gen = null;
+    markGen();
+  }
+  function markGen() {
+    var row = byId('itree-gen-row'); if (!row) return;
+    var lim = IT.gen == null ? IT.D : IT.gen;
+    Array.prototype.forEach.call(row.children, function (b) {
+      var d = +b.getAttribute('data-gd');
+      b.classList.toggle('in', d <= lim); b.classList.toggle('on', d === lim);
+      b.setAttribute('aria-pressed', d === lim ? 'true' : 'false');
+    });
+    var on = row.querySelector('.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+  }
+  function setGen(d, noFit) {
+    IT.gen = (d == null || d >= IT.D) ? null : d;
+    markGen(); draw();
+    if (!noFit && IT.w) camTo(fitCam(), 0.8);
+  }
+  W.itreeSetGen = setGen;
   function bindInput(cv) {
     var pts = {}, start = null, moved = false, pinch = null, t0 = 0;
     function pos(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -9271,6 +9543,17 @@ if(document.readyState==='loading'){
     var cv = byId('itree-canvas'); if (!cv) return false;
     IT.canvas = cv; IT.ctx = cv.getContext('2d');
     bindInput(cv);
+    var wrap = byId('itree-wrap');
+    if (wrap && !byId('itree-gens')) {
+      var gb = D.createElement('div'); gb.id = 'itree-gens'; gb.setAttribute('role', 'toolbar'); gb.setAttribute('aria-label', 'الأجيال');
+      gb.innerHTML = '<span class="ig-lbl">الأجيال</span><div class="ig-row" id="itree-gen-row"></div>';
+      wrap.appendChild(gb);
+      gb.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-gd]'); if (b) setGen(+b.getAttribute('data-gd')); });
+      var lc = D.createElement('div'); lc.id = 'itree-lin';
+      lc.innerHTML = '<span class="il-dot"></span><span id="itree-lin-txt"></span><button type="button" aria-label="إلغاء إضاءة السلالة" title="إلغاء الإضاءة">✕</button>';
+      wrap.appendChild(lc);
+      lc.querySelector('button').addEventListener('click', function () { clearLineage(); });
+    }
     if (W.ResizeObserver) new ResizeObserver(function () { if (W.active === 'itree') resize(); }).observe(byId('itree-wrap'));
     W.addEventListener('resize', function () { if (W.active === 'itree') resize(); });
     // عند اكتمال تحميل الخط نعيد قياس الأسماء حتى تبقى داخل أغصانها وأوراقها
@@ -9300,6 +9583,10 @@ if(document.readyState==='loading'){
       }
       n.ch.forEach(walk);
     })(IT.root);
+    IT.vbc = null;
+    if (IT.lit && IT.sel && !IT.byId[IT.sel]) { IT.lit = null; IT.sel = null; var lc0 = byId('itree-lin'); if (lc0) lc0.classList.remove('on'); }
+    else if (IT.sel && IT.byId[IT.sel]) { var keep = IT.sel; IT.sel = null; setLineage(keep); IT.litT = 1; }
+    buildGenBar();
     var cnt = byId('itree-count');
     if (cnt) cnt.textContent = IT.root ? (IT.nodes.length - (IT.virtualRoot ? 1 : 0)) + ' فرد · ' + IT.leaves + ' ورقة' : '';
   }
@@ -9349,6 +9636,8 @@ if(document.readyState==='loading'){
   W.itreeRegrow = function () { if (!IT.w) return; camTo(fitCam(), 0.6); growAnim(); };
   W.itreeFocus = function (id, open) {
     var n = IT.byId[id]; if (!n || !IT.w) return;
+    if (IT.gen != null && n.depth > IT.gen) setGen(n.depth, true);
+    setLineage(id);
     IT.hl = id; IT.hlT = performance.now();
     var s = !n.parent ? Math.max(IT.s, fitCam().s * 2) : Math.max(IT.s, 16.5 / WF);
     camTo(focusCam(n, Math.min(s, SMAX)), 1.1);
@@ -9391,19 +9680,20 @@ if(document.readyState==='loading'){
     }
   });
 
-  // ── الربط مع الموقع (بدون تغيير المنطق الأصلي) ──
+  // ── الربط مع الموقع (بدون تغيير المنطق الأصلي) — أي خطأ هنا لا يوقف الموقع أبداً ──
+  function safe(f) { try { f(); } catch (e) { try { console.warn('itree:', e); } catch (e2) {} } }
   if (typeof W.goPage === 'function') {
     var _go = W.goPage;
     W.goPage = function (p) {
       var r = _go.apply(this, arguments);
-      if (W.active === 'itree') setTimeout(W.itreeOpen, 30);
+      safe(function () { if (W.active === 'itree') setTimeout(function () { safe(W.itreeOpen); }, 30); });
       return r;
     };
   }
   if (typeof W.refreshPage === 'function') {
     var _rp = W.refreshPage;
     W.refreshPage = function (p) {
-      if (p === 'itree') { W.itreeRefresh(); return; }
+      if (p === 'itree') { safe(W.itreeRefresh); return; }
       return _rp.apply(this, arguments);
     };
   }
@@ -9413,8 +9703,13 @@ if(document.readyState==='loading'){
   }
   if (typeof W.applyTheme === 'function') {
     var _at = W.applyTheme;
-    W.applyTheme = function () { var r = _at.apply(this, arguments); IT.pal = null; if (W.active === 'itree') draw(); return r; };
+    W.applyTheme = function () { var r = _at.apply(this, arguments); safe(function () { IT.pal = null; if (W.active === 'itree') draw(); }); return r; };
   }
+  // تنظيف: نسخ سابقة كانت تحفظ ثلاثة ترتيبات (مساحة كبيرة من ذاكرة المتصفح) — نُبقي واحداً فقط
+  safe(function () {
+    var v = localStorage.getItem('itreeLayout');
+    if (v && v.length > 80000) { var o = JSON.parse(v); if (o && o.list && o.list.length > 1) localStorage.setItem('itreeLayout', JSON.stringify({ list: o.list.slice(0, 1) })); }
+  });
 })();
 
 
