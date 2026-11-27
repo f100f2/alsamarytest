@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V82 «الأرشيف»
+   شجرة العائلة — V83 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -970,6 +970,23 @@ input:focus,select:focus,textarea:focus{outline:none}
 #ov-itree-print .ip-lbl{font-weight:800;color:var(--ink)}
 #ov-itree-print .ip-status{margin-top:.8rem;font-size:.76rem;color:var(--gold);text-align:center;min-height:1.2em;line-height:1.6}
 #ov-itree-print .btn:disabled{opacity:.5;pointer-events:none}
+/* V83: الأشجار المخصصة */
+.itree-scope{position:relative}
+.itree-scope-menu{position:absolute;top:calc(100% + .35rem);inset-inline-start:0;min-width:240px;max-width:min(340px,86vw);max-height:60vh;overflow:auto;display:none;flex-direction:column;gap:.25rem;padding:.4rem;border-radius:16px;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--shadow2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:30}
+.itree-scope-menu.on{display:flex}
+.itree-scope-menu .sc-row{display:flex;gap:.25rem}
+.itree-scope-menu button{font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:transparent;border:none;border-radius:11px;padding:.55rem .7rem;text-align:start;cursor:pointer}
+.itree-scope-menu .sc-it{flex:1}
+.itree-scope-menu .sc-it.on{background:var(--gold-dim);color:var(--gold)}
+.itree-scope-menu button:hover{background:var(--gold-dim)}
+.itree-scope-menu .sc-add{color:var(--gold);border-top:1px solid var(--glass-brd);border-radius:0 0 11px 11px}
+#ov-itree-scope .ip-note{font-size:.8rem;color:var(--ink2);line-height:1.7;margin:.2rem 0 .7rem}
+.it-scope-res{display:flex;flex-direction:column;gap:.3rem;max-height:46vh;overflow:auto}
+.it-scope-res button{display:grid;grid-template-columns:1fr auto;grid-template-areas:"b i" "s i";text-align:start;gap:.1rem .6rem;padding:.55rem .7rem;border-radius:12px;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer}
+.it-scope-res button b{grid-area:b;font-size:.88rem}
+.it-scope-res button small{grid-area:s;font-size:.7rem;color:var(--ink3)}
+.it-scope-res button i{grid-area:i;font-style:normal;font-size:.72rem;color:var(--gold);align-self:center}
+.it-scope-res .it-none{font-size:.8rem;color:var(--ink3);text-align:center;padding:.8rem}
 /* V82: أسماء الجذع */
 #ov-itree-trunk .ip-note{font-size:.8rem;color:var(--ink2);line-height:1.7;margin:.2rem 0 .7rem}
 .it-trunk-ta{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.8;padding:.6rem .8rem;resize:vertical}
@@ -1109,6 +1126,10 @@ input:focus,select:focus,textarea:focus{outline:none}
         <input class="search" placeholder="ابحث عن اسم لتنتقل إليه في الشجرة…" id="itree-q" oninput="itreeSearch()" onfocus="itreeSearch()" autocomplete="off">
         <span class="search-ico"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
         <div class="itree-res" id="itree-res"></div>
+      </div>
+      <div class="itree-scope">
+        <button class="btn btn-sm btn-ghost" id="itree-scope-btn" onclick="itreeScopeMenu(event)" style="display:none">🌳 الشجرة الكاملة ▾</button>
+        <div id="itree-scope-menu" class="itree-scope-menu" role="menu"></div>
       </div>
       <button class="btn btn-sm btn-outline-gold" onclick="goPage('tree')">🗂️ الشجرة التفصيلية</button>
     </div>
@@ -1283,7 +1304,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V82 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V83 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1306,7 +1327,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V82'); } catch (e) { f.setAttribute('data-v', 'V82'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V83'); } catch (e) { f.setAttribute('data-v', 'V83'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -1408,7 +1429,7 @@ input:focus,select:focus,textarea:focus{outline:none}
         <button type="button" class="btn btn-ghost btn-sm" id="ip-bg-l-del" onclick="itreePrintBg('del-l')" style="display:none">🗑️</button></div>
       <input type="file" id="ip-bg-file" accept="image/jpeg,image/png,image/webp" hidden onchange="itreePrintBg('file',this)">
     </div>
-    <label class="ip-opts"><input type="checkbox" id="ip-title" checked onchange="itreePrintRefresh()"> العنوان والتاريخ أعلى الورقة</label>
+    <label class="ip-opts"><input type="checkbox" id="ip-title" checked onchange="itreePrintRefresh()"> <span id="ip-title-lbl">شعار الموقع أعلى الورقة</span></label>
     <label class="ip-opts" id="ip-lin-wrap" style="display:none"><input type="checkbox" id="ip-lin" onchange="itreePrintRefresh()"> إبراز السلالة المختارة</label>
     <div id="ip-status" class="ip-status"></div>
     <div class="modal-footer" style="flex-direction:column;gap:.5rem">
@@ -1417,6 +1438,16 @@ input:focus,select:focus,textarea:focus{outline:none}
       <button class="btn btn-ghost" style="width:100%" id="ip-png" onclick="itreePrintGo('png')">🖼️ تنزيل صورة عالية الدقة (PNG)</button>
       <button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-itree-print')">إغلاق</button>
     </div>
+  </div>
+</div>
+<div class="overlay" id="ov-itree-scope">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-handle"></div>
+    <div class="modal-title" style="text-align:center">🌿 شجرة تفاعلية مخصصة لشخص</div>
+    <p class="ip-note">اختر الشخص: يصبح هو أعلى الجذع، وتحته أبوه ثم جده حتى الجد الأكبر، ثم أسماء الجذع. أبناؤه هم الأغصان الرئيسية، وكل مزايا الشجرة متاحة فيها (الترتيب، الطباعة، النسخ…).</p>
+    <div class="search-wrap" style="margin-bottom:.6rem"><input class="search" id="it-scope-q" placeholder="ابحث عن الاسم…" oninput="itreeScopeSearch()" autocomplete="off"></div>
+    <div class="it-scope-res" id="it-scope-res"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-itree-scope')">إغلاق</button></div>
   </div>
 </div>
 <div class="overlay" id="ov-itree-trunk">
@@ -2140,7 +2171,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V82';
+const APP_VERSION='V83';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -8766,7 +8797,7 @@ if(document.readyState==='loading'){
 </script>
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  V82: الشجرة التفاعلية — شجرة واقعية للعائلة
+//  V83: الشجرة التفاعلية — شجرة واقعية للعائلة
 //  الجذع = الجد الأكبر · أغصان كبيرة لأبنائه، وكل من له أبناء غصن أصغر يحمل اسمه
 //  الأوراق الخضراء = من ليس له أبناء (الاسم داخل الورقة) · الضغط على أي اسم يفتح معلومات العضو
 //  التاج على شكل قبة: لكل عائلة جهة من التاج بقدر أفرادها، والأبناء والأوراق حول أبيهم مباشرة
@@ -8796,7 +8827,7 @@ if(document.readyState==='loading'){
   var LAYOUT_VER = 'v80-1';
   var PROBE = 'عبدالرحمن محمد';
   // البحث عن المكان: الأوراق تنتشر حول أبيها، والأغصان تميل لجهة عائلتها من التاج
-  var K = { LPH: 1.7, IPH: 1.3, LNA: 15, INA: 11, KAL: 0.3, KAI: 0.7, KF: 0.15, LDOWN: 0.85, IDOWN: 0.55, LONG: 1e9, KB: 6, KL: 1.6, NB3: 40, NB3E: 200, XL: 3, HW: 0, HWM: 0.02, HWL: 0.05, OUT: 10, RS: 1.0, RMAX: 1.25, RW: 0.15, CRV: 0.25, TS: 2, TA: 1, TH: [0.12, 0.22, 0.32, 0.42], HP: 0.3, TX: 0.5, TO: 'side', LM0: 30, LMS: 7, ORDER: 'dfs', WR: 0.9, ALG: 'pack', AA: 1.9, PA: 0.3, GRAV: 1, PASSES: 1, SP: 0.6, ST: 0.12, SLN: 1e9, XC: 400, ORD: 'smallR', FHI: 0.35, IW: 0.6 };
+  var K = { LPH: 1.7, IPH: 1.3, LNA: 15, INA: 11, KAL: 0.3, KAI: 0.7, KF: 0.15, LDOWN: 0.85, IDOWN: 0.55, LONG: 1e9, KB: 6, KL: 1.6, NB3: 40, NB3E: 200, XL: 3, HW: 0, HWM: 0.02, HWL: 0.05, OUT: 10, RS: 1.0, RMAX: 1.25, RW: 0.15, CRV: 0.25, TS: 2, TSH: 0.4, TA: 1, TH: [0.12, 0.22, 0.32, 0.42], HP: 0.3, TX: 0.5, TO: 'side', LM0: 30, LMS: 7, ORDER: 'dfs', WR: 0.9, ALG: 'pack', AA: 1.9, PA: 0.3, GRAV: 1, PASSES: 1, SP: 0.6, ST: 0.12, SLN: 1e9, XC: 400, ORD: 'smallR', FHI: 0.35, IW: 0.6 };
 
   // ── أدوات صغيرة ──
   function byId(id) { return D.getElementById(id); }
@@ -8875,7 +8906,14 @@ if(document.readyState==='loading'){
     }
     // جذر واحد = الجذع. أكثر من جذر: جذع باسم العائلة يحملهم جميعاً
     var top;
-    if (roots.length === 1) { top = mk(roots[0], 0, null); IT.virtualRoot = false; }
+    IT.scopeChain = [];
+    if (IT.scope && !map[IT.scope]) { IT.scope = null; try { localStorage.removeItem('itreeScope'); } catch (e) {} scopeUi(); }
+    if (IT.scope) {          // شجرة مخصصة: الشخص هو الجذع، وأبوه وأجداده يُكتبون تحته حتى الجد الأكبر
+      top = mk(map[IT.scope], 0, null); IT.virtualRoot = false;
+      var up = map[IT.scope], guard = 0;
+      while (up && up.parentId && map[up.parentId] && guard++ < 60) { up = map[up.parentId]; IT.scopeChain.push(up); }
+    }
+    else if (roots.length === 1) { top = mk(roots[0], 0, null); IT.virtualRoot = false; }
     else {
       var famName = (typeof siteSettings !== 'undefined' && siteSettings && (siteSettings.familyName || siteSettings.siteName)) || 'العائلة';
       top = { id: '__root', m: { id: '__root', name: famName }, depth: 0, parent: null, ch: [], size: 1, nl: 0, virtual: true };
@@ -8886,7 +8924,7 @@ if(document.readyState==='loading'){
     IT.root = top;
     IT.layoutFont = IT.font;
     IT.probe = measure(PROBE, '800');
-    var maxD = 0, sig = [LAYOUT_VER, IT.font];
+    var maxD = 0, sig = [LAYOUT_VER, IT.font, IT.scope || ''];
     (function post(n) {
       var s = 1, l = 0;
       n.ch.forEach(function (c) { post(c); s += c.size; l += c.nl; });
@@ -9482,7 +9520,10 @@ if(document.readyState==='loading'){
     IT.trunkW = Math.max(root.w * 2, Math.min(cw * 0.05, 260), 46);
     IT.trunkH = Math.max(220, Math.min(cw * 0.16, 900), root.tw * 1.9 + 60, y1 + 50);   // الجذع ينتهي تحت كل الأغصان
     // الجذع بحجم مضاعف (عرضاً وطولاً) دون تغيير أماكن الأغصان والأوراق
-    IT.trunkW *= K.TS; IT.trunkH = Math.max(IT.trunkH * K.TS, y1 + 50);
+    IT.trunkW *= K.TS; IT.trunkH = Math.max(IT.trunkH * K.TS * K.TSH, y1 + 50, 200);   // أقصر بـ٦٠٪ (ويبقى تحت كل الأغصان)
+    // ويتسع طوله لأسماء الجذع إن كثرت (حتى لا يصغر خطها كثيراً)
+    var nRows = 1 + (IT.scopeChain || []).length + (IT.trunkLines || []).filter(function (x) { return String(x).trim(); }).length;
+    IT.trunkH = Math.max(IT.trunkH, nRows * clamp(IT.trunkW * 0.15, 16, 110) * 1.28 / 0.58 + root.w);
     root.lx = 0; root.ly = IT.trunkH * 0.5; root.A = 0;
     root.bb = [-IT.trunkW * 2, -IT.trunkW, IT.trunkW * 2, IT.trunkH + 40];
   }
@@ -9860,20 +9901,25 @@ if(document.readyState==='loading'){
   function trunkText(c, P, TW, TH, root, s) {
     var g = IT._tg; if (!g) return null;
     var lines = (IT.trunkLines || []).filter(function (x) { return String(x).trim(); });
-    var F0 = clamp(TW * 0.15, 16, 110), F1 = F0 * 0.55, pad = 0.82;
-    var rows = [{ t: nameOf(root.m), f: F0, w: 800 }].concat(lines.map(function (t) { return { t: String(t).trim(), f: F1, w: 700 }; }));
-    function blockH(k) { var h = 0; rows.forEach(function (r, i) { h += r.f * k * (i ? 1.38 : 1.25); }); return h; }
-    var k = 1, maxH = g.H * 0.78;
+    var F0 = clamp(TW * 0.15, 16, 110), pad = 0.82;
+    // الشجرة المخصصة: الشخص أعلى الجذع ثم أبوه ثم جده… حتى الجد الأكبر، ثم أسماء الجذع
+    var chain = (IT.scopeChain || []).map(function (m) { return nameOf(m); });
+    var rows = [{ t: nameOf(root.m), f: F0, w: 800 }].concat(chain.concat(lines).map(function (t) { return { t: String(t).trim(), f: F0, w: 800 }; }));
+    function blockH(k) { var h = 0; rows.forEach(function (r, i) { h += r.f * k * 1.28; }); return h; }
+    var k = 1, maxH = g.H * 0.62;
     if (blockH(1) > maxH) k = maxH / blockH(1);
-    var cy = g.ty + g.H * 0.5, y = cy - blockH(k) / 2, maxW = 0, out = [];
+    // خط واحد لكل الأسطر: نصغّره حتى يتسع أطول سطر داخل الجذع
+    var gy = g.ty + g.H * 0.42;
+    rows.forEach(function (r) { c.font = r.w + ' ' + (r.f * k).toFixed(1) + 'px ' + IT.font; var tw0 = c.measureText(r.t).width, av0 = 2 * Math.min(g.hw(gy, -1), g.hw(gy, 1)) * pad; if (tw0 > av0) k *= av0 / tw0; });
+    var cy = g.ty + g.H * 0.42, y = cy - blockH(k) / 2, maxW = 0, out = [];
     rows.forEach(function (r, i) {
-      var fs = r.f * k, ry = y + fs * (i ? 1.38 : 1.25) / 2;
+      var fs = r.f * k, ry = y + fs * 1.28 / 2;
       c.font = r.w + ' ' + fs.toFixed(1) + 'px ' + IT.font;
       var tw = c.measureText(r.t).width, avail = 2 * Math.min(g.hw(ry - fs * 0.5, -1), g.hw(ry - fs * 0.5, 1)) * pad;
       if (tw > avail) { fs *= avail / tw; tw = avail; }
       out.push({ t: r.t, fs: fs, w: r.w, x: g.cx(ry), y: ry, tw: tw });
       if (tw > maxW) maxW = tw;
-      y += r.f * k * (i ? 1.38 : 1.25);
+      y += r.f * k * 1.28;
     });
     IT._ttY = out[0].y;
     IT._ttSmall = out[0].fs * s < 5;
@@ -9882,9 +9928,9 @@ if(document.readyState==='loading'){
     out.forEach(function (o, i) {
       if (o.fs * s < 3) return;
       c.font = o.w + ' ' + o.fs.toFixed(1) + 'px ' + IT.font;
-      c.lineJoin = 'round'; c.lineWidth = o.fs * (i ? 0.2 : 0.22); c.strokeStyle = 'rgba(35,20,8,.85)'; c.strokeText(o.t, o.x, o.y);
-      c.fillStyle = i ? '#f6e6c8' : '#fff6e6'; c.fillText(o.t, o.x, o.y);
-      if (i === 0 && out.length > 1) {   // فاصل رفيع تحت اسم الجد
+      c.lineJoin = 'round'; c.lineWidth = o.fs * 0.22; c.strokeStyle = 'rgba(35,20,8,.85)'; c.strokeText(o.t, o.x, o.y);
+      c.fillStyle = '#fff6e6'; c.fillText(o.t, o.x, o.y);
+      if (i === 0 && out.length > 1 && !(IT.scopeChain && IT.scopeChain.length)) {   // فاصل رفيع تحت اسم الجد
         c.strokeStyle = 'rgba(255,235,200,.45)'; c.lineWidth = Math.max(1, o.fs * 0.04);
         c.beginPath(); c.moveTo(o.x - o.tw * 0.35, o.y + o.fs * 0.68); c.lineTo(o.x + o.tw * 0.35, o.y + o.fs * 0.68); c.stroke();
       }
@@ -10336,6 +10382,7 @@ if(document.readyState==='loading'){
   // ══ طباعة الشجرة بحجم A0 (841 × 1189 مم) ══
   var A0 = { w: 841, h: 1189 };
   function famTitle() {
+    if (IT.scope && IT.root && !IT.root.virtual) return 'شجرة ' + scopeName(IT.root.m);
     var n = (typeof siteSettings !== 'undefined' && siteSettings && (siteSettings.familyName || siteSettings.siteName)) || '';
     return n ? ('شجرة ' + n) : 'شجرة العائلة';
   }
@@ -10346,13 +10393,14 @@ if(document.readyState==='loading'){
     IT.wK = PKs; finish();
     var b, tw, th;
     try { b = bounds(); tw = b.x1 - b.x0; th = b.y1 - b.y0; } catch (e) { IT.wK = 1; finish(); throw e; }
-    var showTitle = opts.title !== false, bgs = opts.bgs || null;
-    var M = 16, TOP = showTitle ? M + 36 : M, BOT = 18;   // هوامش بالمليمتر
+    var showTitle = opts.title !== false, bgs = opts.bgs || null, logo = showTitle ? (opts.logo || null) : null;
+    var LH = 34;                                                       // ارتفاع الشعار بالمليمتر
+    var M = 16, TOP = showTitle ? M + (logo ? LH + 8 : 36) : M, BOT = 18;   // هوامش بالمليمتر
     function fit(o) { var pw = (o === 'l' ? A0.h : A0.w) - M * 2, ph = (o === 'l' ? A0.w : A0.h) - TOP - BOT; return Math.min(pw / tw, ph / th); }
     var orient = opts.orient === 'l' || opts.orient === 'p' ? opts.orient : (fit('l') >= fit('p') ? 'l' : 'p');
     // الخلفية حسب اتجاه الورقة: العمودية للطباعة العمودية والأفقية للأفقية
     var bgImg = opts.bg || (bgs && bgs[orient]) || null;
-    if (bgImg) { M = opts.margin || 30; TOP = showTitle ? M + 36 : M; BOT = M; }
+    if (bgImg) { M = opts.margin || 30; TOP = showTitle ? M + (logo ? LH + 8 : 36) : M; BOT = M; }
     var mmW = orient === 'l' ? A0.h : A0.w, mmH = orient === 'l' ? A0.w : A0.h;
     var coarse = false; try { coarse = W.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     var dpi = opts.dpi || (coarse ? 100 : 150), cv = null, ctx = null;
@@ -10396,7 +10444,12 @@ if(document.readyState==='loading'){
     ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     var font = getComputedStyle(D.body).fontFamily || 'Tajawal, sans-serif';
     var disp = cssVar('--display-font', font);
-    if (showTitle) {
+    if (showTitle && logo) {   // شعار الموقع أعلى الورقة
+      var lw0 = logo.naturalWidth || logo.width, lh0 = logo.naturalHeight || logo.height, lhp = LH * pxmm, lwp = lw0 / lh0 * lhp;
+      if (lwp > cv.width * 0.6) { lwp = cv.width * 0.6; lhp = lwp * lh0 / lw0; }
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(logo, (cv.width - lwp) / 2, M * pxmm + (LH * pxmm - lhp) / 2, lwp, lhp);
+    } else if (showTitle) {
     ctx.fillStyle = '#5b3d22'; ctx.font = '800 ' + Math.round(22 * pxmm) + 'px ' + disp;
     ctx.fillText(famTitle(), cv.width / 2, (M + 14) * pxmm);
     var count = IT.nodes.filter(function (n) { return !n.virtual && (IT.gen == null || n.depth <= IT.gen); }).length;
@@ -10529,6 +10582,14 @@ if(document.readyState==='loading'){
     else if (act === 'file') pbgUpload(el && el.files && el.files[0], el && el.dataset.slot);
     else if (act === 'del-p' || act === 'del-l') pbgDelete(act.slice(-1));
   };
+  // شعار الموقع (من الإعدادات) للطباعة
+  var PLOGO = { src: null, img: null };
+  function logoLoad() {
+    var src = null; try { src = (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.logo) || null; } catch (e) {}
+    if (!src) { PLOGO.src = null; PLOGO.img = null; return Promise.resolve(null); }
+    if (PLOGO.src === src && PLOGO.img) return Promise.resolve(PLOGO.img);
+    return pbgImg(src).then(function (im) { PLOGO.src = src; PLOGO.img = im; return im; }, function () { PLOGO.img = null; return null; });
+  }
   function prepPrint() {
     pStatus('جاري تجهيز الشجرة بحجم A0…');
     ['ip-print', 'ip-pdf', 'ip-png'].forEach(function (id) { var b = byId(id); if (b) b.disabled = true; });
@@ -10539,7 +10600,7 @@ if(document.readyState==='loading'){
         var lin = byId('ip-lin'), orient = (D.querySelector('input[name="ip-or"]:checked') || {}).value || 'a';
         var bgOn = !!(byId('ip-bg') && byId('ip-bg').checked), tt = byId('ip-title');
         var sc = +((D.querySelector('input[name="ip-sz"]:checked') || {}).value || 1.25);
-        printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: !tt || tt.checked, scale: sc });
+        printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: !tt || tt.checked, logo: PLOGO.img, scale: sc });
         var img = byId('ip-img'); if (img) img.src = printJob.canvas.toDataURL('image/jpeg', 0.6);
         pStatus('A0 ' + (printJob.orient === 'l' ? 'أفقي' : 'عمودي') + (printJob.bg ? ' · مع الخلفية ' + OR_AR[printJob.orient] : (bgOn ? ' · لا توجد خلفية ' + OR_AR[printJob.orient] : '')) + ' · ' + printJob.canvas.width + '×' + printJob.canvas.height + ' بكسل (' + printJob.dpi + ' نقطة/إنش) · ارتفاع الأسماء ≈ ' + printJob.nameMM + ' مم' + (sc >= 1.5 ? ' · ⚠️ بهذا الحجم تتداخل بعض الأسماء والأوراق المتقاربة — راجع المعاينة' : ''));
         ['ip-print', 'ip-pdf', 'ip-png'].forEach(function (id) { var b = byId(id); if (b) b.disabled = false; });
@@ -10550,10 +10611,12 @@ if(document.readyState==='loading'){
     if (typeof W.openOv === 'function') W.openOv('ov-itree-print');
     var lw = byId('ip-lin-wrap'); if (lw) lw.style.display = IT.lit ? '' : 'none';
     pbgUi();
-    if (!PBG.tried && hasDb()) {
-      pStatus('جاري تحميل خلفيات الطباعة…');
-      pbgLoad().then(function () { var chk = byId('ip-bg'); if ((PBG.img.p || PBG.img.l) && chk) chk.checked = true; pbgUi(); prepPrint(); });
-    } else prepPrint();
+    var tl = byId('ip-title-lbl'); if (tl) tl.textContent = (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.logo) ? 'شعار الموقع أعلى الورقة' : 'اسم العائلة أعلى الورقة (لا يوجد شعار في الإعدادات)';
+    pStatus('جاري تجهيز الطباعة…');
+    Promise.all([logoLoad(), (!PBG.tried && hasDb()) ? pbgLoad() : Promise.resolve()]).then(function () {
+      var chk = byId('ip-bg'); if ((PBG.img.p || PBG.img.l) && chk && !IT._bgAsked) { chk.checked = true; IT._bgAsked = true; }
+      pbgUi(); prepPrint();
+    });
   };
   W.itreePrintRefresh = prepPrint;
   W.itreePrintGo = function (kind) {
@@ -10614,7 +10677,7 @@ if(document.readyState==='loading'){
     }
     pinListen();
     if ((!IT.built || IT.dirty) && !IT.edit) prepare();
-    editBtnVis();
+    editBtnVis(); scopeUi();
     if (!resize()) { setTimeout(W.itreeOpen, 60); return; }
     if (!IT.grown) {
       IT.grown = true;
@@ -10644,6 +10707,7 @@ if(document.readyState==='loading'){
   W.itreeMe = function () {
     var id = (typeof loggedInMemberId !== 'undefined') ? loggedInMemberId : null;
     if (id && IT.byId[id]) W.itreeFocus(id);
+    else if (id && IT.scope) { if (typeof toast === 'function') toast('أنت لست ضمن هذه الشجرة المخصصة', true); }
     else if (typeof toast === 'function') toast('سجّل دخولك برقم جوالك لتظهر في الشجرة', true);
   };
   // البحث داخل الشجرة التفاعلية
@@ -10651,7 +10715,7 @@ if(document.readyState==='loading'){
     var q = (byId('itree-q') && byId('itree-q').value || '').trim(), box = byId('itree-res');
     if (!box) return;
     if (!q) { box.innerHTML = ''; box.classList.remove('on'); return; }
-    var hits = members.filter(function (m) { return (m.name && m.name.indexOf(q) >= 0) || (m.fullName && m.fullName.indexOf(q) >= 0) || (m._fullName && m._fullName.indexOf(q) >= 0); })
+    var hits = members.filter(function (m) { return (!IT.scope || IT.byId[m.id]) && ((m.name && m.name.indexOf(q) >= 0) || (m.fullName && m.fullName.indexOf(q) >= 0) || (m._fullName && m._fullName.indexOf(q) >= 0)); })
       .sort(function (a, b) { return ((b.name === q) - (a.name === q)) || String(a.fullName || a.name).length - String(b.fullName || b.name).length; }).slice(0, 8);
     var esc2 = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
     box.innerHTML = hits.length ? hits.map(function (m) {
@@ -10682,20 +10746,24 @@ if(document.readyState==='loading'){
   // ══ ترتيب الشجرة يدوياً (للمدير): سحب الأغصان والأوراق وحفظ أماكنها في الموقع ══
   //  الترتيب المحفوظ: siteConfig/treeLayout — كل عضو يبقى في مكانه، والعضو الجديد يُضاف في أقرب مكان فارغ
   IT.pinned = null; IT.undo = [];
-  try { var pj = localStorage.getItem('itreePinned'); if (pj) IT.pinned = JSON.parse(pj); } catch (e) { IT.pinned = null; }
+  // شجرة مخصصة لشخص: لكل شجرة ترتيبها المحفوظ الخاص (treeLayout_<id>)
+  try { IT.scope = localStorage.getItem('itreeScope') || null; } catch (e) { IT.scope = null; }
+  function sfx(sc) { sc = sc === undefined ? IT.scope : sc; return sc ? '_' + sc : ''; }
+  function loadLocalPin() { try { var pj = localStorage.getItem('itreePinned' + sfx()); IT.pinned = pj ? JSON.parse(pj) : null; } catch (e) { IT.pinned = null; } }
+  loadLocalPin();
   function isAdm() { try { return typeof isAdmin !== 'undefined' && !!isAdmin; } catch (e) { return false; } }
   function hasDb() { try { return typeof db !== 'undefined' && !!db && (typeof configured === 'undefined' || !!configured); } catch (e) { return false; } }
   function pinKey(p) { return p && p.d ? (p.at || '') + ':' + Object.keys(p.d).length : ''; }
   function setPinned(p) {
     IT.pinned = p && p.d ? p : null;
-    try { if (IT.pinned) localStorage.setItem('itreePinned', JSON.stringify(IT.pinned)); else localStorage.removeItem('itreePinned'); } catch (e) {}
+    try { if (IT.pinned) localStorage.setItem('itreePinned' + sfx(), JSON.stringify(IT.pinned)); else localStorage.removeItem('itreePinned' + sfx()); } catch (e) {}
   }
   // أسطر الجذع (أسماء تحت اسم الجد الأكبر) — siteConfig/itreeTrunk
   try { IT.trunkLines = JSON.parse(localStorage.getItem('itreeTrunk') || '[]') || []; } catch (e) { IT.trunkLines = []; }
   function setTrunk(lines) {
     IT.trunkLines = (lines || []).map(function (x) { return String(x).trim(); }).filter(Boolean).slice(0, 12);
     try { localStorage.setItem('itreeTrunk', JSON.stringify(IT.trunkLines)); } catch (e) {}
-    IT.vbc = null; if (W.active === 'itree') draw();
+    IT.vbc = null; if (IT.built && IT.root) IT.needFinish = true; if (W.active === 'itree') draw();
   }
   function trunkListen() {
     if (IT._trL) return;
@@ -10720,7 +10788,7 @@ if(document.readyState==='loading'){
   W.itreeTrunkEdit = function () {
     if (!isAdm()) { if (typeof toast === 'function') toast('⛔ للمدير فقط', true); return; }
     var ta = byId('it-trunk-ta'); if (ta) ta.value = (IT.trunkLines || []).join('\n');
-    var nm = byId('it-trunk-root'); if (nm && IT.root) nm.textContent = nameOf(IT.root.m);
+    var nm = byId('it-trunk-root'); if (nm && IT.root) nm.textContent = IT.scopeChain && IT.scopeChain.length ? nameOf(IT.scopeChain[IT.scopeChain.length - 1]) : nameOf(IT.root.m);
     if (typeof W.openOv === 'function') W.openOv('ov-itree-trunk');
     setTimeout(function () { if (ta) ta.focus(); }, 250);
   };
@@ -10733,15 +10801,18 @@ if(document.readyState==='loading'){
     });
   };
   function pinListen() {
-    trunkListen();
-    if (IT._pinL) return;
+    trunkListen(); customsListen();
+    var dn = 'treeLayout' + sfx();
+    if (IT._pinL === dn) return;
     if (!hasDb()) {   // بدون Firebase (نسخة تجريبية): نحفظ في هذا المتصفح فقط
-      if (!IT._pinDemo) { IT._pinDemo = true; try { var dj = localStorage.getItem('itreePinnedDemo'); var dp = dj ? JSON.parse(dj) : null; if (pinKey(dp) !== pinKey(IT.pinned)) { setPinned(dp); IT.dirty = true; } } catch (e) {} }
+      if (IT._pinDemo !== dn) { IT._pinDemo = dn; try { var dj = localStorage.getItem('itreePinnedDemo' + sfx()); var dp = dj ? JSON.parse(dj) : null; if (pinKey(dp) !== pinKey(IT.pinned)) { setPinned(dp); IT.dirty = true; } } catch (e) {} }
       return;
     }
-    IT._pinL = true;
+    if (IT._pinU) { try { IT._pinU(); } catch (e) {} IT._pinU = null; }
+    IT._pinL = dn;
     try {
-      db.collection('siteConfig').doc('treeLayout').onSnapshot(function (doc) {
+      IT._pinU = db.collection('siteConfig').doc(dn).onSnapshot(function (doc) {
+        if (IT._pinL !== dn) return;
         var p = null;
         try { var dt = doc.exists ? doc.data() : null; if (dt && dt.json) p = JSON.parse(dt.json); } catch (e) { p = null; }
         if (pinKey(p) === pinKey(IT.pinned)) return;
@@ -10756,11 +10827,11 @@ if(document.readyState==='loading'){
     IT.nodes.forEach(function (n) { if (n.parent) p[n.id] = n.parent.id; });
     return { v: 1, d: saveCache(), p: p, at: new Date().toISOString(), n: IT.nodes.length };
   }
-  function savePin(data, quiet) {
-    var json = JSON.stringify(data);
-    if (!hasDb()) { try { localStorage.setItem('itreePinnedDemo', json); } catch (e) {} setPinned(data); return Promise.resolve(true); }
-    return db.collection('siteConfig').doc('treeLayout').set({ json: json, updated: data.at, count: data.n }).then(function () {
-      setPinned(data);
+  function savePin(data, quiet, sc) {
+    var json = JSON.stringify(data), cur = sc === undefined || (sc || null) === (IT.scope || null), key = sfx(sc === undefined ? IT.scope : sc);
+    if (!hasDb()) { try { localStorage.setItem('itreePinnedDemo' + key, json); } catch (e) {} if (cur) setPinned(data); return Promise.resolve(true); }
+    return db.collection('siteConfig').doc('treeLayout' + key).set({ json: json, updated: data.at, count: data.n }).then(function () {
+      if (cur) setPinned(data);
       if (!quiet && typeof pushLog === 'function') safe(function () { pushLog([], { info: 'تعديل أماكن الأغصان والأوراق في الشجرة التفاعلية', col: 'siteConfig' }); });
       return true;
     }, function (e) {
@@ -10881,8 +10952,8 @@ if(document.readyState==='loading'){
       IT.dirty = true; safe(W.itreeRefresh);
       if (typeof toast === 'function') toast('تمت العودة للترتيب التلقائي');
     };
-    if (!hasDb()) { try { localStorage.removeItem('itreePinnedDemo'); } catch (e) {} done(); return; }
-    db.collection('siteConfig').doc('treeLayout').set({ json: '', updated: new Date().toISOString(), count: 0 }).then(function () {
+    if (!hasDb()) { try { localStorage.removeItem('itreePinnedDemo' + sfx()); } catch (e) {} done(); return; }
+    db.collection('siteConfig').doc('treeLayout' + sfx()).set({ json: '', updated: new Date().toISOString(), count: 0 }).then(function () {
       if (typeof pushLog === 'function') safe(function () { pushLog([], { info: 'إعادة الشجرة التفاعلية للترتيب التلقائي', col: 'siteConfig' }); });
       done();
     }, function (e) { if (typeof toast === 'function') toast('⚠️ لم يتم — ' + (e && e.code === 'permission-denied' ? 'لا تملك صلاحية' : 'حاول مرة أخرى'), true); });
@@ -10898,6 +10969,118 @@ if(document.readyState==='loading'){
     if (typeof toast === 'function') toast('اسحب الأسماء والأوراق لترتيبها، ثم اضغط «حفظ»');
   };
 
+
+
+  // ══ الأشجار المخصصة: يُنشئها المدير لأي شخص — siteConfig/itreeCustom = { json: [{id, at, by}] } ══
+  try { IT.customs = JSON.parse(localStorage.getItem('itreeCustoms') || '[]') || []; } catch (e) { IT.customs = []; }
+  function scopeName(m) { return String((m && (m.fullName || m._fullName || m.name)) || '').trim() || '؟'; }
+  function memberById(id) { var L = (typeof members !== 'undefined' && members) ? members : []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  function setCustoms(l) { IT.customs = Array.isArray(l) ? l : []; try { localStorage.setItem('itreeCustoms', JSON.stringify(IT.customs)); } catch (e) {} scopeUi(); }
+  function customsListen() {
+    if (IT._cuL) return;
+    if (!hasDb()) { if (!IT._cuDemo) { IT._cuDemo = true; try { setCustoms(JSON.parse(localStorage.getItem('itreeCustomsDemo') || '[]')); } catch (e) {} } return; }
+    IT._cuL = true;
+    try {
+      db.collection('siteConfig').doc('itreeCustom').onSnapshot(function (doc) {
+        var l = []; try { var dt = doc.exists ? doc.data() : null; if (dt && dt.json) l = JSON.parse(dt.json) || []; } catch (e) { l = []; }
+        setCustoms(l);
+      }, function (e) { IT._cuL = false; try { console.warn('itreeCustom:', e && e.message); } catch (e2) {} });
+    } catch (e) { IT._cuL = false; }
+  }
+  function saveCustoms(l) {
+    if (!hasDb()) { try { localStorage.setItem('itreeCustomsDemo', JSON.stringify(l)); } catch (e) {} setCustoms(l); return Promise.resolve(true); }
+    return db.collection('siteConfig').doc('itreeCustom').set({ json: JSON.stringify(l), updated: new Date().toISOString() }).then(function () { setCustoms(l); return true; },
+      function (e) { if (typeof toast === 'function') toast('⚠️ لم يُحفظ' + (e && e.code === 'permission-denied' ? ' (لا تملك صلاحية)' : ''), true); return false; });
+  }
+  function scopeUi() {
+    var b = byId('itree-scope-btn');
+    if (b) {
+      var m = IT.scope ? memberById(IT.scope) : null;
+      b.textContent = (m ? '🌿 شجرة ' + (m.name || '') : '🌳 الشجرة الكاملة') + ' ▾';
+      var any = (IT.customs || []).length > 0;
+      b.style.display = (any || isAdm() || IT.scope) ? '' : 'none';
+    }
+    var hp = D.querySelector('#page-itree .page-hero p');
+    if (hp) {
+      if (!hp.dataset.orig) hp.dataset.orig = hp.textContent;
+      var mm = IT.scope ? memberById(IT.scope) : null;
+      hp.textContent = mm ? ('شجرة ' + scopeName(mm) + ' — الجذع: ' + (mm.name || '') + ' وآباؤه حتى الجد الأكبر • الأغصان الرئيسية أبناؤه') : hp.dataset.orig;
+    }
+    var mnu = byId('itree-scope-menu'); if (mnu && mnu.classList.contains('on')) renderScopeMenu();
+  }
+  function renderScopeMenu() {
+    var mnu = byId('itree-scope-menu'); if (!mnu) return;
+    var adm = isAdm(), h = '<button type="button" class="sc-it' + (!IT.scope ? ' on' : '') + '" data-scope="">🌳 الشجرة الكاملة</button>';
+    (IT.customs || []).forEach(function (c) {
+      var m = memberById(c.id); if (!m) return;
+      h += '<div class="sc-row"><button type="button" class="sc-it' + (IT.scope === c.id ? ' on' : '') + '" data-scope="' + bkEsc(c.id) + '">🌿 شجرة ' + bkEsc(scopeName(m)) + '</button>' +
+        (adm ? '<button type="button" class="sc-del" data-scope-del="' + bkEsc(c.id) + '" title="حذف هذه الشجرة المخصصة" aria-label="حذف">🗑️</button>' : '') + '</div>';
+    });
+    if (adm) h += '<button type="button" class="sc-add" data-scope-add="1">➕ شجرة مخصصة لشخص…</button>';
+    mnu.innerHTML = h;
+  }
+  function setScope(id) {
+    id = id || null;
+    if ((IT.scope || null) === id) return;
+    if (IT.edit) exitEdit(false);
+    try { clearLineage(); } catch (e) {}
+    IT.scope = id;
+    try { if (id) localStorage.setItem('itreeScope', id); else localStorage.removeItem('itreeScope'); } catch (e) {}
+    loadLocalPin(); IT._pinDemo = false; IT.gen = null; IT.gFrom = null;
+    IT.dirty = true; IT.grown = false; scopeUi();
+    if (W.active === 'itree') { pinListen(); W.itreeOpen(); }
+  }
+  W.itreeScope = setScope;
+  W.itreeScopeMenu = function (ev) {
+    var mnu = byId('itree-scope-menu'); if (!mnu) return;
+    if (ev) ev.stopPropagation();
+    var on = !mnu.classList.contains('on');
+    if (on) renderScopeMenu();
+    mnu.classList.toggle('on', on);
+  };
+  D.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var it = t.closest('[data-scope]'), del = t.closest('[data-scope-del]'), add = t.closest('[data-scope-add]'), mnu = byId('itree-scope-menu');
+    if (it) { mnu && mnu.classList.remove('on'); setScope(it.getAttribute('data-scope')); return; }
+    if (del) {
+      var id = del.getAttribute('data-scope-del'), m = memberById(id);
+      if (!W.confirm('حذف «شجرة ' + scopeName(m) + '» من قائمة الأشجار المخصصة؟\n(لا يُحذف أي عضو)')) return;
+      saveCustoms((IT.customs || []).filter(function (c) { return c.id !== id; })).then(function (ok) { if (ok && IT.scope === id) setScope(null); });
+      return;
+    }
+    if (add) { mnu && mnu.classList.remove('on'); W.itreeScopeNew(); return; }
+    if (mnu && mnu.classList.contains('on') && !t.closest('#itree-scope-menu') && !t.closest('#itree-scope-btn')) mnu.classList.remove('on');
+    var pick = t.closest('[data-scope-pick]');
+    if (pick) {
+      var pid = pick.getAttribute('data-scope-pick');
+      var l = (IT.customs || []).filter(function (c) { return c.id !== pid; });
+      l.unshift({ id: pid, at: new Date().toISOString(), by: bkWho() });
+      saveCustoms(l).then(function (ok) {
+        if (!ok) return;
+        if (typeof W.closeOv === 'function') W.closeOv('ov-itree-scope');
+        if (typeof pushLog === 'function' && hasDb()) safe(function () { pushLog([], { info: 'إنشاء شجرة تفاعلية مخصصة: ' + scopeName(memberById(pid)), col: 'siteConfig' }); });
+        if (typeof toast === 'function') toast('✅ تم إنشاء شجرة ' + scopeName(memberById(pid)));
+        setScope(pid);
+      });
+    }
+  });
+  W.itreeScopeNew = function () {
+    if (!isAdm()) { if (typeof toast === 'function') toast('⛔ للمدير فقط', true); return; }
+    var q = byId('it-scope-q'); if (q) q.value = '';
+    W.itreeScopeSearch();
+    if (typeof W.openOv === 'function') W.openOv('ov-itree-scope');
+    setTimeout(function () { if (q) q.focus(); }, 250);
+  };
+  W.itreeScopeSearch = function () {
+    var q = ((byId('it-scope-q') || {}).value || '').trim(), box = byId('it-scope-res'); if (!box) return;
+    var L = (typeof members !== 'undefined' && members) ? members : [], kids = {};
+    L.forEach(function (m) { if (m.parentId) kids[m.parentId] = (kids[m.parentId] || 0) + 1; });
+    var hits = L.filter(function (m) { return kids[m.id] && (!q || (m.name && m.name.indexOf(q) >= 0) || (m.fullName && m.fullName.indexOf(q) >= 0) || (m._fullName && m._fullName.indexOf(q) >= 0)); })
+      .sort(function (a, b) { return ((b.name === q) - (a.name === q)) || (kids[b.id] - kids[a.id]); }).slice(0, 30);
+    box.innerHTML = hits.length ? hits.map(function (m) {
+      return '<button type="button" data-scope-pick="' + bkEsc(m.id) + '"><b>' + bkEsc(m.name) + '</b><small>' + bkEsc(m.fullName || m._fullName || '') + '</small><i>' + kids[m.id] + ' أبناء</i></button>';
+    }).join('') : '<div class="it-none">' + (q ? 'لا يوجد اسم مطابق (من له أبناء)' : 'اكتب الاسم للبحث') + '</div>';
+  };
 
   // ══ النسخ الاحتياطية للشجرة التفاعلية: بيانات الأعضاء كاملة + أماكنهم ══
   //  siteConfig/itreeBkIndex = { json: [{id, at, by, kind, members, positions, size, n, pinned}] }
@@ -10916,7 +11099,7 @@ if(document.readyState==='loading'){
     var lay = layout || (IT.pinned && IT.pinned.d ? IT.pinned : { v: 1, d: saveCache(), p: bkParents(), at: new Date().toISOString(), n: IT.nodes.length });
     return bkMembers().then(function (ms) {
       return { format: 'itree-backup', v: 1, version: typeof APP_VERSION !== 'undefined' ? APP_VERSION : '', at: new Date().toISOString(), by: bkWho(), kind: kind,
-        family: famTitle(), pinned: !!(IT.pinned && IT.pinned.d) || !!layout, members: ms, layout: lay, trunk: (IT.trunkLines || []).slice(),
+        family: famTitle(), scope: IT.scope || null, pinned: !!(IT.pinned && IT.pinned.d) || !!layout, members: ms, layout: lay, trunk: (IT.trunkLines || []).slice(),
         counts: { members: ms.length, positions: Object.keys(lay.d || {}).length } };
     });
   }
@@ -10957,7 +11140,7 @@ if(document.readyState==='loading'){
     return bkMake(kind, layout).then(function (o) { obj = o; json = JSON.stringify(o); return bkWrite(id, json); })
       .then(function (n) {
         return bkIndexLoad().then(function (l) {
-          var it = { id: id, at: obj.at, by: obj.by, kind: kind, members: obj.counts.members, positions: obj.counts.positions, size: json.length, n: n, pinned: obj.pinned, ver: obj.version };
+          var it = { id: id, at: obj.at, by: obj.by, kind: kind, scope: obj.scope || null, members: obj.counts.members, positions: obj.counts.positions, size: json.length, n: n, pinned: obj.pinned, ver: obj.version };
           l = [it].concat(l.filter(function (x) { return x.id !== id; }));
           var drop = l.slice(BK.MAX); l = l.slice(0, BK.MAX);
           return bkIndexSave(l).then(function () { return Promise.all(drop.map(bkRemove)); }).then(function () { bkRender(); return it; });
@@ -10995,7 +11178,7 @@ if(document.readyState==='loading'){
     if (!l.length) { box.innerHTML = '<div class="bk-empty">' + (BK.list ? 'لا توجد نسخ محفوظة في الموقع بعد' : 'جاري التحميل…') + '</div>'; return; }
     box.innerHTML = l.map(function (it) {
       return '<div class="bk-item"><div class="bk-h"><span>' + bkEsc(bkFmt(it)) + '</span><span class="bk-k">' + bkEsc(BK_KIND[it.kind] || it.kind) + '</span></div>' +
-        '<div class="bk-m">' + it.members + ' فرد · ' + it.positions + ' مكان في الشجرة' + (it.pinned ? ' (ترتيب المدير)' : ' (ترتيب تلقائي)') + ' · ' + (it.size / 1048576).toFixed(1) + ' MB · ' + bkEsc(it.by || '') + '</div>' +
+        '<div class="bk-m">' + (it.scope ? '🌿 شجرة ' + bkEsc(scopeName(memberById(it.scope))) + ' · ' : '') + it.members + ' فرد · ' + it.positions + ' مكان في الشجرة' + (it.pinned ? ' (ترتيب المدير)' : ' (ترتيب تلقائي)') + ' · ' + (it.size / 1048576).toFixed(1) + ' MB · ' + bkEsc(it.by || '') + '</div>' +
         '<div class="bk-b"><button class="btn btn-outline-gold btn-sm" ' + (BK.busy ? 'disabled ' : '') + 'onclick="itreeBk(\'rl\',\'' + it.id + '\')">↩️ استرجاع الأماكن</button>' +
         '<button class="btn btn-ghost btn-sm" ' + (BK.busy ? 'disabled ' : '') + 'onclick="itreeBk(\'ra\',\'' + it.id + '\')">♻️ استرجاع الكل</button>' +
         '<button class="btn btn-ghost btn-sm" ' + (BK.busy ? 'disabled ' : '') + 'onclick="itreeBk(\'get\',\'' + it.id + '\')">⬇️ تنزيل</button>' +
@@ -11035,7 +11218,7 @@ if(document.readyState==='loading'){
           return commitOpsInChunks(ops).then(function () { return commitOpsInChunks(dels); });
         });
       });
-      if (hasLay) steps = steps.then(function () { var lay = Object.assign({}, obj.layout, { at: new Date().toISOString() }); return savePin(lay, true).then(function (ok) { if (!ok) throw new Error('layout'); }); });
+      if (hasLay) steps = steps.then(function () { var lay = Object.assign({}, obj.layout, { at: new Date().toISOString() }); return savePin(lay, true, obj.scope || null).then(function (ok) { if (!ok) throw new Error('layout'); if ((obj.scope || null) !== (IT.scope || null) && (!obj.scope || memberById(obj.scope))) setScope(obj.scope || null); }); });
       if (Array.isArray(obj.trunk)) steps = steps.then(function () { return saveTrunk(obj.trunk, true); });
       return steps;
     }).then(function () {
