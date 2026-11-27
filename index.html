@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V76 «الأرشيف»
+   شجرة العائلة — V77 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -1243,7 +1243,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V76 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V77 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1266,7 +1266,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V76'); } catch (e) { f.setAttribute('data-v', 'V76'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V77'); } catch (e) { f.setAttribute('data-v', 'V77'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -2053,7 +2053,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V76';
+const APP_VERSION='V77';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -8679,7 +8679,7 @@ if(document.readyState==='loading'){
 </script>
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  V76: الشجرة التفاعلية — شجرة واقعية للعائلة
+//  V77: الشجرة التفاعلية — شجرة واقعية للعائلة
 //  الجذع = الجد الأكبر · أغصان كبيرة لأبنائه، وكل من له أبناء غصن أصغر يحمل اسمه
 //  الأوراق الخضراء = من ليس له أبناء (الاسم داخل الورقة) · الضغط على أي اسم يفتح معلومات العضو
 //  التاج على شكل قبة: لكل عائلة جهة من التاج بقدر أفرادها، والأبناء والأوراق حول أبيهم مباشرة
@@ -8706,10 +8706,10 @@ if(document.readyState==='loading'){
   var GAP = 4;           // أقل مسافة بين اسمين
   var PHI = 3.4;         // اتساع التاج (راديان): أوسع من نصف دائرة فتنزل الأغصان الجانبية بجانب الجذع
   var STUB = 14;         // أقصر ساق
-  var LAYOUT_VER = 'v76-9';
+  var LAYOUT_VER = 'v77-12';
   var PROBE = 'عبدالرحمن محمد';
   // البحث عن المكان: الأوراق تنتشر حول أبيها، والأغصان تميل لجهة عائلتها من التاج
-  var K = { LPH: 1.7, IPH: 1.3, LNA: 15, INA: 11, KAL: 0.3, KAI: 0.7, KF: 0.15, LDOWN: 0.85, IDOWN: 0.55, LONG: 60, ORDER: 'dfs', WR: 0.9, FHI: 0.35, IW: 0.6 };
+  var K = { LPH: 1.7, IPH: 1.3, LNA: 15, INA: 11, KAL: 0.3, KAI: 0.7, KF: 0.15, LDOWN: 0.85, IDOWN: 0.55, LONG: 60, ORDER: 'dfs', WR: 0.9, ALG: 'pack', AA: 1.9, PA: 0.3, GRAV: 1, PASSES: 1, SP: 0.6, ST: 0.12, SLN: 1e9, XC: 400, ORD: 'smallR', FHI: 0.35, IW: 0.6 };
 
   // ── أدوات صغيرة ──
   function byId(id) { return D.getElementById(id); }
@@ -8735,6 +8735,15 @@ if(document.readyState==='loading'){
     return false;
   };
   Grid.prototype.add = function (o) { var m = this.m; this.each(o, function (k) { (m[k] = m[k] || []).push(o); return false; }); };
+  Grid.prototype.count = function (o, gap, skip) {
+    var m = this.m, st = ++this.st, c = 0;
+    this.each(o, function (k) {
+      var a = m[k]; if (!a) return false;
+      for (var i = 0; i < a.length; i++) { var q = a[i]; if (q._st === st) continue; q._st = st; if (skip && skip(q)) continue; if (segDist(o.s, q.s) < o.r + q.r + gap) c++; }
+      return false;
+    });
+    return c;
+  };
   Grid.prototype.hit = function (o, gap, skip) {
     var m = this.m, st = ++this.st;
     return this.each(o, function (k) {
@@ -8811,7 +8820,7 @@ if(document.readyState==='loading'){
     else {
       IT.fromCache = false;
       var t0 = performance.now();
-      layout(top);
+      if (K.ALG === 'pack') layoutPack(top); else layout(top);
       IT.layoutMs = Math.round(performance.now() - t0);
       var lst = cached.list.filter(function (e) { return e.k !== key; }); lst.unshift({ k: key, d: saveCache() });
       try { localStorage.removeItem('itreeLayout'); localStorage.setItem('itreeLayout', JSON.stringify({ list: lst.slice(0, 1) })); } catch (e) {}
@@ -9033,6 +9042,161 @@ if(document.readyState==='loading'){
     }
   }
 
+  // ══ V77: ترتيب من الأطراف إلى الجذع — كل عائلة متماسكة حول اسم أبيها ══
+  //  لكل عضو: نرتّب أوراقه وأبناءه (بعائلاتهم كاملة) حول نهاية غصنه في إطاره المحلي،
+  //  ثم يوضع هذا التجمّع كاملاً بأقرب مكان حول أبيه — فالأغصان قصيرة ومستقيمة والأقارب متجاورون.
+  function layoutPack(root) {
+    var N = IT.nodes.length, cwE = 97 * Math.sqrt(N), twE = Math.max(root.w * 2, Math.min(cwE * 0.05, 260), 46);
+    var thE = Math.max(220, Math.min(cwE * 0.16, 900), root.tw * 1.9 + 60);
+    var YLl = thE * 0.72;                                  // حد الأرض (في إطار الجذع: x ≥ -YLl)
+    function tp(p, ca, sa, tx, ty) { var q = p.s; return { s: [tx + q[0] * ca - q[1] * sa, ty + q[0] * sa + q[1] * ca, tx + q[2] * ca - q[3] * sa, ty + q[2] * sa + q[3] * ca], r: p.r, k: p.k, j: p.j }; }
+    function fits(prims, g, ca, sa, tx, ty, isRoot) {
+      for (var i = 0; i < prims.length; i++) {
+        var q = tp(prims[i], ca, sa, tx, ty);
+        if (isRoot && (Math.min(q.s[0], q.s[2]) - q.r < -YLl || (Math.min(q.s[0], q.s[2]) < twE * 0.3 && Math.min(Math.abs(q.s[1]), Math.abs(q.s[3])) - q.r < twE * 0.75 && (q.s[1] * q.s[3] <= 0 || Math.min(Math.abs(q.s[1]), Math.abs(q.s[3])) - q.r < twE * 0.75)))) {
+          // في إطار الجذع: لا تحت الأرض، ولا فوق الجذع نفسه
+          if (Math.min(q.s[0], q.s[2]) - q.r < -YLl) return false;
+          if (Math.max(q.s[0], q.s[2]) < 0 && Math.min(Math.abs(q.s[1]), Math.abs(q.s[3])) - q.r < twE * 0.7) return false;
+        }
+        if (g.hit(q, GAP)) return false;
+      }
+      return true;
+    }
+    function lay(n) {
+      var i, ch = n.ch, sons = [], lvs = [];
+      for (i = 0; i < ch.length; i++) { if (ch[i].leaf) lvs.push(ch[i]); else { lay(ch[i]); sons.push(ch[i]); } }
+      var g = new Grid(48), prims = [], isRoot = !n.parent;
+      function put(p) { g.add(p); prims.push(p); }
+      // اسم العضو نفسه على غصنه (خلف المفصل) — أو الجذع للجد الأكبر
+      if (!isRoot) put({ s: [-(n.pill - n.w / 2), 0, 0, 0], r: n.w / 2, k: 'pill', j: n.id });
+      else put({ s: [0, 0, -thE * 2, 0], r: twE * 0.62, k: 'trunk' });
+      var r0 = n.w / 2 + 2, maxW = 0;
+      sons.forEach(function (c) { if (c.w > maxW) maxW = c.w; });
+      var rJ = n.w / 2 + maxW + 6;                              // عقدة التفرع: تلتقي فيها الأغصان
+      var A = isRoot ? 1.75 : K.AA, ANG = [0];
+      var skipLeaf = function (q) { return q.k === 'leaf' || q.j === n.id || q.k === 'trunk'; };   // الغصن يمر خلف الأوراق فقط
+      var sonIds = {}; sons.forEach(function (c) { sonIds[c.id] = 1; });
+      var skipKnot = function (q) { return q.k === 'leaf' || q.j === n.id || q.k === 'trunk' || (q.k === 'pill' && sonIds[q.j]); };   // عند المفصل: تلتقي بدايات أغصان الإخوة طبيعياً
+      function corBlocked(ca, sa, ce, w) {
+        var m = Math.min(ce, rJ);
+        if (m > r0 && g.hit({ s: [r0 * ca, r0 * sa, m * ca, m * sa], r: w }, GAP, skipKnot)) return true;
+        if (ce > rJ && g.hit({ s: [rJ * ca, rJ * sa, ce * ca, ce * sa], r: w }, GAP, skipLeaf)) return true;
+        return false;
+      }
+      for (var a0 = 0.07; a0 <= A + 1e-9; a0 += 0.07) { ANG.push(a0); ANG.push(-a0); }
+      // ورقة: من نقطة على اسم الأب (أو من مفصله) باتجاه a
+      function placeLeafL(c, mode) {
+        var anchors = [{ x: 0, pen: 0, end: true }];
+        if (!isRoot) { var pl = n.pill; [0.25, 0.5, 0.75].forEach(function (t, k) { anchors.push({ x: -pl * t, pen: 2 + k * 2, end: false }); }); }
+        var best = null, caps = mode === 0 ? [44] : [44, 110, 260];
+        for (var ci = 0; ci < caps.length && !best; ci++) {
+          for (var ai = 0; ai < anchors.length; ai++) {
+            var An = anchors[ai];
+            for (var gi = 0; gi < ANG.length; gi++) {
+              var a = ANG[gi] + (hash(c.id + 'a' + gi) - 0.5) * 0.05, aa = Math.abs(a);
+              if (An.end) { if (aa > 1.9) continue; if (mode === 0 && sons.length && aa < 0.85) continue; }   // الأمام محجوز للأبناء
+              else if (aa < 0.55 || aa > 1.6) continue;                                                     // على جانبي الاسم
+              var ca = Math.cos(a), sa = Math.sin(a), ax = Math.cos(a + c.lj * 0.4), ay = Math.sin(a + c.lj * 0.4);
+              var d0 = An.end ? r0 : n.w / 2 + 2;
+              for (var d = d0; d <= caps[ci]; d += 3) {
+                var cost = d + An.pen + aa * 3;
+                if (best && cost >= best.cost) break;
+                var bx = An.x + ca * d, by = sa * d;
+                if (isRoot && bx < -YLl) break;
+                var q = { s: [bx + ax * c.lw * 0.45, by + ay * c.lw * 0.45, bx + ax * (c.ll - c.lw * 0.45), by + ay * (c.ll - c.lw * 0.45)], r: c.lw / 2, k: 'leaf' };
+                if (isRoot && (Math.min(q.s[0], q.s[2]) - q.r < -YLl)) continue;
+                if (!g.hit(q, GAP)) { best = { cost: cost, q: q, a: a, d: d, at: -An.x }; break; }
+              }
+            }
+          }
+        }
+        if (!best) return false;
+        put(best.q); c.la = best.a; c.L = best.d; c.at = best.at; c.lax = best.a + c.lj * 0.4;
+        return true;
+      }
+      // 1) الأوراق على جانبي الاسم أولاً (ملاصقة لاسم أبيها)
+      var rest = [];
+      lvs.forEach(function (c) { if (!placeLeafL(c, 0)) rest.push(c); });
+      // 2) الأبناء بعائلاتهم — الأكبر أولاً، كل واحد بأقرب مكان أمام اسم أبيه
+      // لكل ابن جهة حول أبيه بقدر عائلته (الأكبر سناً يميناً) — فلا تسدّ عائلةٌ طريقَ غصن أخيه
+      if (sons.length > 1 && n.size >= K.SLN) {
+        var totW = 0; sons.forEach(function (c) { c._sw = Math.pow(c.size, K.SP); totW += c._sw; });
+        var span = Math.min(2 * A, 0.5 + 0.55 * sons.length) , cur = span / 2;
+        sons.forEach(function (c) { var w = span * c._sw / totW; c._s1 = cur; c._s0 = cur - w; cur -= w; });
+      } else sons.forEach(function (c) { c._s0 = -A; c._s1 = A; });
+      sons.slice().sort(function (x, y) { return (K.ORD === 'small' || (K.ORD === 'smallR' && !isRoot)) ? x.size - y.size : K.ORD === 'alt' ? (Math.pow(y.size, 0.5) * (y.depth ? 1 : 1)) - Math.pow(x.size, 0.5) : y.size - x.size; }).forEach(function (c) {
+        var best = null, Lmin = r0 + c.pill + 4, grav = K.GRAV;
+        function srch(lo, hi, mid, gv) {
+          for (var gi = 0; gi < ANG.length; gi++) {
+            var a = ANG[gi], pen = 1 + K.PA * Math.abs(a - mid);
+            if (a < lo || a > hi) continue;
+            if (gv < 1 && n._abs != null && Math.sin(n._abs + a) > gv) continue;
+            if (best && Lmin * pen >= best.cost) continue;
+            var ca = Math.cos(a), sa = Math.sin(a), L = Lmin, step = 4;
+            for (var it = 0; it < 400; it++) {
+              if (best && L * pen >= best.cost) break;
+              var ce = L - c.pill;
+              if (ce > r0 && corBlocked(ca, sa, ce, c.w / 2)) break;   // الغصن لا يعبر غصناً أو اسماً
+              if (fits(c.prims, g, ca, sa, L * ca, L * sa, isRoot)) { best = { cost: L * pen, a: a, L: L }; break; }
+              L += step; step = Math.min(step * 1.18, 40);
+            }
+          }
+        }
+        // أولاً في جهة هذا الابن، ثم في أي جهة، ثم دون شرط الجاذبية
+        srch(c._s0 - K.ST, c._s1 + K.ST, (c._s0 + c._s1) / 2, grav);
+        if (!best) srch(-A, A, 0, grav);
+        if (!best && grav < 1) srch(-A, A, 0, 1);
+        if (!best) srch(-Math.PI * 0.95, Math.PI * 0.95, 0, 1);
+        if (!best) { // احتياط نادر: المكان الذي يعبر فيه غصنه أقل ما يمكن
+          for (var gj = 0; gj < ANG.length; gj++) {
+            var a3 = ANG[gj], c3 = Math.cos(a3), s3 = Math.sin(a3), L3 = Lmin, st3 = 6;
+            for (var i3 = 0; i3 < 300; i3++) {
+              if (best && L3 >= best.cost) break;
+              if (fits(c.prims, g, c3, s3, L3 * c3, L3 * s3, isRoot)) {
+                var ce3 = L3 - c.pill, nx = ce3 > r0 ? g.count({ s: [r0 * c3, r0 * s3, ce3 * c3, ce3 * s3], r: c.w / 2 }, GAP, skipKnot) : 0;
+                var cost3 = L3 * (1 + K.PA * Math.abs(a3)) + nx * K.XC;
+                if (!best || cost3 < best.cost) best = { a: a3, L: L3, cost: cost3 };
+                break;
+              }
+              L3 += st3; st3 = Math.min(st3 * 1.15, 50);
+            }
+          }
+          if (!best) best = { a: 0, L: Lmin + 4000 };
+        }
+        c.la = best.a; c.L = best.L;
+        var ca2 = Math.cos(best.a), sa2 = Math.sin(best.a);
+        for (var k = 0; k < c.prims.length; k++) put(tp(c.prims[k], ca2, sa2, best.L * ca2, best.L * sa2));
+        var ce2 = best.L - c.pill; if (ce2 > r0) put({ s: [r0 * ca2, r0 * sa2, ce2 * ca2, ce2 * sa2], r: c.w / 2, k: 'cor', j: n.id });   // الغصن كاملاً من المفصل
+      });
+      // 3) ما تبقى من الأوراق: في أقرب مكان متاح
+      rest.forEach(function (c) { if (!placeLeafL(c, 1)) { c.la = 0; c.L = r0; c.at = 0; c.lax = 0; } });
+      // نرتّب العناصر من الأقرب للمفصل للأبعد (لفحص أسرع عند وضع هذه العائلة حول أبيها)
+      prims.forEach(function (p) { p._d = Math.min(Math.hypot(p.s[0], p.s[1]), Math.hypot(p.s[2], p.s[3])); });
+      prims.sort(function (x, y) { return x._d - y._d; });
+      if (!isRoot) n.prims = prims.filter(function (p) { return p.k !== 'trunk'; });
+      for (i = 0; i < sons.length; i++) sons[i].prims = null;          // لم نعد نحتاجها
+    }
+    // عدة مرات: كل مرة تستفيد من اتجاهات المرة السابقة لتطبيق الجاذبية على الأغصان
+    for (var pass = 0; pass < K.PASSES; pass++) {
+      lay(root); placeG(root, 0, 0, -Math.PI / 2);
+      IT.nodes.forEach(function (x) { x._abs = Math.atan2(x.uy, x.ux); });
+    }
+    IT.nodes.forEach(function (x) { x._abs = null; });
+    // التموضع في العالم
+    function placeG(n, jx, jy, A) {
+      n.x0 = jx; n.y0 = jy; n.ux = Math.cos(A); n.uy = Math.sin(A);
+      n.ch.forEach(function (c) {
+        if (c.leaf) {
+          var ax = jx - Math.cos(A) * c.at, ay = jy - Math.sin(A) * c.at, da = A + c.la;
+          c.ax = ax; c.ay = ay; c.x0 = ax + Math.cos(da) * c.L; c.y0 = ay + Math.sin(da) * c.L;
+          c.ux = Math.cos(A + c.lax); c.uy = Math.sin(A + c.lax);
+        } else {
+          var a = A + c.la; placeG(c, jx + Math.cos(a) * c.L, jy + Math.sin(a) * c.L, a);
+        }
+      });
+    }
+  }
+
   // بعد الترتيب: نقاط الرسم والحدود
   function finish() {
     var root = IT.root;
@@ -9062,8 +9226,9 @@ if(document.readyState==='loading'){
       n.sx = n.x0 - n.ux * n.pill; n.sy = n.y0 - n.uy * n.pill;              // بداية الاسم
       n.lx = n.x0 - n.ux * n.pill / 2; n.ly = n.y0 - n.uy * n.pill / 2;      // وسط الاسم
       var dx = n.sx - n.px, dy = n.sy - n.py, d = Math.hypot(dx, dy);
-      var k1 = d * 0.42, k2 = d * 0.38;
-      var bz = [n.px, n.py, n.px + p.ux * k1, n.py + p.uy * k1, n.sx - n.ux * k2, n.sy - n.uy * k2, n.sx, n.sy];
+      // غصن شبه مستقيم بانحناءة طبيعية خفيفة جداً
+      var bow = d * 0.025 * (hash(n.id + 'w') > 0.5 ? 1 : -1), nxp = -dy / (d || 1), nyp = dx / (d || 1);
+      var bz = [n.px, n.py, n.px + dx / 3 + nxp * bow, n.py + dy / 3 + nyp * bow, n.px + dx * 2 / 3 + nxp * bow, n.py + dy * 2 / 3 + nyp * bow, n.sx, n.sy];
       // نقاط المنحنى (للرسم المتدرج وحركة النمو)
       var pts = [], acc = [0], N = Math.max(4, Math.min(18, Math.round(d / 18)));
       for (var i = 0; i <= N; i++) {
