@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V87 «الأرشيف»
+   شجرة العائلة — V88 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -137,6 +137,20 @@ html:not(.gsap-on) .orb-b{animation:orbB 58s ease-in-out infinite alternate}
 .loader-star{width:86px;height:86px;position:relative}
 .loader-star svg{width:100%;height:100%;overflow:visible}
 .loader-star .ls-outer{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:120;stroke-dashoffset:120;animation:lsDraw 1.6s var(--spring) infinite alternate;transform-origin:center}
+/* V88: شجرة تنمو أثناء التحميل — جذع ثم ثلاثة أغصان ثم أغصان أصغر ثم أوراق */
+.loader-tree{width:110px;height:110px}
+.loader-tree path{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.loader-tree .lt-trunk{stroke-width:7;animation:ltT 2.4s ease-out infinite}
+.loader-tree .lt-b1{stroke-width:3.6;animation:ltB1 2.4s ease-out infinite}
+.loader-tree .lt-b2{stroke-width:2;animation:ltB2 2.4s ease-out infinite}
+.loader-tree .lt-leaves ellipse{fill:#5f9a45;opacity:0;transform-box:fill-box;transform-origin:center;animation:ltL 2.4s ease-out infinite}
+.loader-tree .lt-leaves ellipse:nth-child(even){fill:#79ad4f}
+.loader-tree .lt-leaves ellipse:nth-child(3n){animation-delay:.06s}.loader-tree .lt-leaves ellipse:nth-child(3n+1){animation-delay:.12s}
+@keyframes ltT{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}18%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltB1{0%,15%{stroke-dashoffset:1;opacity:0}17%{opacity:1}36%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltB2{0%,32%{stroke-dashoffset:1;opacity:0}34%{opacity:1}52%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltL{0%,50%{opacity:0;transform:scale(0)}64%{opacity:1;transform:scale(1.15)}70%{transform:scale(1)}88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.loader-tree path{stroke-dashoffset:0;animation:none}.loader-tree .lt-leaves ellipse{opacity:1;animation:none}}
 .loader-star .ls-inner{fill:var(--gold);opacity:.9;transform-origin:12px 12px;animation:lsSpin 6s linear infinite}
 .loader-star svg>g{transform-origin:12px 12px;animation:lsSpin 14s linear infinite reverse}
 @keyframes lsDraw{to{stroke-dashoffset:0}}
@@ -631,7 +645,7 @@ html:not(.gsap-on) .lightbox.on{animation:overlayIn .2s ease}
   -webkit-mask-image:var(--lattice),radial-gradient(ellipse 80% 70% at 50% 30%,#000,transparent);-webkit-mask-composite:source-in;-webkit-mask-size:64px 64px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;
   mask-image:var(--lattice),radial-gradient(ellipse 80% 70% at 50% 30%,#000,transparent);mask-composite:intersect;mask-size:64px 64px,100% 100%;mask-repeat:repeat,no-repeat}
 .hero-content{position:absolute;bottom:0;left:0;right:0;padding:2rem max(1.4rem,5vw) 3.2rem;color:#fff;z-index:2;max-width:1040px;margin:0 auto}
-.hero-content::before{content:'';display:block;width:30px;height:30px;margin-bottom:1rem;background:var(--gold2);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;filter:drop-shadow(0 0 12px var(--gold))}
+.hero-content::before{content:none;display:none}   /* V88: بلا شكل ثماني */
 .hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);padding:.32rem .9rem;border-radius:20px;font-size:.74rem;font-weight:700;margin-bottom:.9rem;position:relative;overflow:hidden}
 .hero h1{font-family:var(--display-font);font-size:clamp(2rem,6.4vw,3.5rem);font-weight:600;line-height:1.25;margin-bottom:.7rem;max-width:16em;
   color:#fff;letter-spacing:0;word-spacing:normal;font-kerning:normal;font-variant-ligatures:normal;text-wrap:balance;
@@ -647,7 +661,7 @@ html:not(.gsap-on) .lightbox.on{animation:overlayIn .2s ease}
 .home-sec-header::after{content:'';flex:1;height:1px;background:linear-gradient(to left,var(--glass-brd),transparent)}
 .home-sec-label{font-size:.7rem;font-weight:800;color:var(--gold);margin-bottom:.25rem}
 .home-sec-title{font-family:var(--display-font);font-size:clamp(1.35rem,3.4vw,1.75rem);color:var(--ink);font-weight:600;line-height:1.35;display:flex;align-items:center;gap:.55rem}
-.home-sec-title::before{content:'';width:.6em;height:.6em;flex-shrink:0;background:var(--gold);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.home-sec-title::before{content:none;display:none}.ql-item::after,.about-block::before{content:none;display:none}
 .lineage-sec .home-sec-header{justify-content:center}
 .lineage-sec .home-sec-header::after{display:none}
 .stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem}
@@ -783,7 +797,13 @@ a.ftree-img:hover{transform:translateY(-4px) rotate(-.6deg)}
 /* ══ المستخدم في القائمة ══ */
 .drawer-user{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;margin:0 .7rem .5rem;padding:.75rem .85rem;border:1px solid var(--glass-brd);border-radius:16px;background:var(--sand2)}
 .drawer-user .du-txt{flex:1;min-width:0;font-size:.78rem;color:var(--ink3);line-height:1.5}
-.drawer-user .du-txt b{display:block;font-size:.92rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-user .du-txt b{display:block;font-size:.95rem;color:var(--ink);white-space:normal;word-break:break-word;line-height:1.45;margin:.15rem 0}
+/* V88: معلومات الدخول بأسطر واضحة: العنوان، ثم الاسم، ثم الجوال والصلاحية، ثم الأزرار تحتها */
+.drawer-user .du-row{display:flex;flex-direction:column;align-items:stretch;gap:.55rem}
+.drawer-user .du-lbl{display:block;font-size:.74rem;color:var(--ink3)}
+.drawer-user .du-phone{display:block;font-size:.78rem;color:var(--ink3);font-variant-numeric:tabular-nums;text-align:right}
+.drawer-user .du-role{display:inline-block;margin-top:.3rem}
+.drawer-user .du-row .btn{width:100%}
 .du-row{display:flex;align-items:center;gap:.6rem}
 .du-role{display:inline-block;margin-top:.2rem;font-size:.7rem;font-weight:800;color:var(--gold);background:var(--gold-dim);border:1px solid var(--glass-brd);border-radius:20px;padding:.05rem .55rem}
 .du-role:empty{display:none}
@@ -800,6 +820,8 @@ a.ftree-img:hover{transform:translateY(-4px) rotate(-.6deg)}
 /* ══ الإعدادات ══ */
 .settings-section{background:var(--sand2);border:1px solid var(--line);border-radius:var(--r);padding:1.05rem 1.1rem;margin-bottom:.85rem}
 .settings-sec-title{font-size:.84rem;color:var(--gold);font-weight:800;margin-bottom:.85rem}
+.set-check{display:flex;align-items:center;gap:.55rem;font-size:.88rem;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:.4rem}
+.set-check input{width:20px;height:20px;accent-color:var(--gold)}
 .settings-section .field input,.settings-section .field select,.settings-section .field textarea,#ov-settings .settings-section input:not([type=color]):not([type=file]){background:var(--surface2)}
 
 /* ══ ترويسة أقسام متفرقة ══ */
@@ -979,6 +1001,8 @@ input:focus,select:focus,textarea:focus{outline:none}
 .itree-scope-menu .sc-it{flex:1}
 .itree-scope-menu .sc-it.on{background:var(--gold-dim);color:var(--gold)}
 .itree-scope-menu button:hover{background:var(--gold-dim)}
+.itree-scope-menu .sc-st{font-size:.66rem;font-weight:700;color:var(--ink3);margin-inline-start:.3rem}.itree-scope-menu .sc-st.pub{color:var(--ok,#2e7d52)}
+.itree-scope-menu .sc-pub{font-size:.72rem;white-space:nowrap;color:var(--gold)}
 .itree-scope-menu .sc-add{color:var(--gold);border-top:1px solid var(--glass-brd);border-radius:0 0 11px 11px}
 #ov-itree-scope .ip-note{font-size:.8rem;color:var(--ink2);line-height:1.7;margin:.2rem 0 .7rem}
 .it-scope-res{display:flex;flex-direction:column;gap:.3rem;max-height:46vh;overflow:auto}
@@ -1008,6 +1032,8 @@ input:focus,select:focus,textarea:focus{outline:none}
 .ip-bg-info{font-size:.72rem;color:var(--ink3);flex:1 1 120px}
 .ip-bg-row{display:flex;align-items:center;gap:.45rem;width:100%;flex-wrap:wrap}
 .ip-bg-row .ip-lbl{min-width:3.6rem}
+.ip-bg-row .ip-lbl small{font-weight:500;color:var(--ink3);font-size:.68rem}
+#ov-mprint .ip-opts{margin-bottom:.7rem}
 #ip-or-note small{color:var(--gold);font-weight:700}
 /* V79: ترتيب الشجرة يدوياً (للمدير) */
 #itree-editbar{position:absolute;top:.8rem;left:50%;transform:translateX(-50%);display:none;flex-direction:column;gap:.35rem;align-items:stretch;background:var(--glass);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:18px;padding:.55rem .65rem;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:4;width:min(440px,calc(100% - 8.5rem));color:var(--ink)}
@@ -1043,7 +1069,21 @@ input:focus,select:focus,textarea:focus{outline:none}
 <div id="aurora"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="pattern"></div></div>
 <div id="app">
 <div id="loader">
-  <div class="loader-star" aria-hidden="true"><svg viewBox="0 0 24 24"><g><polygon class="ls-outer" points="12,1 15.2,4.2 19.8,4.2 19.8,8.8 23,12 19.8,15.2 19.8,19.8 15.2,19.8 12,23 8.8,19.8 4.2,19.8 4.2,15.2 1,12 4.2,8.8 4.2,4.2 8.8,4.2" pathLength="120"/></g><polygon class="ls-inner" points="12,1 15.2,4.2 19.8,4.2 19.8,8.8 23,12 19.8,15.2 19.8,19.8 15.2,19.8 12,23 8.8,19.8 4.2,19.8 4.2,15.2 1,12 4.2,8.8 4.2,4.2 8.8,4.2" transform="translate(12 12) scale(.32) translate(-12 -12)"/></svg></div>
+  <div class="loader-star loader-tree" aria-hidden="true"><svg viewBox="0 0 100 100">
+    <path class="lt-trunk" d="M50 97 C49 86 51 76 50 62" pathLength="1"/>
+    <path class="lt-b1" d="M50 64 C45 56 38 50 29 45" pathLength="1"/><path class="lt-b1" d="M50 62 C50 52 50 44 50 33" pathLength="1"/><path class="lt-b1" d="M50 64 C55 56 62 50 71 45" pathLength="1"/>
+    <path class="lt-b2" d="M37 50 C32 49 27 50 21 53" pathLength="1"/><path class="lt-b2" d="M34 48 C32 42 32 37 34 31" pathLength="1"/>
+    <path class="lt-b2" d="M50 44 C46 39 43 35 39 30" pathLength="1"/><path class="lt-b2" d="M50 42 C54 37 57 33 61 28" pathLength="1"/>
+    <path class="lt-b2" d="M63 50 C68 49 73 50 79 53" pathLength="1"/><path class="lt-b2" d="M66 48 C68 42 68 37 66 31" pathLength="1"/>
+    <g class="lt-leaves">
+      <ellipse cx="20" cy="53" rx="4.6" ry="3" transform="rotate(-25 20 53)"/><ellipse cx="34" cy="29" rx="3" ry="4.6" transform="rotate(10 34 29)"/>
+      <ellipse cx="38" cy="28" rx="3" ry="4.4" transform="rotate(-30 38 28)"/><ellipse cx="50" cy="30" rx="3.2" ry="4.8"/>
+      <ellipse cx="62" cy="26" rx="3" ry="4.4" transform="rotate(30 62 26)"/><ellipse cx="66" cy="29" rx="3" ry="4.6" transform="rotate(-10 66 29)"/>
+      <ellipse cx="80" cy="53" rx="4.6" ry="3" transform="rotate(25 80 53)"/><ellipse cx="28" cy="44" rx="4" ry="2.8" transform="rotate(-35 28 44)"/>
+      <ellipse cx="72" cy="44" rx="4" ry="2.8" transform="rotate(35 72 44)"/><ellipse cx="44" cy="36" rx="2.6" ry="3.8" transform="rotate(-25 44 36)"/>
+      <ellipse cx="56" cy="35" rx="2.6" ry="3.8" transform="rotate(25 56 35)"/>
+    </g>
+  </svg></div>
   <div class="loader-txt">جاري التحميل…</div>
 </div>
 <div class="a2hs" id="a2hs" role="dialog" aria-label="أضف الموقع للشاشة الرئيسية"></div>
@@ -1299,12 +1339,12 @@ input:focus,select:focus,textarea:focus{outline:none}
   </nav>
   <div class="drawer-user" id="drawer-user" style="display:none">
     <div class="du-row">
-      <div class="du-txt">مسجّل الدخول باسم<b id="drawer-user-name"></b><span class="du-role" id="drawer-user-role"></span></div>
+      <div class="du-txt"><span class="du-lbl">مسجّل الدخول باسم:</span><b id="drawer-user-name"></b><span class="du-phone" id="drawer-user-phone" dir="ltr"></span><span class="du-role" id="drawer-user-role"></span></div>
       <button class="btn btn-sm btn-danger" onclick="phoneLogout()">تسجيل الخروج</button>
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V87 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V88 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1327,7 +1367,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V87'); } catch (e) { f.setAttribute('data-v', 'V87'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V88'); } catch (e) { f.setAttribute('data-v', 'V88'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -1364,6 +1404,8 @@ input:focus,select:focus,textarea:focus{outline:none}
         </select>
       </div>
       <div class="field" id="m-spouse-wrap" style="grid-column:1/-1"><label id="m-spouse-lbl">اسم الزوجة</label><input id="m-spouse" placeholder="الاسم الكامل"></div>
+      <div class="field" style="grid-column:1/-1"><label>اسم الأم</label><input id="m-mother" placeholder="الاسم الكامل"></div>
+      <div class="field" style="grid-column:1/-1"><label>إخوة من الأم <small style="color:var(--ink3)">(افصل بين الأسماء بفاصلة)</small></label><input id="m-msibs" placeholder="مثال: محمد، سارة"></div>
       <div class="field"><label>الجوال</label><input id="m-phone" placeholder="05xxxxxxxx" dir="ltr" type="tel"></div>
       <div class="field"><label>البريد</label><input id="m-email" placeholder="email@..." dir="ltr" type="email"></div>
       <div class="field"><label>جهة العمل</label><input id="m-company" placeholder="الشركة"></div>
@@ -1403,28 +1445,20 @@ input:focus,select:focus,textarea:focus{outline:none}
   <div class="modal" style="max-width:480px">
     <div class="modal-handle"></div>
     <div class="modal-title" style="text-align:center">🖨️ طباعة الشجرة — A0</div>
-    <p class="ip-note">تُطبع الشجرة كاملة بكل الأسماء على ورقة واحدة بحجم A0 (84 × 119 سم)، وتُطبع الأجيال الظاهرة حسب شريط الأجيال.</p>
+    <p class="ip-note">تُطبع الشجرة كاملة بكل الأسماء على ورقة واحدة عمودية بحجم A0 (84 × 119 سم)، وتُطبع الأجيال الظاهرة حسب شريط الأجيال.</p>
     <div class="ip-prev"><img id="ip-img" alt="معاينة الطباعة"></div>
     <div class="ip-opts">
-      <span class="ip-lbl">اتجاه الورقة</span>
-      <label><input type="radio" name="ip-or" value="a" checked onchange="itreePrintRefresh()"> تلقائي</label>
-      <label><input type="radio" name="ip-or" value="p" onchange="itreePrintRefresh()"> عمودي</label>
-      <label><input type="radio" name="ip-or" value="l" onchange="itreePrintRefresh()"> أفقي</label>
-    </div>
-    <div class="ip-opts">
       <span class="ip-lbl">حجم الأسماء والأوراق</span>
-      <label><input type="radio" name="ip-sz" value="1" onchange="itreePrintRefresh()"> عادي</label>
-      <label><input type="radio" name="ip-sz" value="1.25" checked onchange="itreePrintRefresh()"> أكبر ٢٥٪</label>
-      <label><input type="radio" name="ip-sz" value="1.5" onchange="itreePrintRefresh()"> أكبر ٥٠٪</label>
-      <label><input type="radio" name="ip-sz" value="1.75" onchange="itreePrintRefresh()"> أكبر ٧٥٪</label>
-      <label><input type="radio" name="ip-sz" value="2" onchange="itreePrintRefresh()"> أكبر ١٠٠٪</label>
+      <label><input type="radio" name="ip-sz" value="1" onchange="itreePrintRefresh()"> صغير</label>
+      <label><input type="radio" name="ip-sz" value="1.75" checked onchange="itreePrintRefresh()"> معتدل</label>
+      <label><input type="radio" name="ip-sz" value="2" onchange="itreePrintRefresh()"> كبير</label>
     </div>
     <div class="ip-opts ip-bg" id="ip-bg-wrap" style="display:none">
-      <label><input type="checkbox" id="ip-bg" onchange="itreePrintRefresh()"> خلفية الطباعة (حسب اتجاه الورقة)</label>
-      <div class="ip-bg-row"><span class="ip-lbl">عمودية</span><span id="ip-bg-p-info" class="ip-bg-info"></span>
+      <label><input type="checkbox" id="ip-bg" onchange="itreePrintRefresh()"> خلفية الطباعة</label>
+      <div class="ip-bg-row"><span class="ip-lbl">عمودية <small>(A0 والعضو)</small></span><span id="ip-bg-p-info" class="ip-bg-info"></span>
         <button type="button" class="btn btn-ghost btn-sm" id="ip-bg-p-up" onclick="itreePrintBg('pick-p')">⬆️ رفع</button>
         <button type="button" class="btn btn-ghost btn-sm" id="ip-bg-p-del" onclick="itreePrintBg('del-p')" style="display:none">🗑️</button></div>
-      <div class="ip-bg-row"><span class="ip-lbl">أفقية</span><span id="ip-bg-l-info" class="ip-bg-info"></span>
+      <div class="ip-bg-row"><span class="ip-lbl">أفقية <small>(العضو)</small></span><span id="ip-bg-l-info" class="ip-bg-info"></span>
         <button type="button" class="btn btn-ghost btn-sm" id="ip-bg-l-up" onclick="itreePrintBg('pick-l')">⬆️ رفع</button>
         <button type="button" class="btn btn-ghost btn-sm" id="ip-bg-l-del" onclick="itreePrintBg('del-l')" style="display:none">🗑️</button></div>
       <input type="file" id="ip-bg-file" accept="image/jpeg,image/png,image/webp" hidden onchange="itreePrintBg('file',this)">
@@ -1437,6 +1471,22 @@ input:focus,select:focus,textarea:focus{outline:none}
       <button class="btn btn-outline-gold" style="width:100%" id="ip-print" onclick="itreePrintGo('print')">🖨️ طباعة مباشرة</button>
       <button class="btn btn-ghost" style="width:100%" id="ip-png" onclick="itreePrintGo('png')">🖼️ تنزيل صورة عالية الدقة (PNG)</button>
       <button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-itree-print')">إغلاق</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="ov-mprint">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-handle"></div>
+    <div class="modal-title" style="text-align:center">🖨️ طباعة معلومات العضو</div>
+    <div class="ip-opts">
+      <span class="ip-lbl">اتجاه الورقة</span>
+      <label><input type="radio" name="mp-or" value="p" checked> عمودي</label>
+      <label><input type="radio" name="mp-or" value="l"> أفقي</label>
+    </div>
+    <label class="ip-opts"><input type="checkbox" id="mp-itree" checked> صفحة إضافية: الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته</label>
+    <div class="modal-footer" style="flex-direction:column;gap:.5rem">
+      <button class="btn btn-primary" style="width:100%" onclick="printMemberGo()">🖨️ طباعة</button>
+      <button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-mprint')">إلغاء</button>
     </div>
   </div>
 </div>
@@ -1959,6 +2009,12 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
 
     <div class="settings-section">
+      <div class="settings-sec-title">🔒 الخصوصية</div>
+      <label class="set-check"><input type="checkbox" id="settings-show-phones"> إظهار أرقام الجوالات للجميع</label>
+      <div class="v53-hint">عند إيقافه تظهر أرقام الجوالات للمدير فقط، ولمحرر الفرع لأفراد فرعه، ولكل شخص رقمه.</div>
+    </div>
+
+    <div class="settings-section">
       <div class="settings-sec-title">📋 القوائم</div>
       <div class="lst-ed"><label>المناصب <small>(تُختار للأفراد)</small></label><div class="lst-chips" id="lst-positions"></div>
         <div class="lst-add"><input id="lst-in-positions" placeholder="مثال: رئيس مجلس العائلة" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('positions');}"><button type="button" class="btn btn-sm" onclick="lstAdd('positions')">+ إضافة</button></div></div>
@@ -2171,7 +2227,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V87';
+const APP_VERSION='V88';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2215,7 +2271,7 @@ function _txt(v){
   }
   return String(v);
 }
-var MEMBER_TEXT_FIELDS=['name','fullName','_fullName','role','position','gender','status','phone','email','company','job','city','birth','linkedin','spouse','bio','photo'];
+var MEMBER_TEXT_FIELDS=['name','fullName','_fullName','role','position','gender','status','phone','email','company','job','city','birth','linkedin','spouse','motherName','bio','photo'];
 function normMember(m){
   m=Object.assign({},m);
   m.id=String(m.id);
@@ -2591,7 +2647,7 @@ async function trackedDel(col,id,opts){
 
 // ══ V64: شاشة سجل التعديلات + التراجع ══
 var FIELD_AR={name:'الاسم',fullName:'الاسم الكامل',_fullName:'الاسم الكامل',gender:'الجنس',status:'الحالة',phone:'الجوال',email:'البريد',
-  company:'جهة العمل',job:'الوظيفة',city:'المدينة',birth:'الميلاد',linkedin:'LinkedIn',role:'الكنية',position:'المنصب',spouse:'الزوج/الزوجة',
+  company:'جهة العمل',job:'الوظيفة',city:'المدينة',birth:'الميلاد',linkedin:'LinkedIn',role:'الكنية',position:'المنصب',spouse:'الزوج/الزوجة',motherName:'اسم الأم',maternalSiblings:'إخوة من الأم',
   bio:'النبذة',externalKids:'أبناء من خارج العائلة',photo:'الصورة',parentId:'الأب',order:'ترتيب الميلاد',
   title:'العنوان',cat:'التصنيف',body:'النص',date:'التاريخ',place:'المكان',desc:'الوصف',media:'الوسائط',caption:'الوصف',tags:'الأشخاص',
   eventId:'الفعالية',newsId:'الخبر',albumId:'الألبوم',category:'التصنيف',src:'الصورة',createdAt:'تاريخ الإنشاء',
@@ -2809,6 +2865,16 @@ function tripleName(m){
   const chain=[];const seen={};let cur=m;
   while(cur&&!seen[cur.id]&&chain.length<3){seen[cur.id]=1;chain.push(String(cur.name||'').trim());cur=cur.parentId?members.find(function(x){return x.id===cur.parentId;}):null;}
   return chain.filter(Boolean).join(' ');
+}
+// V88: الاسم المختصر: الاسم الأول ثم اسم الأب ثم اسم العائلة (من إعدادات المدير)
+function shortFamName(m){
+  if(!m)return'';
+  const par=m.parentId?members.find(function(x){return x.id===m.parentId;}):null;
+  let out=String(m.name||'').trim();
+  if(par&&par.name)out+=(m.gender==='أنثى'?' بنت ':' بن ')+String(par.name).trim();
+  const fam=String((siteSettings&&siteSettings.familyName)||'').trim();
+  if(fam&&!normName(out).endsWith(normName(fam)))out+=' '+fam;
+  return out;
 }
 function tripleNameKunya(m){
   if(!m)return'';
@@ -3448,7 +3514,7 @@ function _renderMembersInner(q){
       if(full.split('|').some(function(f){return f.indexOf(qq)===0;}))return 4;
       if(name.includes(qq))return 3;
       if(full.includes(qq))return 2;
-      const fields=[m.role,m.job,m.company,m.city,m.phone,m.email,m.spouse,m.bio,m.birth,m.linkedin,m.gender,m.status];
+      const fields=[m.role,m.job,m.company,m.city,canSeePhone(m)?m.phone:'',m.email,m.spouse,m.motherName,m.bio,m.birth,m.linkedin,m.gender,m.status].concat(Array.isArray(m.maternalSiblings)?m.maternalSiblings:[]);
       for(let i=0;i<fields.length;i++){if(fields[i]&&String(fields[i]).toLowerCase().includes(qq))return 1;}
       if(m.externalKids&&m.externalKids.some(function(k){return String(k).toLowerCase().includes(qq);}))return 1;
       return 0;
@@ -3517,7 +3583,8 @@ window.showDetail=function(id){
   const parHtml=par
     ?'<span class="d-link" data-goto-member="'+escAttr(par.id)+'">'+esc(par.name)+'</span>'
     :'جذر العائلة';
-  const phoneHtml=m.phone?'<a href="tel:'+escAttr(String(m.phone).replace(/\s/g,''))+'">'+esc(m.phone)+' 📞</a>':'';
+  const phoneOk=!!m.phone&&canSeePhone(m);
+  const phoneHtml=phoneOk?'<a href="tel:'+escAttr(String(m.phone).replace(/\s/g,''))+'">'+esc(m.phone)+' 📞</a>':'';
   const emailHtml=m.email?'<a href="mailto:'+escAttr(m.email)+'">'+esc(m.email)+'</a>':'';
   byId('d-body').innerHTML=
     (m.bio?'<div class="d-bio">'+esc(m.bio)+'</div>':'')+
@@ -3528,10 +3595,12 @@ window.showDetail=function(id){
       dRow('الكنية',esc(m.role))+
       dRow('المنصب',m.position?'<span class="alb-cat">🎖 '+esc(m.position)+'</span>':'')+
       dRow(m.gender==='أنثى'?'الزوج':'الزوجة',esc(m.spouse))+
+      dRow('اسم الأم',esc(m.motherName))+
+      dRow('إخوة من الأم',esc((Array.isArray(m.maternalSiblings)?m.maternalSiblings:[]).join('، ')))+
       dRow('تاريخ الميلاد',esc(m.birth))+
       dRow('المدينة',esc(m.city))+
     '</div>'+
-    ((m.phone||m.email)?'<div class="d-section"><div class="d-sec-title">التواصل</div>'+
+    ((phoneOk||m.email)?'<div class="d-section"><div class="d-sec-title">التواصل</div>'+
       dRow('الجوال',phoneHtml,'ltr')+
       dRow('البريد',emailHtml,'ltr')+
     '</div>':'')+
@@ -3573,6 +3642,8 @@ window.editCurrent=function(){
   editingId=m.id;pendingPhoto=m.photo||null;
   fillParentSel(m.id);fillChildren(m.id);
   ['name','role','phone','email','company','job','city','birth','linkedin','spouse','bio'].forEach(f=>byId('m-'+f).value=m[f]||'');
+  byId('m-mother').value=m.motherName||'';
+  byId('m-msibs').value=(Array.isArray(m.maternalSiblings)?m.maternalSiblings:[]).join('، ');
   byId('m-position').innerHTML=positionOptionsHtml(m.position||'');
   byId('m-ext-kids').value=(m.externalKids||[]).join('، ');
   byId('m-gender').value=m.gender||'';
@@ -3645,7 +3716,7 @@ var EXPORT_COLS=[
   ['ترتيب الميلاد',function(m){return m.order||'';}],
   ['الكنية',function(m){return m.role;}],
   ['المنصب',function(m){return m.position;}],
-  ['الجوال',function(m){return m.phone;}],
+  ['الجوال',function(m){return canSeePhone(m)?m.phone:'';}],
   ['البريد',function(m){return m.email;}],
   ['جهة العمل',function(m){return m.company;}],
   ['الوظيفة',function(m){return m.job;}],
@@ -3653,6 +3724,8 @@ var EXPORT_COLS=[
   ['الميلاد',function(m){return m.birth;}],
   ['LinkedIn',function(m){return m.linkedin;}],
   ['الزوج/الزوجة',function(m){return m.spouse;}],
+  ['اسم الأم',function(m){return m.motherName;}],
+  ['إخوة من الأم',function(m){return(Array.isArray(m.maternalSiblings)?m.maternalSiblings:[]).join('، ');}],
   ['أبناء من خارج العائلة',function(m){return(m.externalKids||[]).join('، ');}],
   ['نبذة',function(m){return m.bio;}]
 ];
@@ -3678,7 +3751,7 @@ window.exportMembersExcel=function(){
   if(typeof XLSX!=='undefined'){
     const ws=XLSX.utils.aoa_to_sheet([hdrs].concat(rows));
     ws['!cols']=hdrs.map(function(h,i){
-      const w=[14,14,38,12,12,12,7,8,8,12,16,14,22,18,16,12,12,22,16,24,40][i]||14;return{wch:w};
+      const w=[14,14,38,12,12,12,7,8,8,12,16,14,22,18,16,12,12,22,16,24,24,24,40][i]||14;return{wch:w};
     });
     ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:hdrs.length-1}})};
     const wb=XLSX.utils.book_new();
@@ -3711,6 +3784,7 @@ var IMPORT_COLS={
   birth:['الميلاد','تاريخ الميلاد'],linkedin:['linkedin','لينكدإن','لينكدان'],
   role:['الكنية','اللقب'],position:['المنصب'],status:['الحالة'],
   spouse:['الزوج/الزوجة','الزوج','الزوجة'],bio:['نبذة','السيرة','نبذة مختصرة'],
+  motherName:['اسم الأم','الأم','اسم الام'],maternalSiblings:['إخوة من الأم','اخوة من الام','الإخوة من الأم','الاخوة من الام'],
   // V63: أعمدة ملف التصدير — تعيد كل شخص لمكانه بالضبط
   rowId:['المعرف','id'],parentRef:['معرف الأب','parentid'],
   order:['ترتيب الميلاد','الترتيب'],externalKids:['أبناء من خارج العائلة','ابناء من خارج العائله']
@@ -3795,6 +3869,7 @@ function parseExcelRows(rows,colMap){
       gender:normGender(cell(row,'gender')),
       status:cell(row,'status')||'حي',
       spouse:cell(row,'spouse'),bio:cell(row,'bio'),
+      motherName:cell(row,'motherName'),maternalSiblings:splitNames(cell(row,'maternalSiblings')),
       photo:null,parentId:null,
       id:okId?rowId:'imp_'+Math.random().toString(36).slice(2),
     });
@@ -3901,6 +3976,7 @@ window.confirmExcelImport=async function(){
       phone:m.phone,email:m.email,company:m.company,job:m.job,
       city:m.city,birth:m.birth,linkedin:m.linkedin,
       spouse:m.spouse||'',bio:m.bio||'',
+      motherName:m.motherName||'',maternalSiblings:m.maternalSiblings||[],
       externalKids:m.externalKids||[],
       photo:null,parentId:m.parentId||null,
     },m.order?{order:m.order}:{})),[]));
@@ -3950,7 +4026,7 @@ function toast(msg,err){
 // ══ ADD MEMBER ══
 function resetMemberForm(){
   pendingPhoto=null;
-  ['m-name','m-role','m-phone','m-email','m-company','m-job','m-city','m-linkedin','m-spouse','m-bio','m-ext-kids','m-birth','m-fullname'].forEach(function(id){const el=byId(id);if(el)el.value='';});
+  ['m-name','m-role','m-phone','m-email','m-company','m-job','m-city','m-linkedin','m-spouse','m-mother','m-msibs','m-bio','m-ext-kids','m-birth','m-fullname'].forEach(function(id){const el=byId(id);if(el)el.value='';});
   byId('ext-kids-wrap').style.display='none';
   byId('m-gender').value='';
   byId('m-status').value='حي';
@@ -4067,6 +4143,8 @@ window.saveMember=async function(){
     birth:byId('m-birth').value,
     linkedin:byId('m-linkedin').value,
     spouse:byId('m-spouse').value.trim(),
+    motherName:byId('m-mother').value.trim(),
+    maternalSiblings:splitNames(byId('m-msibs').value),
     bio:byId('m-bio').value.trim(),
     externalKids:(byId('m-ext-kids').value.trim()?byId('m-ext-kids').value.split(/[,،]/).map(function(s){return s.trim();}).filter(Boolean):[]),
     parentId:parentId,photo:pendingPhoto
@@ -4996,6 +5074,8 @@ function applySettingsRest(){
   if(sn)sn.value=siteSettings.siteName||'';
   const sfn=byId('settings-family-name');
   if(sfn)sfn.value=siteSettings.familyName||'';
+  const ssp=byId('settings-show-phones');
+  if(ssp)ssp.checked=siteSettings.showPhones===true;
   const shs=byId('settings-home-subtitle');
   if(shs)shs.value=siteSettings.homeSubtitle||'';
   const sat=byId('settings-about-text');
@@ -5142,6 +5222,8 @@ window.saveSettings=function(){
   siteSettings.siteName=name;
   const sfnIn=byId('settings-family-name');
   if(sfnIn)siteSettings.familyName=sfnIn.value.trim();
+  const sspIn=byId('settings-show-phones');
+  if(sspIn)siteSettings.showPhones=!!sspIn.checked;
   siteSettings.aboutText=about.replace(/\s+$/,'');
   siteSettings.homeSubtitle=homeSubtitle;
   const shtIn=byId('settings-hero-text');
@@ -6333,7 +6415,9 @@ function updateMeButton(){
   if(du){
     du.style.display=loggedInMemberId?'flex':'none';
     const dn=byId('drawer-user-name');
-    if(dn)dn.textContent=me?(me.name||'')+(me.phone?' · '+me.phone:''):'';
+    if(dn)dn.textContent=me?shortFamName(me):'';
+    const dp=byId('drawer-user-phone');
+    if(dp){dp.textContent=me&&me.phone?me.phone:'';dp.style.display=me&&me.phone?'':'none';}
     const dr=byId('drawer-user-role');
     if(dr)dr.textContent=isAdmin?'مدير':(isEditor?'محرر فرع':'');
     const cp=byId('drawer-chpass');
@@ -7408,8 +7492,23 @@ window.saveOrderKids=async function(){
   setTimeout(function(){showDetail(pid);},260);
 };
 
+// V88: اختيار اتجاه الورقة وصفحة الشجرة التفاعلية قبل الطباعة
+var _mprintId=null;
 window.printMember=function(id){
+  if(!members.find(function(x){return x.id===id;}))return;
+  _mprintId=id;
+  const it=byId('mp-itree');if(it)it.parentNode.style.display=(typeof window.itreeMemberPage==='function')?'':'none';
+  openOv('ov-mprint');
+};
+window.printMemberGo=function(){
+  const id=_mprintId;closeOv('ov-mprint');
+  const orient=((document.querySelector('input[name="mp-or"]:checked')||{}).value)==='l'?'l':'p';
+  const withTree=!!(byId('mp-itree')&&byId('mp-itree').checked&&typeof window.itreeMemberPage==='function');
+  printMemberRun(id,orient,withTree);
+};
+function printMemberRun(id,orient,withTree){
   const m=members.find(function(x){return x.id===id;});if(!m)return;
+  const L=orient==='l',PW=L?297:210,PH=L?210:297;
   const par=m.parentId?members.find(function(x){return x.id===m.parentId;}):null;
   const kids=kidSeq(members.filter(function(x){return x.parentId===id;}));
   const PT=buildPrintTree(id);
@@ -7441,10 +7540,11 @@ window.printMember=function(id){
     '<style>'+
     '*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
     // هامش الصفحة صفر: يمنع المتصفح من طباعة العنوان والرابط (about:blank) والتاريخ ورقم الصفحة
-    '@page{size:A4 landscape;margin:0}'+
+    '@page{size:A4 '+(L?'landscape':'portrait')+';margin:0}'+
     'html,body{background:#fff}'+
     'body{font-family:Tajawal,Arial,sans-serif;color:#1a1612;direction:rtl}'+
-    '.sheet{width:297mm;min-height:210mm;padding:12mm 14mm;margin:0 auto;display:flex;flex-direction:column;break-after:page;page-break-after:always}'+
+    '.sheet{width:'+PW+'mm;min-height:'+PH+'mm;padding:12mm 14mm;margin:0 auto;display:flex;flex-direction:column;break-after:page;page-break-after:always}'+
+    '.sheet.itp{padding:0;height:'+PH+'mm;min-height:0;overflow:hidden}.sheet.itp img{display:block;width:100%;height:100%;object-fit:contain}'+
     '.sheet:last-child{break-after:auto;page-break-after:auto}'+
     '@media screen{body{background:#e9e5de}.sheet{background:#fff;margin:12px auto;box-shadow:0 2px 14px rgba(0,0,0,.12)}}'+
     // شريط الطباعة: زر ظاهر احتياطاً إن منع المتصفح الطباعة التلقائية
@@ -7453,7 +7553,7 @@ window.printMember=function(id){
     '.pbar button.ghost{background:transparent;color:#e9e5de;border:1px solid rgba(233,229,222,.35);font-weight:500}'+
     '.pbar .hint{color:#cfc6b8;font-size:12px}'+
     // على الجوال تُعرض الورقة (A4) مصغّرة لتناسب الشاشة، فنكبّر الشريط بنفس النسبة ليبقى الزر سهل اللمس
-    '@media screen and (max-width:760px){.pbar{width:297mm;margin:0 auto;padding:26px;gap:26px}.pbar button{font-size:46px;padding:30px 70px;border-radius:30px}.pbar .ghost{font-size:40px}}'+
+    '@media screen and (max-width:760px){.pbar{width:'+PW+'mm;margin:0 auto;padding:26px;gap:26px}.pbar button{font-size:46px;padding:30px 70px;border-radius:30px}.pbar .ghost{font-size:40px}}'+
     '@media print{.pbar{display:none!important}}'+
     // ترويسة: الشعار واسم الموقع يميناً والتاريخ يساراً
     '.brand{display:flex;align-items:center;justify-content:space-between;padding-bottom:4mm;margin-bottom:6mm;border-bottom:2px solid #b8935a}'+
@@ -7488,7 +7588,7 @@ window.printMember=function(id){
     '.t-title{text-align:center;font-size:14pt;font-weight:700;color:#1a1612;margin-bottom:4mm}'+
     '.t-title small{display:block;font-size:9.5pt;color:#8a8078;font-weight:500;margin-top:1mm}'+
     '.t-body{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}'+
-    '.t-body svg{display:block;width:100%;height:auto;max-height:138mm}'+
+    '.t-body svg{display:block;width:100%;height:auto;max-height:'+(L?138:225)+'mm}'+
     '.legend{display:flex;gap:7mm;justify-content:center;font-size:9pt;color:#8a8078;margin-top:4mm}'+
     '.legend span{display:inline-flex;align-items:center;gap:1.8mm}'+
     '.legend i{width:5mm;height:3.5mm;border:.4mm solid;border-radius:1mm;display:inline-block}'+
@@ -7508,8 +7608,8 @@ window.printMember=function(id){
       '<div class="p-full">'+esc(full)+'</div>'+
       (m.role?'<div class="p-role">'+esc(m.role)+'</div>':'')+'</div></div>'+
     '<div class="cards">');
-  const personal=kv([['الجنس',m.gender],['الحالة',m.status],['تاريخ الميلاد',m.birth],['المدينة',m.city],[fem?'الزوج':'الزوجة',m.spouse]]);
-  const contact=kv([['الجوال',m.phone,'ltr'],['البريد',m.email,'ltr'],['جهة العمل',m.company],['الوظيفة',m.job]]);
+  const personal=kv([['الجنس',m.gender],['الحالة',m.status],['تاريخ الميلاد',m.birth],['المدينة',m.city],[fem?'الزوج':'الزوجة',m.spouse],['اسم الأم',m.motherName],['إخوة من الأم',(Array.isArray(m.maternalSiblings)?m.maternalSiblings:[]).join('، ')]]);
+  const contact=kv([['الجوال',canSeePhone(m)?m.phone:'','ltr'],['البريد',m.email,'ltr'],['جهة العمل',m.company],['الوظيفة',m.job]]);
   // بطاقتان متجاورتان بعرض متساوٍ، أو بطاقة واحدة بكامل العرض
   if(personal||contact)out.push('<div class="pair">'+
     (personal?'<div class="card"><h4>المعلومات الشخصية</h4>'+personal+'</div>':'')+
@@ -7549,11 +7649,21 @@ window.printMember=function(id){
     'setTimeout(go,4000);'+
   '})();<\/script>';
   out[0]=out[0].replace('<link href="https://fonts.googleapis.com',autoPrint+'<link href="https://fonts.googleapis.com');
-  out.push('</body></html>');
-  w.document.write(out.join(''));
-  w.document.close();
+  const finishDoc=function(itUrl){
+    if(itUrl)out.push('<section class="sheet itp"><img src="'+itUrl+'" alt="الشجرة التفاعلية"></section>');
+    out.push('</body></html>');
+    try{w.document.open();}catch(e){}
+    w.document.write(out.join(''));
+    w.document.close();
+  };
+  if(withTree){
+    // صفحة الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته (بخلفية الطباعة حسب الاتجاه)
+    try{w.document.write('<html dir="rtl"><body style="font-family:Tajawal,Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:90vh;color:#8a6a45">جاري تجهيز صفحة الشجرة…</body></html>');}catch(e){}
+    toast('جاري تجهيز صفحة الشجرة التفاعلية…');
+    window.itreeMemberPage(id,orient).then(finishDoc,function(e){console.warn('itree page:',e);finishDoc(null);});
+  }else finishDoc(null);
   if(inFrame)toast('جاري تجهيز الطباعة…');
-};
+}
 
 // ══ DRAWER ══
 window.toggleDrawer=function(){
@@ -8084,6 +8194,15 @@ function myBranchSet(){
 function canManage(){return isAdmin||(isEditor&&!!editorRootId&&members.some(function(m){return m.id===editorRootId;}));}
 function inMyBranch(id){return !!id&&myBranchSet().has(id);}
 function canEditMember(id){return isAdmin||(isEditor&&inMyBranch(id));}
+// V88: أرقام الجوالات تظهر للمدير، ولمحرر الفرع داخل فرعه، ولصاحب الرقم نفسه — أو للجميع إن فعّل المدير ذلك من لوحة التحكم
+function splitNames(v){return String(v||'').split(/[,،\n]/).map(function(s){return s.trim();}).filter(Boolean);}
+function canSeePhone(m){
+  if(!m)return false;
+  if(siteSettings&&siteSettings.showPhones===true)return true;
+  if(isAdmin)return true;
+  if(isEditor&&inMyBranch(m.id))return true;
+  return !!(typeof loggedInMemberId!=='undefined'&&loggedInMemberId&&loggedInMemberId===m.id);
+}
 function canAddUnder(parentId){return isAdmin||(isEditor&&inMyBranch(parentId));}
 function canShowDelete(id){return isAdmin||(isEditor&&inMyBranch(id)&&id!==editorRootId);}
 function denied(msg){toast(msg||'⛔ ليس لديك صلاحية — هذا الفرد خارج فرعك',true);return false;}
@@ -8373,7 +8492,7 @@ function renderLoginWho(){
   }
   el.style.display='';
   if(me){
-    el.innerHTML='<div class="lw-note">الدخول برقم الجوال</div><b>'+esc(printFullName(me))+'</b><span class="lw-phone" dir="ltr">'+esc(me.phone||'')+'</span>';
+    el.innerHTML='<div class="lw-note">الدخول برقم الجوال</div><b>'+esc(shortFamName(me))+'</b><span class="lw-phone" dir="ltr">'+esc(me.phone||'')+'</span>';
     passW.style.display='';btn.style.display='';
   }else{
     el.innerHTML='<div class="lw-note">سجّل دخولك برقم جوالك أولاً، ثم أدخل كلمة المرور</div><button class="btn btn-primary btn-sm" onclick="closeOv(\'ov-admin\');setTimeout(function(){openOv(\'ov-phone-login\');},200)">الدخول برقم الجوال</button>';
@@ -8797,7 +8916,7 @@ if(document.readyState==='loading'){
 </script>
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  V87: الشجرة التفاعلية — شجرة واقعية للعائلة
+//  V88: الشجرة التفاعلية — شجرة واقعية للعائلة
 //  الجذع = الجد الأكبر · أغصان كبيرة لأبنائه، وكل من له أبناء غصن أصغر يحمل اسمه
 //  الأوراق الخضراء = من ليس له أبناء (الاسم داخل الورقة) · الضغط على أي اسم يفتح معلومات العضو
 //  التاج على شكل قبة: لكل عائلة جهة من التاج بقدر أفرادها، والأبناء والأوراق حول أبيهم مباشرة
@@ -8907,7 +9026,7 @@ if(document.readyState==='loading'){
     // جذر واحد = الجذع. أكثر من جذر: جذع باسم العائلة يحملهم جميعاً
     var top;
     IT.scopeChain = [];
-    if (IT.scope && !map[IT.scope]) { IT.scope = null; try { localStorage.removeItem('itreeScope'); } catch (e) {} scopeUi(); }
+    if (IT.scope && (!map[IT.scope] || !scopeAllowed(IT.scope))) { IT.scope = null; loadLocalPin(); try { localStorage.removeItem('itreeScope'); } catch (e) {} scopeUi(); }
     if (IT.scope) {          // شجرة مخصصة: الشخص هو الجذع، وأبوه وأجداده يُكتبون تحته حتى الجد الأكبر
       top = mk(map[IT.scope], 0, null); IT.virtualRoot = false;
       var up = map[IT.scope], guard = 0;
@@ -10416,14 +10535,15 @@ if(document.readyState==='loading'){
     var b, tw, th;
     try { b = bounds(); tw = b.x1 - b.x0; th = b.y1 - b.y0; } catch (e) { IT.wK = 1; finish(); throw e; }
     var showTitle = opts.title !== false, bgs = opts.bgs || null, logo = showTitle ? (opts.logo || null) : null;
-    var LH = 34;                                                       // ارتفاع الشعار بالمليمتر
-    var M = 16, TOP = showTitle ? M + (logo ? LH + 8 : 36) : M, BOT = 18;   // هوامش بالمليمتر
-    function fit(o) { var pw = (o === 'l' ? A0.h : A0.w) - M * 2, ph = (o === 'l' ? A0.w : A0.h) - TOP - BOT; return Math.min(pw / tw, ph / th); }
+    var PP = opts.paper || A0, u = clamp(PP.w / A0.w * 2, 0.4, 1);   // A4: كل الهوامش والعناوين بنصف المقاس
+    var LH = 34 * u;                                                   // ارتفاع الشعار بالمليمتر
+    var M = 16 * u, TOP = showTitle ? M + (logo ? LH + 8 * u : 36 * u) : M, BOT = 18 * u;   // هوامش بالمليمتر
+    function fit(o) { var pw = (o === 'l' ? PP.h : PP.w) - M * 2, ph = (o === 'l' ? PP.w : PP.h) - TOP - BOT; return Math.min(pw / tw, ph / th); }
     var orient = opts.orient === 'l' || opts.orient === 'p' ? opts.orient : (fit('l') >= fit('p') ? 'l' : 'p');
     // الخلفية حسب اتجاه الورقة: العمودية للطباعة العمودية والأفقية للأفقية
     var bgImg = opts.bg || (bgs && bgs[orient]) || null;
-    if (bgImg) { M = opts.margin || 30; TOP = showTitle ? M + (logo ? LH + 8 : 36) : M; BOT = M; }
-    var mmW = orient === 'l' ? A0.h : A0.w, mmH = orient === 'l' ? A0.w : A0.h;
+    if (bgImg) { M = opts.margin || 30 * u; TOP = showTitle ? M + (logo ? LH + 8 * u : 36 * u) : M; BOT = M; }
+    var mmW = orient === 'l' ? PP.h : PP.w, mmH = orient === 'l' ? PP.w : PP.h;
     var coarse = false; try { coarse = W.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     var dpi = opts.dpi || (coarse ? 100 : 150), cv = null, ctx = null;
     for (var tries = 0; tries < 3 && !ctx; tries++) {
@@ -10472,24 +10592,47 @@ if(document.readyState==='loading'){
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(logo, (cv.width - lwp) / 2, M * pxmm + (LH * pxmm - lhp) / 2, lwp, lhp);
     } else if (showTitle) {
-    ctx.fillStyle = '#5b3d22'; ctx.font = '800 ' + Math.round(22 * pxmm) + 'px ' + disp;
-    ctx.fillText(famTitle(), cv.width / 2, (M + 14) * pxmm);
+    ctx.fillStyle = '#5b3d22'; ctx.font = '800 ' + Math.round(22 * u * pxmm) + 'px ' + disp;
+    ctx.fillText(famTitle(), cv.width / 2, (M + 14 * u) * pxmm);
     var count = IT.nodes.filter(function (n) { return !n.virtual && (IT.gen == null || n.depth <= IT.gen); }).length;
     var sub = count + ' فرداً';
     if (IT.gen != null) sub += ' · حتى الجيل ' + (IT.gen + (IT.virtualRoot ? 0 : 1));
     if (opts.lineage && IT.sel && IT.byId[IT.sel]) sub += ' · سلالة ' + nameOf(IT.byId[IT.sel].m);
     try { sub += ' · ' + new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) {}
-    ctx.fillStyle = '#8a6a45'; ctx.font = '600 ' + Math.round(8 * pxmm) + 'px ' + font;
-    ctx.fillText(sub, cv.width / 2, (M + 26) * pxmm);
+    ctx.fillStyle = '#8a6a45'; ctx.font = '600 ' + Math.round(8 * u * pxmm) + 'px ' + font;
+    ctx.fillText(sub, cv.width / 2, (M + 26 * u) * pxmm);
     }
     if (!bgImg) {
-      ctx.strokeStyle = 'rgba(138,106,69,.35)'; ctx.lineWidth = Math.max(2, 0.5 * pxmm);
-      ctx.strokeRect(8 * pxmm, 8 * pxmm, cv.width - 16 * pxmm, cv.height - 16 * pxmm);
+      ctx.strokeStyle = 'rgba(138,106,69,.35)'; ctx.lineWidth = Math.max(2, 0.5 * u * pxmm);
+      ctx.strokeRect(8 * u * pxmm, 8 * u * pxmm, cv.width - 16 * u * pxmm, cv.height - 16 * u * pxmm);
     }
     draw();
     return { canvas: cv, orient: orient, mmW: mmW, mmH: mmH, dpi: dpi, bg: !!bgImg, tf: [s, pox, poy], nameMM: +(WF * PKs * scaleUsed / pxmm * 0.72).toFixed(1) };
   }
   W.__itPrint = renderPrint;
+  var A4 = { w: 210, h: 297 };
+  // V88: صفحة إضافية في «طباعة معلومات العضو»: الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته
+  W.itreeMemberPage = function (id, orient) {
+    return Promise.all([logoLoad(), (!PBG.tried && hasDb()) ? pbgLoad() : Promise.resolve()]).then(function () {
+      var prevScope = IT.scope, prevPin = IT.pinned, switched = false;
+      if (IT.scope) { IT.scope = null; loadLocalPin(); IT.dirty = true; switched = true; }   // الشجرة الكاملة دائماً
+      try {
+        if (!IT.built || IT.dirty) prepare();
+        var n = IT.byId[id]; if (!n) return null;
+        var lit = {};
+        for (var a = n; a; a = a.parent) lit[a.id] = 1;
+        (function down(k) { k.ch.forEach(function (c) { lit[c.id] = 1; down(c); }); })(n);
+        var kL = IT.lit, kS = IT.sel, kT = IT.litT, kG = IT.gen;
+        IT.lit = lit; IT.sel = id; IT.gen = null;
+        var job;
+        try { job = renderPrint({ lineage: true, orient: orient === 'l' ? 'l' : 'p', bgs: PBG.img, title: true, logo: PLOGO.img, scale: 1, paper: A4, dpi: 220 }); }
+        finally { IT.lit = kL; IT.sel = kS; IT.litT = kT; IT.gen = kG; }
+        return job.canvas.toDataURL('image/jpeg', 0.9);
+      } finally {
+        if (switched) { IT.scope = prevScope; IT.pinned = prevPin; IT.dirty = true; if (W.active === 'itree') safe(W.itreeRefresh); }
+      }
+    });
+  };
   var printJob = null;
   function loadJsPDF(cb) {
     if (W.jspdf && W.jspdf.jsPDF) return cb(true);
@@ -10577,7 +10720,6 @@ if(document.readyState==='loading'){
         var chk = byId('ip-bg'); if (chk) chk.checked = true;
         if (typeof pushLog === 'function' && hasDb()) safe(function () { pushLog([], { info: 'رفع خلفية طباعة ' + OR_AR[o] + ' للشجرة التفاعلية (A0)', col: 'siteConfig' }); });
         if (typeof toast === 'function') toast(Math.abs(r - Math.SQRT2) > 0.04 ? '✅ حُفظت الخلفية ' + OR_AR[o] + ' — نسبتها ليست A0 تماماً فستُقص أطرافها قليلاً' : '✅ حُفظت الخلفية ' + OR_AR[o]);
-        var rd = D.querySelector('input[name="ip-or"][value="' + o + '"]'); if (rd) rd.checked = true;   // نعاين الاتجاه الذي رُفعت له
         pbgUi(); prepPrint();
       });
     }).catch(function (e) {
@@ -10619,12 +10761,12 @@ if(document.readyState==='loading'){
     setTimeout(function () {
       try {
         if ((!IT.built || IT.dirty) && !IT.edit) prepare();
-        var lin = byId('ip-lin'), orient = (D.querySelector('input[name="ip-or"]:checked') || {}).value || 'a';
+        var lin = byId('ip-lin'), orient = 'p';   // طباعة A0 عمودية فقط
         var bgOn = !!(byId('ip-bg') && byId('ip-bg').checked), tt = byId('ip-title');
-        var sc = +((D.querySelector('input[name="ip-sz"]:checked') || {}).value || 1.25);
+        var sc = +((D.querySelector('input[name="ip-sz"]:checked') || {}).value || 1.75);
         printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: !tt || tt.checked, logo: PLOGO.img, scale: sc });
         var img = byId('ip-img'); if (img) img.src = printJob.canvas.toDataURL('image/jpeg', 0.6);
-        pStatus('A0 ' + (printJob.orient === 'l' ? 'أفقي' : 'عمودي') + (printJob.bg ? ' · مع الخلفية ' + OR_AR[printJob.orient] : (bgOn ? ' · لا توجد خلفية ' + OR_AR[printJob.orient] : '')) + ' · ' + printJob.canvas.width + '×' + printJob.canvas.height + ' بكسل (' + printJob.dpi + ' نقطة/إنش) · ارتفاع الأسماء ≈ ' + printJob.nameMM + ' مم' + (sc >= 1.5 ? ' · ⚠️ بهذا الحجم تتداخل بعض الأسماء والأوراق المتقاربة — راجع المعاينة' : ''));
+        pStatus('A0 ' + (printJob.orient === 'l' ? 'أفقي' : 'عمودي') + (printJob.bg ? ' · مع الخلفية ' + OR_AR[printJob.orient] : (bgOn ? ' · لا توجد خلفية ' + OR_AR[printJob.orient] : '')) + ' · ' + printJob.canvas.width + '×' + printJob.canvas.height + ' بكسل (' + printJob.dpi + ' نقطة/إنش) · ارتفاع الأسماء ≈ ' + printJob.nameMM + ' مم' + (sc >= 1.75 ? ' · ⚠️ بهذا الحجم قد تتداخل بعض الأسماء والأوراق المتقاربة — راجع المعاينة' : ''));
         ['ip-print', 'ip-pdf', 'ip-png'].forEach(function (id) { var b = byId(id); if (b) b.disabled = false; });
       } catch (e) { console.error(e); pStatus('تعذّر تجهيز الطباعة على هذا الجهاز — جرّب من الكمبيوتر'); }
     }, 60);
@@ -10995,9 +11137,25 @@ if(document.readyState==='loading'){
 
   // ══ الأشجار المخصصة: يُنشئها المدير لأي شخص — siteConfig/itreeCustom = { json: [{id, at, by}] } ══
   try { IT.customs = JSON.parse(localStorage.getItem('itreeCustoms') || '[]') || []; } catch (e) { IT.customs = []; }
+  function myMemberId() { try { return typeof loggedInMemberId !== 'undefined' ? loggedInMemberId : null; } catch (e) { return null; } }
+  // هل الشخص (العضو المسجّل) ضمن شجرة الشخص rid؟ (هو أو أحد ذريته)
+  function inTreeOf(mid, rid) {
+    if (!mid || !rid) return false;
+    var L = (typeof members !== 'undefined' && members) ? members : [], map = {};
+    L.forEach(function (m) { map[m.id] = m; });
+    var cur = map[mid], guard = 0;
+    while (cur && guard++ < 80) { if (cur.id === rid) return true; cur = cur.parentId ? map[cur.parentId] : null; }
+    return false;
+  }
+  // المدير يرى كل الأشجار المخصصة؛ العضو المسجّل يرى المنشورة التي هو جزء منها؛ الزوار لا يرون شيئاً
+  function canViewCustom(c) { if (!c) return false; if (isAdm()) return true; return !!c.pub && inTreeOf(myMemberId(), c.id); }
+  function visibleCustoms() { return (IT.customs || []).filter(function (c) { return memberById(c.id) && canViewCustom(c); }); }
+  function scopeAllowed(id) { if (!id) return true; var c = (IT.customs || []).filter(function (x) { return x.id === id; })[0]; return canViewCustom(c); }
+  function checkScope() { if (IT.scope && !scopeAllowed(IT.scope)) setScope(null); else scopeUi(); }
+  W.itreeCheckScope = checkScope;
   function scopeName(m) { return String((m && (m.fullName || m._fullName || m.name)) || '').trim() || '؟'; }
   function memberById(id) { var L = (typeof members !== 'undefined' && members) ? members : []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
-  function setCustoms(l) { IT.customs = Array.isArray(l) ? l : []; try { localStorage.setItem('itreeCustoms', JSON.stringify(IT.customs)); } catch (e) {} scopeUi(); }
+  function setCustoms(l) { IT.customs = Array.isArray(l) ? l : []; try { localStorage.setItem('itreeCustoms', JSON.stringify(IT.customs)); } catch (e) {} if (IT.scope && !scopeAllowed(IT.scope)) setScope(null); else scopeUi(); }
   function customsListen() {
     if (IT._cuL) return;
     if (!hasDb()) { if (!IT._cuDemo) { IT._cuDemo = true; try { setCustoms(JSON.parse(localStorage.getItem('itreeCustomsDemo') || '[]')); } catch (e) {} } return; }
@@ -11019,8 +11177,7 @@ if(document.readyState==='loading'){
     if (b) {
       var m = IT.scope ? memberById(IT.scope) : null;
       b.textContent = (m ? '🌿 شجرة ' + (m.name || '') : '🌳 الشجرة الكاملة') + ' ▾';
-      var any = (IT.customs || []).length > 0;
-      b.style.display = (any || isAdm() || IT.scope) ? '' : 'none';
+      b.style.display = (isAdm() || visibleCustoms().length) ? '' : 'none';
     }
     var hp = D.querySelector('#page-itree .page-hero p');
     if (hp) {
@@ -11033,10 +11190,12 @@ if(document.readyState==='loading'){
   function renderScopeMenu() {
     var mnu = byId('itree-scope-menu'); if (!mnu) return;
     var adm = isAdm(), h = '<button type="button" class="sc-it' + (!IT.scope ? ' on' : '') + '" data-scope="">🌳 الشجرة الكاملة</button>';
-    (IT.customs || []).forEach(function (c) {
+    visibleCustoms().forEach(function (c) {
       var m = memberById(c.id); if (!m) return;
-      h += '<div class="sc-row"><button type="button" class="sc-it' + (IT.scope === c.id ? ' on' : '') + '" data-scope="' + bkEsc(c.id) + '">🌿 شجرة ' + bkEsc(scopeName(m)) + '</button>' +
-        (adm ? '<button type="button" class="sc-del" data-scope-del="' + bkEsc(c.id) + '" title="حذف هذه الشجرة المخصصة" aria-label="حذف">🗑️</button>' : '') + '</div>';
+      h += '<div class="sc-row"><button type="button" class="sc-it' + (IT.scope === c.id ? ' on' : '') + '" data-scope="' + bkEsc(c.id) + '">🌿 شجرة ' + bkEsc(scopeName(m)) +
+        (adm ? ' <small class="sc-st' + (c.pub ? ' pub' : '') + '">' + (c.pub ? 'منشورة' : '🔒 خاصة بك') + '</small>' : '') + '</button>' +
+        (adm ? '<button type="button" class="sc-pub" data-scope-pub="' + bkEsc(c.id) + '" title="' + (c.pub ? 'إلغاء النشر: تختفي من الأعضاء' : 'نشر: تظهر للأعضاء المسجّلين الذين هم جزء من هذه الشجرة') + '">' + (c.pub ? '🚫 إلغاء النشر' : '📢 نشر') + '</button>' +
+          '<button type="button" class="sc-del" data-scope-del="' + bkEsc(c.id) + '" title="حذف هذه الشجرة المخصصة" aria-label="حذف">🗑️</button>' : '') + '</div>';
     });
     if (adm) h += '<button type="button" class="sc-add" data-scope-add="1">➕ شجرة مخصصة لشخص…</button>';
     mnu.innerHTML = h;
@@ -11062,8 +11221,21 @@ if(document.readyState==='loading'){
   };
   D.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
-    var it = t.closest('[data-scope]'), del = t.closest('[data-scope-del]'), add = t.closest('[data-scope-add]'), mnu = byId('itree-scope-menu');
-    if (it) { mnu && mnu.classList.remove('on'); setScope(it.getAttribute('data-scope')); return; }
+    var it = t.closest('[data-scope]'), del = t.closest('[data-scope-del]'), add = t.closest('[data-scope-add]'), pub = t.closest('[data-scope-pub]'), mnu = byId('itree-scope-menu');
+    if (pub && isAdm()) {
+      var pid0 = pub.getAttribute('data-scope-pub'), m0 = memberById(pid0);
+      var l0 = (IT.customs || []).map(function (c) { return c.id === pid0 ? Object.assign({}, c, { pub: !c.pub }) : c; });
+      var now = l0.filter(function (c) { return c.id === pid0; })[0];
+      if (now && now.pub && !W.confirm('نشر «شجرة ' + scopeName(m0) + '»؟\nستظهر للأعضاء المسجّلين برقم الجوال الذين هم جزء من هذه الشجرة.')) return;
+      saveCustoms(l0).then(function (ok) {
+        if (!ok) return;
+        if (typeof pushLog === 'function' && hasDb()) safe(function () { pushLog([], { info: (now.pub ? 'نشر' : 'إلغاء نشر') + ' الشجرة المخصصة: ' + scopeName(m0), col: 'siteConfig' }); });
+        if (typeof toast === 'function') toast(now.pub ? '📢 نُشرت شجرة ' + scopeName(m0) + ' لأعضائها' : 'أُلغي نشر شجرة ' + scopeName(m0) + ' — لا يراها غيرك');
+        renderScopeMenu();
+      });
+      return;
+    }
+    if (it) { mnu && mnu.classList.remove('on'); var sid = it.getAttribute('data-scope'); if (scopeAllowed(sid)) setScope(sid); return; }
     if (del) {
       var id = del.getAttribute('data-scope-del'), m = memberById(id);
       if (!W.confirm('حذف «شجرة ' + scopeName(m) + '» من قائمة الأشجار المخصصة؟\n(لا يُحذف أي عضو)')) return;
@@ -11076,7 +11248,7 @@ if(document.readyState==='loading'){
     if (pick) {
       var pid = pick.getAttribute('data-scope-pick');
       var l = (IT.customs || []).filter(function (c) { return c.id !== pid; });
-      l.unshift({ id: pid, at: new Date().toISOString(), by: bkWho() });
+      l.unshift({ id: pid, at: new Date().toISOString(), by: bkWho(), pub: false });   // خاصة بالمدير حتى ينشرها
       saveCustoms(l).then(function (ok) {
         if (!ok) return;
         if (typeof W.closeOv === 'function') W.closeOv('ov-itree-scope');
@@ -11322,7 +11494,7 @@ if(document.readyState==='loading'){
   }
   if (typeof W.updateUI === 'function') {      // تسجيل دخول/خروج المدير: زر ترتيب الشجرة يظهر له فقط
     var _uu = W.updateUI;
-    W.updateUI = function () { var r = _uu.apply(this, arguments); safe(editBtnVis); return r; };
+    W.updateUI = function () { var r = _uu.apply(this, arguments); safe(editBtnVis); safe(checkScope); return r; };
   }
   if (typeof W.applyTheme === 'function') {
     var _at = W.applyTheme;
@@ -11807,7 +11979,7 @@ if (ON) {
   const loader = D.getElementById('loader');
   if (loader) new MutationObserver(safe(function () {
     if (!loader.classList.contains('out')) return;
-    gsap.to('.loader-star', { scale: 1.5, rotation: 45, autoAlpha: 0, duration: 0.6, ease: 'power2.in' });
+    gsap.to('.loader-star', { scale: 1.15, autoAlpha: 0, duration: 0.6, ease: 'power2.in' });
     gsap.to('.loader-txt', { y: 10, autoAlpha: 0, duration: 0.4 });
   })).observe(loader, { attributes: true, attributeFilter: ['class'] });
   gsap.to('.orb-a', { x: '-9vmax', y: '7vmax', scale: 1.1, duration: 26, ease: 'sine.inOut', yoyo: true, repeat: -1 });
