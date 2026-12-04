@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V90 «الأرشيف»
+   شجرة العائلة — V91 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -1383,7 +1383,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V90 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V91 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1406,7 +1406,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V90'); } catch (e) { f.setAttribute('data-v', 'V90'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V91'); } catch (e) { f.setAttribute('data-v', 'V91'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -1537,10 +1537,13 @@ input:focus,select:focus,textarea:focus{outline:none}
       <label><input type="radio" name="arr-fan" value="0.8"> ضيقة</label>
       <label><input type="radio" name="arr-fan" value="1"> متوسطة</label>
       <label><input type="radio" name="arr-fan" value="1.3"> عريضة</label></div>
+    <div class="arr-grp"><div class="arr-lbl">ملء الفراغات</div>
+      <label><input type="radio" name="arr-fill" value="1"> نعم — تُسحب العائلات نحو رأس الجذع وتُملأ الفراغات <small>(مستحسن)</small></label>
+      <label><input type="radio" name="arr-fill" value="0"> لا</label></div>
     <div class="arr-grp"><div class="arr-lbl">المسافات بين الأغصان</div>
-      <label><input type="radio" name="arr-gap" value="1"> متقاربة</label>
-      <label><input type="radio" name="arr-gap" value="1.8"> متوسطة</label>
-      <label><input type="radio" name="arr-gap" value="2.6"> متباعدة</label></div>
+      <label><input type="radio" name="arr-gap" value="0.25"> متقاربة</label>
+      <label><input type="radio" name="arr-gap" value="1.5"> متوسطة</label>
+      <label><input type="radio" name="arr-gap" value="3.5"> متباعدة</label></div>
     <div id="arr-status" class="ip-status"></div>
     <div class="modal-footer" style="flex-direction:column;gap:.5rem">
       <button class="btn btn-primary" style="width:100%" id="arr-go" onclick="itreeArrangeGo()">✨ ترتيب ومعاينة</button>
@@ -2316,7 +2319,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V90';
+const APP_VERSION='V91';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -11224,20 +11227,134 @@ if(document.readyState==='loading'){
   }
   function applySnap(d) { if (applyCache(d)) { IT.needFinish = true; draw(); } }
   // V90: ترتيب تلقائي بخيارات المدير — يُحسب في جلسة التعديل (معاينة) ولا يُحفظ إلا بزر «حفظ»
+
+  // ══ V91: ملء الفراغات — بعد الترتيب نسحب كل عائلة نحو أبيها ورأس الجذع (مع دوران بسيط)
+  //    ما دامت لا تلامس غيرها، مع الحفاظ على ترتيب الإخوة. يتكرر حتى تتراص الشجرة ──
+  function compactTree(root, o) {
+    o = o || {};
+    var N = IT.nodes.length, cwE = 97 * Math.sqrt(N), twE = Math.max(root.w * 2, Math.min(cwE * 0.05, 260), 46);
+    var thE = Math.max(220, Math.min(cwE * 0.16, 900), root.tw * 1.9 + 60), YLw = thE * 0.72;
+    var G = new Grid(48), stamp = 0, gap = GAP;
+    var trunkP = { s: [0, 0, 0, thE * 2], r: twE * 0.62, o: null, k: 'trunk' };
+    G.add(trunkP);
+    function pivot(c) { var p = c.parent; if (!p.parent) return c.bsx != null ? [c.bsx, c.bsy, 4] : [0, 0, p.w / 2 + 2]; return [p.x0, p.y0, p.w / 2 + 2]; }
+    // عناصر العضو نفسه: اسمه على غصنه + الغصن من مفصل أبيه — أو الورقة
+    function own(n) {
+      if (n.leaf) { var a = n.lw * 0.45; return [{ s: [n.x0 + n.ux * a, n.y0 + n.uy * a, n.x0 + n.ux * (n.ll - a), n.y0 + n.uy * (n.ll - a)], r: n.lw / 2, o: n, k: 'leaf' }]; }
+      var pv = pivot(n), ps = n.pill - n.w / 2, out = [{ s: [n.x0 - n.ux * ps, n.y0 - n.uy * ps, n.x0, n.y0], r: n.w / 2, o: n, k: 'pill' }];
+      var sx = pv[0] + n.ux * pv[2], sy = pv[1] + n.uy * pv[2], ex = n.x0 - n.ux * n.pill, ey = n.y0 - n.uy * n.pill;
+      if ((ex - sx) * n.ux + (ey - sy) * n.uy > 1) out.push({ s: [sx, sy, ex, ey], r: n.w / 2, o: n, k: 'cor' });
+      return out;
+    }
+    IT.nodes.forEach(function (n) { if (!n.parent) return; n._pr = own(n); n._pr.forEach(function (q) { G.add(q); }); });
+    function okGround(q) {
+      var my = Math.max(q.s[1], q.s[3]); if (my + q.r > YLw) return false;
+      if (my > 0 && Math.min(Math.abs(q.s[0]), Math.abs(q.s[2])) - q.r < twE * 0.7 && q.k !== 'cor') return false;
+      return true;
+    }
+    function subList(c) { var a = []; (function w(n) { a.push(n); n.ch.forEach(w); })(c); return a; }
+    var upA = -Math.PI / 2;
+    function relAng(x, base) { var d = x - base; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
+    var sgn = o.ordered ? (o.dir === 'L' ? -1 : 1) : 0;
+    function ordOk(c, newA) {
+      if (!sgn) return true;
+      var p = c.parent, base = p.parent ? Math.atan2(p.uy, p.ux) : upA, px = p.parent ? p.x0 : 0, py = p.parent ? p.y0 : 0;
+      var sib = p.ch.filter(function (k) { return !k.leaf; }), i = sib.indexOf(c);
+      function ang(k) { return relAng(Math.atan2(k.y0 - py, k.x0 - px), base); }
+      // زاوية c الجديدة كما تُرى من مفصل الأب
+      var a = relAng(newA, base);
+      // يمين الشاشة = زاوية موجبة نسبةً لاتجاه الأب (الأكبر يميناً عند sgn=1)
+      if (i > 0) { var ap = ang(sib[i - 1]), was = sgn * (ap - ang(c)) > 0; if (was && !(sgn * (ap - a) > 0)) return false; }
+      if (i < sib.length - 1) { var an = ang(sib[i + 1]), was2 = sgn * (ang(c) - an) > 0; if (was2 && !(sgn * (a - an) > 0)) return false; }
+      return true;
+    }
+    function tryMove(c) {
+      var pv = pivot(c), Px = pv[0], Py = pv[1], dx = c.x0 - Px, dy = c.y0 - Py, L = Math.hypot(dx, dy);
+      var Lmin = c.pill + pv[2] + 3; if (L <= Lmin + 2) return false;
+      var a0 = Math.atan2(dy, dx), sub = subList(c), st = ++stamp, i, j;
+      sub.forEach(function (n) { n._cs = st; });
+      var skip = function (q) { return q.dead || (q.o && q.o._cs === st); };
+      var skCor = function (q) { return skip(q) || q.k === 'leaf' || q.k === 'trunk' || q.o === c.parent; };
+      var skKnot = function (q) { return skCor(q) || (q.o && q.o.parent === c.parent); };
+      var prims = []; sub.forEach(function (n) { if (n !== c) n._pr.forEach(function (q) { prims.push(q); }); });
+      // الأقرب لمفصل c أولاً (أغلب التصادمات هناك) — فحص أسرع
+      prims.forEach(function (q) { q._d = Math.min(Math.hypot(q.s[0] - c.x0, q.s[1] - c.y0), Math.hypot(q.s[2] - c.x0, q.s[3] - c.y0)); });
+      prims.sort(function (x, y) { return x._d - y._d; });
+      var best = null, GW = o.grav == null ? 0.35 : o.grav, cur0 = L + GW * Math.hypot(c.x0, c.y0);
+      for (i = 0; i < DLS.length; i++) {
+        var da = DLS[i], na = a0 + da; if (!ordOk(c, na)) continue;
+        var ca = Math.cos(da), sa = Math.sin(da), ux = Math.cos(na), uy = Math.sin(na);
+        for (var t = 0; t < 1.0001; t += 0.08) {
+          var L2 = Lmin + (L - Lmin) * t; if (da === 0 && t > 0.999) break;
+          var sh = L2 - L, fit = true;
+          var tf = function (x, y) { var rx = x - Px, ry = y - Py; return [Px + rx * ca - ry * sa + ux * sh, Py + rx * sa + ry * ca + uy * sh]; };
+          var J = tf(c.x0, c.y0);
+          // الكلفة: طول الغصن + جذب نحو رأس الجذع (يملأ الفراغ القريب منه)
+          var cost = L2 * (1 + 0.12 * Math.abs(da)) + GW * Math.hypot(J[0], J[1]); if (best && cost >= best.cost) continue;
+          if (cost >= cur0 - 2) continue;
+          // اسم c وغصنه
+          var cps = c.pill - c.w / 2, cand = [{ s: [J[0] - ux * cps, J[1] - uy * cps, J[0], J[1]], r: c.w / 2, k: 'pill' }];
+          var sx = Px + ux * pv[2], sy = Py + uy * pv[2], ex = J[0] - ux * c.pill, ey = J[1] - uy * c.pill;
+          var corL = (ex - sx) * ux + (ey - sy) * uy, kn = Math.min(corL, c.w * 1.5 + 8);
+          if (corL > 1) {
+            // عند المفصل تلتقي بدايات أغصان الإخوة طبيعياً — بعده لا يعبر الغصن إلا الأوراق
+            if (kn > 1) cand.push({ s: [sx, sy, sx + ux * kn, sy + uy * kn], r: c.w / 2, k: 'knot' });
+            if (corL - kn > 1) cand.push({ s: [sx + ux * kn, sy + uy * kn, ex, ey], r: c.w / 2, k: 'cor' });
+          }
+          for (j = 0; j < cand.length && fit; j++) {
+            var q0 = cand[j]; if (q0.k === 'pill' && !okGround(q0)) { fit = false; break; }
+            if (q0.k !== 'pill') { var my0 = Math.max(q0.s[1], q0.s[3]); if (my0 + q0.r > YLw) { fit = false; break; } }
+            var sk = q0.k === 'knot' ? skKnot : q0.k === 'cor' ? skCor : skip;
+            if (G.hit(q0, gap, sk)) fit = false;
+          }
+          for (j = 0; j < prims.length && fit; j++) {
+            var q = prims[j], A = tf(q.s[0], q.s[1]), B = tf(q.s[2], q.s[3]), qq = { s: [A[0], A[1], B[0], B[1]], r: q.r, k: q.k };
+            if (!okGround(qq) || G.hit(qq, gap, q.k === 'cor' ? function (z) { return skip(z) || z.k === 'leaf'; } : skip)) fit = false;
+          }
+          if (fit) { best = { cost: cost, da: da, sh: sh, ux: ux, uy: uy }; break; }
+        }
+      }
+      if (!best) return false;
+      // تطبيق الحركة على العائلة كاملة
+      var ca2 = Math.cos(best.da), sa2 = Math.sin(best.da), sh2 = best.sh;
+      var T = function (x, y) { var rx = x - Px, ry = y - Py; return [Px + rx * ca2 - ry * sa2 + best.ux * sh2, Py + rx * sa2 + ry * ca2 + best.uy * sh2]; };
+      sub.forEach(function (n) {
+        var q = T(n.x0, n.y0); n.x0 = q[0]; n.y0 = q[1];
+        var ux2 = n.ux * ca2 - n.uy * sa2, uy2 = n.ux * sa2 + n.uy * ca2; n.ux = ux2; n.uy = uy2;
+        if (n.leaf && n.ax != null) { q = T(n.ax, n.ay); n.ax = q[0]; n.ay = q[1]; }
+        if (!n.leaf && n !== c && n.bsx != null) { q = T(n.bsx, n.bsy); n.bsx = q[0]; n.bsy = q[1]; }
+        n._pr.forEach(function (z) { z.dead = true; });
+      });
+      sub.forEach(function (n) { n._pr = own(n); n._pr.forEach(function (z) { G.add(z); }); });
+      return true;
+    }
+    var DLS = [0]; for (var dd = 0.06; dd <= (o.rot || 0.7) + 1e-9; dd += 0.06) { DLS.push(dd); DLS.push(-dd); }
+    var order = IT.nodes.filter(function (n) { return n.parent && !n.leaf; });
+    var desc = order.slice().sort(function (a, b) { return b.depth - a.depth; }), asc = order.slice().sort(function (a, b) { return a.depth - b.depth; });
+    var t0 = performance.now(), moved = 0, budget = o.ms || 6000;
+    var seq = [desc, asc, desc, asc];
+    for (var ps = 0; ps < (o.passes || 3) && ps < seq.length; ps++) {
+      var mv = 0;
+      for (var k = 0; k < seq[ps].length; k++) { if (tryMove(seq[ps][k])) mv++; if (performance.now() - t0 > budget) break; }
+      moved += mv; if (!mv || performance.now() - t0 > budget) break;
+    }
+    IT.nodes.forEach(function (n) { n._pr = null; n._cs = null; });
+    return { moved: moved, ms: Math.round(performance.now() - t0) };
+  }
   function arrangeRun(o) {
     o = o || {};
     ORDM = o.mode === 'pack' ? null : { dir: o.dir === 'L' ? 'L' : 'R', fan: +o.fan || 1 };
     GAP = GAP0 * (+o.gap || 1);
     var t0 = performance.now();
-    try { layoutPack(IT.root); } finally { ORDM = null; GAP = GAP0; }
+    try { layoutPack(IT.root); if (o.fill !== false && o.fill !== 'false' && o.fill !== '0') IT.compact = compactTree(IT.root, { ordered: o.mode !== 'pack', dir: o.dir, passes: o.passes || 4, grav: o.grav, rot: o.rot, ms: o.ms }); } finally { ORDM = null; GAP = GAP0; }
     IT.layoutMs = Math.round(performance.now() - t0);
     IT.needFinish = true; IT.vbc = null;
   }
   W._itArr = function (o) { arrangeRun(o); draw(); return IT.layoutMs; };
   // نافذة الخيارات — تظهر كل مرة، ومعبأة بآخر اختيار
-  var ARR_DEF = { mode: 'ordered', dir: 'R', fan: '1', gap: '1' };
-  function arrOpts() { var o = {}; try { o = JSON.parse(localStorage.getItem('itreeArrOpts') || '{}') || {}; } catch (e) {} return Object.assign({}, ARR_DEF, o); }
-  function arrRead() { var o = {}; ['mode', 'dir', 'fan', 'gap'].forEach(function (k) { var r = D.querySelector('input[name="arr-' + k + '"]:checked'); o[k] = r ? r.value : ARR_DEF[k]; }); return o; }
+  var ARR_DEF = { mode: 'ordered', dir: 'R', fan: '1', gap: '0.25', fill: '1' };
+  function arrOpts() { var o = {}; try { o = JSON.parse(localStorage.getItem('itreeArrOpts') || '{}') || {}; } catch (e) {} o = Object.assign({}, ARR_DEF, o); if (['0.25', '1.5', '3.5'].indexOf(String(o.gap)) < 0) o.gap = ARR_DEF.gap; return o; }
+  function arrRead() { var o = {}; ['mode', 'dir', 'fan', 'gap', 'fill'].forEach(function (k) { var r = D.querySelector('input[name="arr-' + k + '"]:checked'); o[k] = r ? r.value : ARR_DEF[k]; }); return o; }
   function arrUi() {
     var o = arrRead(); D.querySelectorAll('#ov-itree-arr [data-arr-ord]').forEach(function (g) { g.classList.toggle('off', o.mode === 'pack'); });
   }
@@ -11258,7 +11375,7 @@ if(document.readyState==='loading'){
     if (!IT.edit) W.itreeEdit();
     if (!IT.edit) return;
     var o = arrOpts();
-    ['mode', 'dir', 'fan', 'gap'].forEach(function (k) { D.querySelectorAll('input[name="arr-' + k + '"]').forEach(function (r) { r.checked = String(r.value) === String(o[k]); if (!r._arrB) { r._arrB = 1; r.addEventListener('change', arrUi); } }); });
+    ['mode', 'dir', 'fan', 'gap', 'fill'].forEach(function (k) { D.querySelectorAll('input[name="arr-' + k + '"]').forEach(function (r) { r.checked = String(r.value) === String(o[k]); if (!r._arrB) { r._arrB = 1; r.addEventListener('change', arrUi); } }); });
     arrUi(); arrStatus('');
     var pb = byId('arr-prev'); if (pb) pb.disabled = true;
     IT._prevPin = null;
@@ -11268,7 +11385,7 @@ if(document.readyState==='loading'){
   W.itreeArrangeGo = function () {
     if (!IT.edit || !IT.root) return;
     var o = arrRead(); try { localStorage.setItem('itreeArrOpts', JSON.stringify(o)); } catch (e) {}
-    var b = byId('arr-go'); if (b) b.disabled = true; arrStatus('جاري ترتيب ' + IT.nodes.length + ' عضو…');
+    var b = byId('arr-go'); if (b) b.disabled = true; arrStatus('جاري ترتيب ' + IT.nodes.length + ' عضو' + (o.fill !== '0' ? ' وملء الفراغات' : '') + '… (قد يستغرق بضع ثوانٍ)');
     setTimeout(function () {
       try {
         IT.undo.push(saveCache());
