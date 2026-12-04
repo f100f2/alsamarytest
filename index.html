@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V89 «الأرشيف»
+   شجرة العائلة — V90 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -137,22 +137,19 @@ html:not(.gsap-on) .orb-b{animation:orbB 58s ease-in-out infinite alternate}
 .loader-star{width:86px;height:86px;position:relative}
 .loader-star svg{width:100%;height:100%;overflow:visible}
 .loader-star .ls-outer{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:120;stroke-dashoffset:120;animation:lsDraw 1.6s var(--spring) infinite alternate;transform-origin:center}
-/* V89: شاشة التحميل — شجرة ذهبية بسيطة تنمو من الجذع إلى الأوراق */
-.loader-tree{width:118px;height:125px}
-.loader-tree path{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.loader-tree .lt-root{stroke-width:2.4;animation:ltT 2.6s ease-out infinite}
-.loader-tree .lt-trunk{stroke-width:4;animation:ltT 2.6s ease-out infinite}
-.loader-tree .lt-b1{stroke-width:2.5;animation:ltB1 2.6s ease-out infinite}
-.loader-tree .lt-b2{stroke-width:1.6;animation:ltB2 2.6s ease-out infinite}
-.loader-tree .lt-drop{fill:var(--gold);stroke:none;stroke-dasharray:none;opacity:0;animation:ltD 2.6s ease-out infinite}
-.loader-tree .lt-lf{fill:var(--gold);transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:ltL 2.6s ease-out infinite}
-.loader-tree .lt-leaves g:nth-child(even) .lt-lf{fill:var(--gold2)}
-@keyframes ltT{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}20%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltD{0%,4%{opacity:0}14%{opacity:1}88%{opacity:1}100%{opacity:0}}
-@keyframes ltB1{0%,17%{stroke-dashoffset:1;opacity:0}19%{opacity:1}38%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltB2{0%,28%{stroke-dashoffset:1;opacity:0}30%{opacity:1}46%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltL{0%,40%{opacity:0;transform:scale(0)}54%{opacity:1;transform:scale(1.12)}60%{transform:scale(1)}88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.loader-tree path{stroke-dashoffset:0;animation:none}.loader-tree .lt-lf,.loader-tree .lt-drop{opacity:1;animation:none}}
+/* V90: شاشة التحميل — شجرة ذهبية رسمية: جذع سميك، ثلاثة أغصان، خمس أوراق، ولمعة متحركة */
+.loader-tree{width:104px;height:104px}
+.loader-tree svg{filter:drop-shadow(0 0 10px rgba(243,205,92,.35))}
+.loader-tree .lt-trunk{fill:url(#lt-gold);transform-box:fill-box;transform-origin:50% 100%;animation:ltT 1.6s cubic-bezier(.3,.7,.3,1) infinite}
+.loader-tree .lt-br{fill:none;stroke:url(#lt-gold);stroke-width:5.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:ltB 1.6s ease-out infinite}
+.loader-tree .lt-br:nth-of-type(3){animation-delay:.05s}
+.loader-tree .lt-lf{fill:url(#lt-gold);transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:ltL 1.6s cubic-bezier(.3,1.5,.5,1) infinite}
+.loader-tree g:nth-of-type(2) .lt-lf,.loader-tree g:nth-of-type(4) .lt-lf{animation-delay:.06s}
+.loader-tree g:nth-of-type(3) .lt-lf{animation-delay:.1s}
+@keyframes ltT{0%{transform:scaleY(0);opacity:0}4%{opacity:1}22%{transform:scaleY(1)}86%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes ltB{0%,18%{stroke-dashoffset:1;opacity:0}20%{opacity:1}40%{stroke-dashoffset:0}86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltL{0%,36%{transform:scale(0);opacity:0}52%{transform:scale(1);opacity:1}86%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.loader-tree .lt-trunk,.loader-tree .lt-br,.loader-tree .lt-lf{animation:none;opacity:1;transform:none;stroke-dashoffset:0}}
 .loader-star .ls-inner{fill:var(--gold);opacity:.9;transform-origin:12px 12px;animation:lsSpin 6s linear infinite}
 .loader-star:not(.loader-tree) svg>g{transform-origin:12px 12px;animation:lsSpin 14s linear infinite reverse}
 @keyframes lsDraw{to{stroke-dashoffset:0}}
@@ -426,7 +423,7 @@ html:not(.gsap-on) .overlay.on .modal{animation:sheetUp .36s var(--spring)}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .75rem}
 .field{margin-bottom:.75rem;min-width:0}
 .field label{display:block;font-size:.78rem;color:var(--ink3);margin-bottom:.3rem;font-weight:700}
-.field input,.field select,.field textarea,.lst-add input,#ov-settings input:not([type=color]):not([type=file]):not([type=checkbox]):not([type=radio]){width:100%;background:var(--sand2);border:1px solid var(--sand3);color:var(--ink);font-family:inherit;font-size:16px;min-height:46px;padding:.6rem .9rem;border-radius:13px;outline:none;transition:border-color .2s,background .2s,box-shadow .25s;direction:rtl;-webkit-appearance:none;appearance:none}
+.field input,.field select,.field textarea,.lst-add input,#ov-settings input:not([type=color]):not([type=file]):not([type=checkbox]):not([type=radio]):not([type=range]){width:100%;background:var(--sand2);border:1px solid var(--sand3);color:var(--ink);font-family:inherit;font-size:16px;min-height:46px;padding:.6rem .9rem;border-radius:13px;outline:none;transition:border-color .2s,background .2s,box-shadow .25s;direction:rtl;-webkit-appearance:none;appearance:none}
 .field textarea{min-height:90px;line-height:1.8}
 .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238a8078'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left .6rem center;background-size:18px;padding-left:2rem}
 .field input:focus,.field select:focus,.field textarea:focus,.lst-add input:focus,#ov-settings input:focus{border-color:var(--gold);background:var(--surface2);box-shadow:0 0 0 4px var(--gold-dim)}
@@ -830,12 +827,30 @@ a.ftree-img:hover{transform:translateY(-4px) rotate(-.6deg)}
 .set-check input:checked+.sw{background:var(--gold)}
 .set-check input:checked+.sw::after{transform:translateX(-20px)}
 .set-check input:focus-visible+.sw{box-shadow:0 0 0 3px var(--gold-dim)}
+.set-tabs{position:sticky;top:-1px;z-index:3;display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;padding:.5rem .1rem .6rem;margin:0 -.1rem .4rem;background:var(--surface,var(--white));border-bottom:1px solid var(--sand3)}
+.set-tabs::-webkit-scrollbar{display:none}
+.set-tabs button{flex:0 0 auto;border:1px solid var(--sand3);background:var(--sand2);color:var(--ink2);font:inherit;font-size:.8rem;font-weight:700;padding:.45rem .8rem;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.set-tabs button.on{background:var(--gold);border-color:var(--gold);color:#1a1612}
+#ov-settings .settings-section[data-stab]{display:none}
+#ov-settings .settings-section[data-stab].on{display:block}
+.pp-ctl{display:flex;flex-direction:column;gap:.55rem}
+.pp-row{display:grid;grid-template-columns:5.4rem 1fr 4.6rem;align-items:center;gap:.5rem;font-size:.82rem;color:var(--ink)}
+.pp-l{font-weight:700;color:var(--ink2)}
+.pp-track{display:flex;align-items:center;gap:.35rem}
+.pp-track small{font-size:.68rem;color:var(--ink3);white-space:nowrap}
+.pp-track input[type=range]{flex:1;min-width:0;accent-color:var(--gold);height:22px}
+.pp-row output{font-size:.76rem;font-weight:700;color:var(--gold);text-align:center;white-space:nowrap}
+.pp-btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.pp-prev{display:none;justify-content:center;background:var(--sand2);border:1px solid var(--sand3);border-radius:12px;padding:.6rem}
+.pp-prev.on{display:flex}
+.pp-prev img{max-width:100%;max-height:300px;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.pp-prev span{font-size:.78rem;color:var(--ink3);padding:1rem}
 .set-sub{font-size:.82rem;font-weight:700;color:var(--gold);margin:.9rem 0 .35rem}
 .set-radios{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--ink);margin-bottom:.45rem;flex-wrap:wrap}
 .set-radios span{color:var(--ink2)}
 .set-radios label{display:flex;align-items:center;gap:.35rem;cursor:pointer;font-weight:600}
 .set-radios input{width:18px;height:18px;accent-color:var(--gold)}
-.settings-section .field input,.settings-section .field select,.settings-section .field textarea,#ov-settings .settings-section input:not([type=color]):not([type=file]):not([type=checkbox]):not([type=radio]){background:var(--surface2)}
+.settings-section .field input,.settings-section .field select,.settings-section .field textarea,#ov-settings .settings-section input:not([type=color]):not([type=file]):not([type=checkbox]):not([type=radio]):not([type=range]){background:var(--surface2)}
 
 /* ══ ترويسة أقسام متفرقة ══ */
 .section-header{margin-bottom:1rem}
@@ -1000,6 +1015,13 @@ input:focus,select:focus,textarea:focus{outline:none}
 #ov-itree-print .ip-prev{background:var(--surface2);border:1px solid var(--glass-brd);border-radius:14px;padding:.5rem;display:flex;align-items:center;justify-content:center;min-height:180px;max-height:300px;overflow:hidden}
 #ov-itree-print .ip-prev img{max-width:100%;max-height:280px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 #ov-itree-print .ip-prev img:not([src]){display:none}
+#ov-itree-arr .arr-grp{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.7rem .2rem;border-top:1px solid var(--sand3);font-size:.86rem;color:var(--ink)}
+#ov-itree-arr .arr-lbl{flex:0 0 100%;font-weight:800;color:var(--gold);font-size:.8rem}
+#ov-itree-arr .arr-grp label{display:flex;align-items:center;gap:.35rem;cursor:pointer;font-weight:600}
+#ov-itree-arr .arr-grp small{color:var(--ink3);font-weight:500}
+#ov-itree-arr input[type=radio]{width:18px;height:18px;accent-color:var(--gold)}
+#ov-itree-arr .arr-grp.off{opacity:.4;pointer-events:none}
+#ov-itree-arr #arr-prev[disabled]{display:none}
 #ov-itree-print .ip-opts{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;margin-top:.8rem;font-size:.84rem;color:var(--ink2)}
 #ov-itree-print .ip-opts label,#ov-itree-print label.ip-opts{display:flex;align-items:center;gap:.35rem;cursor:pointer}
 #ov-itree-print .ip-lbl{font-weight:800;color:var(--ink)}
@@ -1081,43 +1103,24 @@ input:focus,select:focus,textarea:focus{outline:none}
 <div id="aurora"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="pattern"></div></div>
 <div id="app">
 <div id="loader">
-  <div class="loader-star loader-tree" aria-hidden="true"><svg viewBox="0 0 100 106">
-    <defs><path id="lt-leaf" d="M0 0C3.4-2.6 4-7.6 0-12.5C-4-7.6-3.4-2.6 0 0Z"/></defs>
-    <g class="lt-wood">
-      <path class="lt-root" d="M50 93C43 95 37 96.5 29 97" pathLength="1"/><path class="lt-root" d="M50 93C57 95 63 96.5 71 97" pathLength="1"/>
-      <path class="lt-trunk" d="M45 95C53 85 43 73 51 60" pathLength="1"/><path class="lt-trunk" d="M55 95C47 85 57 73 49 60" pathLength="1"/>
-      <path class="lt-b1" d="M50 61C40 57 29 54 23 44C19 37 25 31 31 35" pathLength="1"/>
-      <path class="lt-b1" d="M50 61C60 57 71 54 77 44C81 37 75 31 69 35" pathLength="1"/>
-      <path class="lt-b1" d="M50 61C46 52 54 45 50 36" pathLength="1"/>
-      <path class="lt-b2" d="M47 58C38 49 39 38 44 30" pathLength="1"/><path class="lt-b2" d="M53 58C62 49 61 38 56 30" pathLength="1"/>
-      <path class="lt-b2" d="M47 62C38 65 28 63 19 56" pathLength="1"/><path class="lt-b2" d="M53 62C62 65 72 63 81 56" pathLength="1"/>
-    </g>
-    <path class="lt-drop" d="M50 98.5l2 3-2 3-2-3z"/>
-    <g class="lt-leaves">
-      <g transform="translate(19.7 55.5) rotate(-89) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.28s"/></g>
-      <g transform="translate(15.9 48.0) rotate(-77) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.30s"/></g>
-      <g transform="translate(15.1 40.0) rotate(-65) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.32s"/></g>
-      <g transform="translate(17.4 32.1) rotate(-54) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
-      <g transform="translate(22.6 25.2) rotate(-42) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
-      <g transform="translate(30.3 19.7) rotate(-29) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
-      <g transform="translate(39.7 16.2) rotate(-15) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
-      <g transform="translate(50.0 15.0) rotate(-0) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
-      <g transform="translate(60.3 16.2) rotate(15) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
-      <g transform="translate(69.7 19.7) rotate(29) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
-      <g transform="translate(77.4 25.2) rotate(42) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
-      <g transform="translate(82.6 32.1) rotate(54) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
-      <g transform="translate(84.9 40.0) rotate(65) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.32s"/></g>
-      <g transform="translate(84.1 48.0) rotate(77) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.30s"/></g>
-      <g transform="translate(80.3 55.5) rotate(89) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.28s"/></g>
-      <g transform="translate(29.3 46.6) rotate(-66) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.18s"/></g>
-      <g transform="translate(29.7 40.1) rotate(-52) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(33.9 34.4) rotate(-37) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(41.1 30.4) rotate(-19) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(50.0 29.0) rotate(-0) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(58.9 30.4) rotate(19) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(66.1 34.4) rotate(37) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(70.3 40.1) rotate(52) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
-      <g transform="translate(70.7 46.6) rotate(66) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.18s"/></g>
+  <div class="loader-star loader-tree" aria-hidden="true"><svg viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="lt-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100" spreadMethod="reflect">
+        <stop offset="0" stop-color="#b07d1e"/><stop offset=".3" stop-color="#e9b949"/><stop offset=".48" stop-color="#fff4c4"/><stop offset=".62" stop-color="#f3cd5c"/><stop offset="1" stop-color="#b07d1e"/>
+        <animateTransform attributeName="gradientTransform" type="translate" values="-100 -100;100 100" dur="1.6s" repeatCount="indefinite"/>
+      </linearGradient>
+      <path id="lt-leaf" d="M0 0C5-4 6-12 0-19C-6-12-5-4 0 0Z"/>
+    </defs>
+    <g class="lt-tree">
+      <path class="lt-trunk" d="M37 93C42 90 44 84 44 74C44 66 45 59 46.5 54L53.5 54C55 59 56 66 56 74C56 84 58 90 63 93Z"/>
+      <path class="lt-br" d="M47 57C42 51 34 46 25 39" pathLength="1"/>
+      <path class="lt-br" d="M50 55C50 46 50 37 50 27" pathLength="1"/>
+      <path class="lt-br" d="M53 57C58 51 66 46 75 39" pathLength="1"/>
+      <g transform="translate(23.5 38) rotate(-58)"><use class="lt-lf" href="#lt-leaf"/></g>
+      <g transform="translate(37 44.5) rotate(-28) scale(.8)"><use class="lt-lf" href="#lt-leaf"/></g>
+      <g transform="translate(50 26) scale(1.05)"><use class="lt-lf" href="#lt-leaf"/></g>
+      <g transform="translate(63 44.5) rotate(28) scale(.8)"><use class="lt-lf" href="#lt-leaf"/></g>
+      <g transform="translate(76.5 38) rotate(58)"><use class="lt-lf" href="#lt-leaf"/></g>
     </g>
   </svg></div>
   <div class="loader-txt">جاري التحميل…</div>
@@ -1380,7 +1383,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V89 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V90 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1403,7 +1406,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V89'); } catch (e) { f.setAttribute('data-v', 'V89'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V90'); } catch (e) { f.setAttribute('data-v', 'V90'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -1517,6 +1520,34 @@ input:focus,select:focus,textarea:focus{outline:none}
     <div class="search-wrap" style="margin-bottom:.6rem"><input class="search" id="it-scope-q" placeholder="ابحث عن الاسم…" oninput="itreeScopeSearch()" autocomplete="off"></div>
     <div class="it-scope-res" id="it-scope-res"></div>
     <div class="modal-footer"><button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-itree-scope')">إغلاق</button></div>
+  </div>
+</div>
+<div class="overlay" id="ov-itree-arr">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-handle"></div>
+    <div class="modal-title" style="text-align:center">✨ الترتيب التلقائي للشجرة</div>
+    <p class="ip-note">تُرتَّب الأغصان والأوراق من جديد حسب الخيارات التالية، وتظهر لك <b>معاينة</b> قبل الحفظ. يمكنك التراجع بزر «↶ تراجع» أو «إلغاء»، أو الرجوع لاحقاً للنسخة السابقة.</p>
+    <div class="arr-grp"><div class="arr-lbl">طريقة الترتيب</div>
+      <label><input type="radio" name="arr-mode" value="ordered"> مرتّبة حسب ترتيب الأبناء <small>(مستحسن)</small></label>
+      <label><input type="radio" name="arr-mode" value="pack"> متراصّة — أقل مساحة <small>(لا تلتزم بالترتيب)</small></label></div>
+    <div class="arr-grp" data-arr-ord><div class="arr-lbl">الابن الأكبر</div>
+      <label><input type="radio" name="arr-dir" value="R"> على اليمين</label>
+      <label><input type="radio" name="arr-dir" value="L"> على اليسار</label></div>
+    <div class="arr-grp" data-arr-ord><div class="arr-lbl">عرض الشجرة</div>
+      <label><input type="radio" name="arr-fan" value="0.8"> ضيقة</label>
+      <label><input type="radio" name="arr-fan" value="1"> متوسطة</label>
+      <label><input type="radio" name="arr-fan" value="1.3"> عريضة</label></div>
+    <div class="arr-grp"><div class="arr-lbl">المسافات بين الأغصان</div>
+      <label><input type="radio" name="arr-gap" value="1"> متقاربة</label>
+      <label><input type="radio" name="arr-gap" value="1.8"> متوسطة</label>
+      <label><input type="radio" name="arr-gap" value="2.6"> متباعدة</label></div>
+    <div id="arr-status" class="ip-status"></div>
+    <div class="modal-footer" style="flex-direction:column;gap:.5rem">
+      <button class="btn btn-primary" style="width:100%" id="arr-go" onclick="itreeArrangeGo()">✨ ترتيب ومعاينة</button>
+      <button class="btn btn-outline-gold" style="width:100%" id="arr-prev" onclick="itreeArrangePrev()">↩️ الرجوع للنسخة قبل آخر ترتيب تلقائي</button>
+      <button class="btn btn-ghost" style="width:100%" id="arr-reset" onclick="itreeArrangeReset()">⟲ حذف الترتيب المحفوظ (ترتيب متغيّر تلقائياً)</button>
+      <button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-itree-arr')">إغلاق</button>
+    </div>
   </div>
 </div>
 <div class="overlay" id="ov-itree-trunk">
@@ -1948,7 +1979,15 @@ input:focus,select:focus,textarea:focus{outline:none}
     <div class="modal-handle"></div>
     <div class="modal-title">⚙️ لوحة التحكم</div>
 
-    <div class="settings-section">
+    <div class="set-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+      <button type="button" role="tab" data-stab-btn="id" onclick="setTab('id')">🏷️ الهوية</button>
+      <button type="button" role="tab" data-stab-btn="home" onclick="setTab('home')">🏠 الرئيسية</button>
+      <button type="button" role="tab" data-stab-btn="look" onclick="setTab('look')">🎨 المظهر</button>
+      <button type="button" role="tab" data-stab-btn="print" onclick="setTab('print')">🖨️ الطباعة</button>
+      <button type="button" role="tab" data-stab-btn="priv" onclick="setTab('priv')">🔒 الخصوصية</button>
+      <button type="button" role="tab" data-stab-btn="lists" onclick="setTab('lists')">📋 القوائم</button>
+    </div>
+    <div class="settings-section" data-stab="id">
       <div class="settings-sec-title">🏷️ شعار الموقع</div>
       <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem">
         <div id="logo-preview-wrap" style="width:70px;height:50px;background:var(--white);border-radius:10px;border:1px solid var(--sand3);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
@@ -1990,7 +2029,31 @@ input:focus,select:focus,textarea:focus{outline:none}
       </div>
     </div>
 
-    <div class="settings-section">
+    <div class="settings-section" data-stab="id">
+      <div class="settings-sec-title">🖼️ شعار القائمة الجانبية</div>
+      <p style="font-size:.72rem;color:var(--ink3);margin-bottom:.5rem">يمكن أن يختلف عن شعار الموقع الرئيسي</p>
+      <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+        <div id="drawer-logo-preview" style="width:50px;height:50px;background:var(--white);border-radius:14px;border:1px solid var(--sand3);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+          <span id="drawer-logo-ph" style="font-size:.6rem;color:var(--ink3)">بدون</span>
+          <img id="drawer-logo-img-preview" style="display:none;width:100%;height:100%;object-fit:contain" alt="">
+        </div>
+        <button class="btn btn-sm" onclick="document.getElementById('drawer-logo-in').click()">📁 اختر صورة</button>
+        <button class="btn btn-sm btn-danger" onclick="removeDrawerLogo()">✕</button>
+        <input type="file" id="drawer-logo-in" accept="image/*" style="display:none" onchange="onDrawerLogoSelect(event)">
+      </div>
+      <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+        <div id="drawer-logo-dark-preview" style="width:50px;height:50px;background:#0e0c0a;border-radius:14px;border:1px solid #2b251d;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+          <span id="drawer-logo-dark-ph" style="font-size:.55rem;color:#94897a;text-align:center;line-height:1.25">الوضع<br>الليلي</span>
+          <img id="drawer-logo-dark-img-preview" style="display:none;width:100%;height:100%;object-fit:contain" alt="">
+        </div>
+        <button class="btn btn-sm" onclick="document.getElementById('drawer-logo-dark-in').click()">🌙 شعار داكن</button>
+        <button class="btn btn-sm btn-danger" onclick="removeDrawerLogoDark()">✕</button>
+        <input type="file" id="drawer-logo-dark-in" accept="image/*" style="display:none" onchange="onDrawerLogoDarkSelect(event)">
+        <div class="v53-hint" style="flex-basis:100%">يظهر في القائمة الجانبية في الوضع الليلي بدل شعار القائمة.</div>
+      </div>
+    </div>
+
+    <div class="settings-section" data-stab="home">
       <div class="settings-sec-title">🏠 الصفحة الرئيسية</div>
       <div class="field"><label>العنوان الفرعي (وصف مختصر)</label>
         <input id="settings-home-subtitle" placeholder="نبذة مختصرة عن العائلة…">
@@ -2027,35 +2090,7 @@ input:focus,select:focus,textarea:focus{outline:none}
       </div>
     </div>
 
-    <div class="settings-section">
-      <div class="settings-sec-title">🔒 الخصوصية</div>
-      <label class="set-check"><input type="checkbox" id="settings-show-phones"><span class="sw"></span> إظهار أرقام الجوالات للجميع</label>
-      <div class="v53-hint">عند إيقافه تظهر أرقام الجوالات للمدير فقط، ولمحرر الفرع لأفراد فرعه، ولكل شخص رقمه.</div>
-    </div>
-
-    <div class="settings-section">
-      <div class="settings-sec-title">🖨️ الطباعة</div>
-      <label class="set-check"><input type="checkbox" id="settings-print-logo"><span class="sw"></span> إظهار الشعار أعلى طباعة الشجرة التفاعلية</label>
-      <div class="v53-hint">ينطبق على طباعة A0 وعلى صفحة الشجرة في طباعة معلومات العضو.</div>
-      <div class="set-sub">طباعة معلومات العضو</div>
-      <div class="set-radios"><span>اتجاه الورقة:</span>
-        <label><input type="radio" name="settings-mp-or" value="p"> عمودي</label>
-        <label><input type="radio" name="settings-mp-or" value="l"> أفقي</label></div>
-      <label class="set-check"><input type="checkbox" id="settings-mp-tree"><span class="sw"></span> إضافة صفحة الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته</label>
-    </div>
-
-    <div class="settings-section">
-      <div class="settings-sec-title">📋 القوائم</div>
-      <div class="lst-ed"><label>المناصب <small>(تُختار للأفراد)</small></label><div class="lst-chips" id="lst-positions"></div>
-        <div class="lst-add"><input id="lst-in-positions" placeholder="مثال: رئيس مجلس العائلة" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('positions');}"><button type="button" class="btn btn-sm" onclick="lstAdd('positions')">+ إضافة</button></div></div>
-      <div class="lst-ed"><label>تصنيفات الأخبار</label><div class="lst-chips" id="lst-newsCategories"></div>
-        <div class="lst-add"><input id="lst-in-newsCategories" placeholder="مثال: مواليد" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('newsCategories');}"><button type="button" class="btn btn-sm" onclick="lstAdd('newsCategories')">+ إضافة</button></div></div>
-      <div class="lst-ed"><label>تصنيفات الألبومات</label><div class="lst-chips" id="lst-albumCategories"></div>
-        <div class="lst-add"><input id="lst-in-albumCategories" placeholder="مثال: الأعياد" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('albumCategories');}"><button type="button" class="btn btn-sm" onclick="lstAdd('albumCategories')">+ إضافة</button></div></div>
-      <div class="v53-hint">تُحفظ مع زر «حفظ الإعدادات». حذف تصنيف من هنا لا يغيّر الأخبار أو الألبومات المصنّفة به.</div>
-    </div>
-
-    <div class="settings-section">
+    <div class="settings-section" data-stab="look">
       <div class="settings-sec-title">🎨 الألوان</div>
       <div class="form-grid">
         <div class="field"><label>اللون الرئيسي</label><input type="color" id="s-primary" value="#b8935a"></div>
@@ -2068,7 +2103,7 @@ input:focus,select:focus,textarea:focus{outline:none}
       <button class="btn btn-sm btn-ghost" onclick="resetColors()" style="margin-top:.4rem;width:100%">↩️ استعادة الألوان الافتراضية</button>
     </div>
 
-    <div class="settings-section">
+    <div class="settings-section" data-stab="look">
       <div class="settings-sec-title">🔤 الخطوط</div>
       <div class="form-grid">
         <div class="field"><label>خط النصوص</label>
@@ -2140,28 +2175,52 @@ input:focus,select:focus,textarea:focus{outline:none}
       </div>
     </div>
 
-    <div class="settings-section">
-      <div class="settings-sec-title">🖼️ شعار القائمة الجانبية</div>
-      <p style="font-size:.72rem;color:var(--ink3);margin-bottom:.5rem">يمكن أن يختلف عن شعار الموقع الرئيسي</p>
-      <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-        <div id="drawer-logo-preview" style="width:50px;height:50px;background:var(--white);border-radius:14px;border:1px solid var(--sand3);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-          <span id="drawer-logo-ph" style="font-size:.6rem;color:var(--ink3)">بدون</span>
-          <img id="drawer-logo-img-preview" style="display:none;width:100%;height:100%;object-fit:contain" alt="">
-        </div>
-        <button class="btn btn-sm" onclick="document.getElementById('drawer-logo-in').click()">📁 اختر صورة</button>
-        <button class="btn btn-sm btn-danger" onclick="removeDrawerLogo()">✕</button>
-        <input type="file" id="drawer-logo-in" accept="image/*" style="display:none" onchange="onDrawerLogoSelect(event)">
+    <div class="settings-section" data-stab="print">
+      <div class="settings-sec-title">🖨️ عام</div>
+      <label class="set-check"><input type="checkbox" id="settings-print-logo"><span class="sw"></span> إظهار الشعار أعلى طباعة الشجرة التفاعلية</label>
+      <div class="v53-hint">ينطبق على طباعة A0 وعلى صفحة الشجرة في طباعة معلومات العضو.</div>
+    </div>
+    <div class="settings-section" data-stab="print">
+      <div class="settings-sec-title">🌳 طباعة الشجرة A0</div>
+      <div class="v53-hint" style="margin:0 0 .5rem">موضع الشجرة على الورقة: الإزاحة بنسبة من مساحة الطباعة (حتى ٥٠٪ في كل اتجاه)، والتكبير حتى ١٥٠٪.</div>
+      <div class="pp-ctl">
+      <div class="pp-row"><span class="pp-l">أفقياً</span><span class="pp-track" dir="ltr"><small>يسار</small><input type="range" id="pp-a0-x" min="-50" max="50" step="5" value="0" oninput="ppChange('a0')"><small>يمين</small></span><output id="pp-a0-x-v"></output></div>
+      <div class="pp-row"><span class="pp-l">عمودياً</span><span class="pp-track" dir="ltr"><small>أسفل</small><input type="range" id="pp-a0-y" min="-50" max="50" step="5" value="0" oninput="ppChange('a0')"><small>أعلى</small></span><output id="pp-a0-y-v"></output></div>
+      <div class="pp-row"><span class="pp-l">تكبير الشجرة</span><span class="pp-track" dir="ltr"><small>100٪</small><input type="range" id="pp-a0-z" min="100" max="150" step="5" value="100" oninput="ppChange('a0')"><small>150٪</small></span><output id="pp-a0-z-v"></output></div>
+      <div class="pp-btns"><button type="button" class="btn btn-sm" onclick="ppPreview('a0')">👁️ معاينة</button><button type="button" class="btn btn-sm btn-ghost" onclick="ppReset('a0')">↺ إعادة الضبط</button></div>
+      <div class="pp-prev" id="pp-a0-prev"></div>
       </div>
-      <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
-        <div id="drawer-logo-dark-preview" style="width:50px;height:50px;background:#0e0c0a;border-radius:14px;border:1px solid #2b251d;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
-          <span id="drawer-logo-dark-ph" style="font-size:.55rem;color:#94897a;text-align:center;line-height:1.25">الوضع<br>الليلي</span>
-          <img id="drawer-logo-dark-img-preview" style="display:none;width:100%;height:100%;object-fit:contain" alt="">
-        </div>
-        <button class="btn btn-sm" onclick="document.getElementById('drawer-logo-dark-in').click()">🌙 شعار داكن</button>
-        <button class="btn btn-sm btn-danger" onclick="removeDrawerLogoDark()">✕</button>
-        <input type="file" id="drawer-logo-dark-in" accept="image/*" style="display:none" onchange="onDrawerLogoDarkSelect(event)">
-        <div class="v53-hint" style="flex-basis:100%">يظهر في القائمة الجانبية في الوضع الليلي بدل شعار القائمة.</div>
+    </div>
+    <div class="settings-section" data-stab="print">
+      <div class="settings-sec-title">👤 طباعة معلومات العضو</div>
+      <div class="set-radios"><span>اتجاه الورقة:</span>
+        <label><input type="radio" name="settings-mp-or" value="p" onchange="ppChange('mem')"> عمودي</label>
+        <label><input type="radio" name="settings-mp-or" value="l" onchange="ppChange('mem')"> أفقي</label></div>
+      <label class="set-check"><input type="checkbox" id="settings-mp-tree"><span class="sw"></span> إضافة صفحة الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته</label>
+      <div class="set-sub">موضع الشجرة في صفحة العضو</div>
+      <div class="pp-ctl">
+      <div class="pp-row"><span class="pp-l">أفقياً</span><span class="pp-track" dir="ltr"><small>يسار</small><input type="range" id="pp-mem-x" min="-50" max="50" step="5" value="0" oninput="ppChange('mem')"><small>يمين</small></span><output id="pp-mem-x-v"></output></div>
+      <div class="pp-row"><span class="pp-l">عمودياً</span><span class="pp-track" dir="ltr"><small>أسفل</small><input type="range" id="pp-mem-y" min="-50" max="50" step="5" value="0" oninput="ppChange('mem')"><small>أعلى</small></span><output id="pp-mem-y-v"></output></div>
+      <div class="pp-row"><span class="pp-l">تكبير الشجرة</span><span class="pp-track" dir="ltr"><small>100٪</small><input type="range" id="pp-mem-z" min="100" max="150" step="5" value="100" oninput="ppChange('mem')"><small>150٪</small></span><output id="pp-mem-z-v"></output></div>
+      <div class="pp-btns"><button type="button" class="btn btn-sm" onclick="ppPreview('mem')">👁️ معاينة</button><button type="button" class="btn btn-sm btn-ghost" onclick="ppReset('mem')">↺ إعادة الضبط</button></div>
+      <div class="pp-prev" id="pp-mem-prev"></div>
       </div>
+    </div>
+    <div class="settings-section" data-stab="priv">
+      <div class="settings-sec-title">🔒 الخصوصية</div>
+      <label class="set-check"><input type="checkbox" id="settings-show-phones"><span class="sw"></span> إظهار أرقام الجوالات للجميع</label>
+      <div class="v53-hint">عند إيقافه تظهر أرقام الجوالات للمدير فقط، ولمحرر الفرع لأفراد فرعه، ولكل شخص رقمه.</div>
+    </div>
+
+    <div class="settings-section" data-stab="lists">
+      <div class="settings-sec-title">📋 القوائم</div>
+      <div class="lst-ed"><label>المناصب <small>(تُختار للأفراد)</small></label><div class="lst-chips" id="lst-positions"></div>
+        <div class="lst-add"><input id="lst-in-positions" placeholder="مثال: رئيس مجلس العائلة" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('positions');}"><button type="button" class="btn btn-sm" onclick="lstAdd('positions')">+ إضافة</button></div></div>
+      <div class="lst-ed"><label>تصنيفات الأخبار</label><div class="lst-chips" id="lst-newsCategories"></div>
+        <div class="lst-add"><input id="lst-in-newsCategories" placeholder="مثال: مواليد" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('newsCategories');}"><button type="button" class="btn btn-sm" onclick="lstAdd('newsCategories')">+ إضافة</button></div></div>
+      <div class="lst-ed"><label>تصنيفات الألبومات</label><div class="lst-chips" id="lst-albumCategories"></div>
+        <div class="lst-add"><input id="lst-in-albumCategories" placeholder="مثال: الأعياد" onkeydown="if(event.key==='Enter'){event.preventDefault();lstAdd('albumCategories');}"><button type="button" class="btn btn-sm" onclick="lstAdd('albumCategories')">+ إضافة</button></div></div>
+      <div class="v53-hint">تُحفظ مع زر «حفظ الإعدادات». حذف تصنيف من هنا لا يغيّر الأخبار أو الألبومات المصنّفة به.</div>
     </div>
 
     <div class="modal-footer">
@@ -2257,7 +2316,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V89';
+const APP_VERSION='V90';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2681,7 +2740,7 @@ var FIELD_AR={name:'الاسم',fullName:'الاسم الكامل',_fullName:'ا
   bio:'النبذة',externalKids:'أبناء من خارج العائلة',photo:'الصورة',parentId:'الأب',order:'ترتيب الميلاد',
   title:'العنوان',cat:'التصنيف',body:'النص',date:'التاريخ',place:'المكان',desc:'الوصف',media:'الوسائط',caption:'الوصف',tags:'الأشخاص',
   eventId:'الفعالية',newsId:'الخبر',albumId:'الألبوم',category:'التصنيف',src:'الصورة',createdAt:'تاريخ الإنشاء',
-  siteName:'اسم الموقع',familyName:'اسم العائلة',showPhones:'إظهار الجوالات للجميع',printLogo:'شعار طباعة الشجرة',memberPrintOrient:'اتجاه طباعة العضو',memberPrintTree:'صفحة الشجرة في طباعة العضو',aboutText:'نبذة عن الأسرة',lineageText:'نسب الأسرة',treePdf:'ملف شجرة العائلة (PDF)',treeImage:'صورة شجرة العائلة',treePdfUrl:'رابط الشجرة الورقية',treeLinkText:'نص رابط الشجرة',homeSubtitle:'العنوان الفرعي',heroText:'نص الغلاف',
+  siteName:'اسم الموقع',familyName:'اسم العائلة',showPhones:'إظهار الجوالات للجميع',printLogo:'شعار طباعة الشجرة',memberPrintOrient:'اتجاه طباعة العضو',memberPrintTree:'صفحة الشجرة في طباعة العضو',printA0X:'إزاحة A0 أفقياً',printA0Y:'إزاحة A0 عمودياً',printA0Z:'تكبير A0',printMemX:'إزاحة صفحة العضو أفقياً',printMemY:'إزاحة صفحة العضو عمودياً',printMemZ:'تكبير صفحة العضو',aboutText:'نبذة عن الأسرة',lineageText:'نسب الأسرة',treePdf:'ملف شجرة العائلة (PDF)',treeImage:'صورة شجرة العائلة',treePdfUrl:'رابط الشجرة الورقية',treeLinkText:'نص رابط الشجرة',homeSubtitle:'العنوان الفرعي',heroText:'نص الغلاف',
   heroImages:'صور الغلاف',logo:'الشعار',logoDark:'الشعار الداكن',drawerLogo:'شعار القائمة',drawerLogoDark:'شعار القائمة الداكن',
   primaryColor:'اللون الأساسي',secondaryColor:'اللون الثانوي',bgColor:'لون الخلفية',textColor:'لون النص',textSecondary:'لون النص الثانوي',textMuted:'لون النص الخافت',
   fontFamily:'خط النصوص',displayFont:'خط العناوين',positions:'المناصب',newsCategories:'تصنيفات الأخبار',albumCategories:'تصنيفات الألبومات'};
@@ -5101,7 +5160,43 @@ function fillPrintSettings(){
   const smt=byId('settings-mp-tree');if(smt)smt.checked=siteSettings.memberPrintTree!==false;
   const o=siteSettings.memberPrintOrient==='l'?'l':'p';
   document.querySelectorAll('input[name="settings-mp-or"]').forEach(function(r){r.checked=r.value===o;});
+  ['a0','mem'].forEach(function(k){
+    const P=k==='mem'?'printMem':'printA0';
+    ['x','y','z'].forEach(function(ax){const el=byId('pp-'+k+'-'+ax);if(el)el.value=ax==='z'?(+siteSettings[P+'Z']||100):(+siteSettings[P+ax.toUpperCase()]||0);});
+    ppOut(k);const pv=byId('pp-'+k+'-prev');if(pv){pv.classList.remove('on');pv.innerHTML='';}
+  });
+  setTab(_setTab||'id');
 }
+// V90: أقسام لوحة التحكم
+var _setTab=null;
+function setTab(k){
+  _setTab=k;
+  document.querySelectorAll('#ov-settings .settings-section[data-stab]').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-stab')===k);});
+  document.querySelectorAll('#ov-settings [data-stab-btn]').forEach(function(b){const on=b.getAttribute('data-stab-btn')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  const m=document.querySelector('#ov-settings .modal');if(m)m.scrollTop=0;
+}
+// V90: موضع الشجرة وتكبيرها في الطباعة
+function ppVals(k){const g=function(ax,d){const el=byId('pp-'+k+'-'+ax);return el?+el.value:d;};return{x:g('x',0),y:g('y',0),z:g('z',100)};}
+function ppOut(k){
+  const v=ppVals(k),set=function(ax,t){const o=byId('pp-'+k+'-'+ax+'-v');if(o)o.textContent=t;};
+  set('x',v.x===0?'الوسط':(v.x>0?'يمين ':'يسار ')+Math.abs(v.x)+'٪');
+  set('y',v.y===0?'الوسط':(v.y>0?'أعلى ':'أسفل ')+Math.abs(v.y)+'٪');
+  set('z',v.z+'٪');
+}
+var _ppT={};
+window.ppChange=function(k){ppOut(k);const pv=byId('pp-'+k+'-prev');if(pv&&pv.classList.contains('on')){clearTimeout(_ppT[k]);_ppT[k]=setTimeout(function(){ppPreview(k);},350);}};
+window.ppReset=function(k){['x','y'].forEach(function(ax){const el=byId('pp-'+k+'-'+ax);if(el)el.value=0;});const z=byId('pp-'+k+'-z');if(z)z.value=100;ppChange(k);};
+window.ppPreview=function(k){
+  const pv=byId('pp-'+k+'-prev');if(!pv)return;
+  if(typeof window.itreePrintPreview!=='function'){pv.classList.add('on');pv.innerHTML='<span>المعاينة غير متاحة</span>';return;}
+  pv.classList.add('on');if(!pv.querySelector('img'))pv.innerHTML='<span>جاري تجهيز المعاينة…</span>';
+  const lg=byId('settings-print-logo'),orR=document.querySelector('input[name="settings-mp-or"]:checked');
+  setTimeout(function(){
+    window.itreePrintPreview(k==='mem'?'mem':'a0',{pos:ppVals(k),logo:!lg||lg.checked,orient:orR?orR.value:'p'}).then(function(u){
+      pv.innerHTML=u?'<img alt="معاينة موضع الشجرة" src="'+u+'">':'<span>لا توجد شجرة للمعاينة</span>';
+    }).catch(function(e){console.warn('pp preview',e);pv.innerHTML='<span>تعذّرت المعاينة على هذا الجهاز</span>';});
+  },30);
+};
 function applySettingsRest(){
   // الصفحة الرئيسية
   markDirty('home');
@@ -5114,7 +5209,7 @@ function applySettingsRest(){
   if(sfn)sfn.value=siteSettings.familyName||'';
   const ssp=byId('settings-show-phones');
   if(ssp)ssp.checked=siteSettings.showPhones===true;
-  fillPrintSettings();
+  if(!(byId('ov-settings')&&byId('ov-settings').classList.contains('on')))fillPrintSettings();
   const shs=byId('settings-home-subtitle');
   if(shs)shs.value=siteSettings.homeSubtitle||'';
   const sat=byId('settings-about-text');
@@ -5266,6 +5361,7 @@ window.saveSettings=function(){
   const splIn=byId('settings-print-logo');if(splIn)siteSettings.printLogo=!!splIn.checked;
   const smtIn=byId('settings-mp-tree');if(smtIn)siteSettings.memberPrintTree=!!smtIn.checked;
   const smoIn=document.querySelector('input[name="settings-mp-or"]:checked');if(smoIn)siteSettings.memberPrintOrient=smoIn.value==='l'?'l':'p';
+  ['a0','mem'].forEach(function(k){if(!byId('pp-'+k+'-x'))return;const v=ppVals(k),P=k==='mem'?'printMem':'printA0';siteSettings[P+'X']=v.x;siteSettings[P+'Y']=v.y;siteSettings[P+'Z']=v.z;});
   siteSettings.aboutText=about.replace(/\s+$/,'');
   siteSettings.homeSubtitle=homeSubtitle;
   const shtIn=byId('settings-hero-text');
@@ -8976,6 +9072,7 @@ if(document.readyState==='loading'){
   var LW = 22;           // عرض الورقة (قبل اختلاف الأحجام)
   var LEAF_X = 26;       // طول الورقة = عرض الاسم + هذا
   var GAP = 4;           // أقل مسافة بين اسمين
+  var GAP0 = 4;
   var PHI = 3.4;         // اتساع التاج (راديان): أوسع من نصف دائرة فتنزل الأغصان الجانبية بجانب الجذع
   var STUB = 14;         // أقصر ساق
   var LAYOUT_VER = 'v84-1';
@@ -9402,6 +9499,7 @@ if(document.readyState==='loading'){
   // ══ V77: ترتيب من الأطراف إلى الجذع — كل عائلة متماسكة حول اسم أبيها ══
   //  لكل عضو: نرتّب أوراقه وأبناءه (بعائلاتهم كاملة) حول نهاية غصنه في إطاره المحلي،
   //  ثم يوضع هذا التجمّع كاملاً بأقرب مكان حول أبيه — فالأغصان قصيرة ومستقيمة والأقارب متجاورون.
+  var ORDM = null;   // V90: خيارات الترتيب التلقائي المرتب {dir, fan, gap}
   function layoutPack(root) {
     var N = IT.nodes.length, cwE = 97 * Math.sqrt(N), twE = Math.max(root.w * 2, Math.min(cwE * 0.05, 260), 46);
     var thE = Math.max(220, Math.min(cwE * 0.16, 900), root.tw * 1.9 + 60);
@@ -9451,6 +9549,7 @@ if(document.readyState==='loading'){
             var An = anchors[ai];
             for (var gi = 0; gi < ANG.length; gi++) {
               var a = ANG[gi] + (hash(c.id + 'a' + gi) - 0.5) * 0.05, aa = Math.abs(a);
+              if (mode === 0 && c._ls && a * c._ls < 0) continue;   // V90: المرتب — الأوراق الأكبر في جهة الأكبر
               if (An.end) { if (aa > 1.9) continue; if (mode === 0 && sons.length && aa < 0.85) continue; }   // الأمام محجوز للأبناء
               else if (aa < 0.55 || aa > 1.6) continue;                                                     // على جانبي الاسم
               var ca = Math.cos(a), sa = Math.sin(a), ax = Math.cos(a + c.lj * 0.4), ay = Math.sin(a + c.lj * 0.4);
@@ -9473,15 +9572,19 @@ if(document.readyState==='loading'){
       }
       // 1) الأوراق على جانبي الاسم أولاً (ملاصقة لاسم أبيها)
       var rest = [];
+      var dLs = ORDM ? (ORDM.dir === 'L' ? -1 : 1) : 0, hL = (lvs.length - 1) / 2;
+      lvs.forEach(function (c, i) { c._ls = dLs && lvs.length > 1 ? (i < hL ? dLs : i > hL ? -dLs : 0) : 0; });
       lvs.forEach(function (c) { if (!placeLeafL(c, 0)) rest.push(c); });
       // 2) الأبناء بعائلاتهم — الأكبر أولاً، كل واحد بأقرب مكان أمام اسم أبيه
       // لكل ابن جهة حول أبيه بقدر عائلته (الأكبر سناً يميناً) — فلا تسدّ عائلةٌ طريقَ غصن أخيه
-      if (sons.length > 1 && n.size >= K.SLN) {
+      // V90: الترتيب المرتب — لكل ابن قطاع ثابت حسب ترتيبه بين إخوته (الأكبر يميناً أو يساراً)
+      var ORDd = ORDM ? (ORDM.dir === 'L' ? -1 : 1) : 1;
+      if (sons.length > 1 && (ORDM || n.size >= K.SLN)) {
         var totW = 0; sons.forEach(function (c) { c._sw = Math.pow(c.size, K.SP); totW += c._sw; });
-        var span = Math.min(2 * A, 0.5 + 0.55 * sons.length) , cur = span / 2;
-        sons.forEach(function (c) { var w = span * c._sw / totW; c._s1 = cur; c._s0 = cur - w; cur -= w; });
+        var span = Math.min(2 * A, (0.5 + 0.55 * sons.length) * (ORDM ? ORDM.fan : 1)) , cur = span / 2;
+        sons.forEach(function (c) { var w = span * c._sw / totW; c._s1 = cur; c._s0 = cur - w; cur -= w; if (ORDd < 0) { var t0 = c._s0; c._s0 = -c._s1; c._s1 = -t0; } });
       } else sons.forEach(function (c) { c._s0 = -A; c._s1 = A; });
-      if (isRoot) { var kR = sons.length, SR = kR === 1 ? 0 : Math.min(K.RS * (kR - 1), K.RMAX * 2); sons.forEach(function (c, i) { c._rd = kR === 1 ? 0 : SR / 2 - i * SR / (kR - 1); }); }
+      if (isRoot) { var kR = sons.length, SR = kR === 1 ? 0 : Math.min(K.RS * (kR - 1) * (ORDM ? ORDM.fan : 1), K.RMAX * 2 * (ORDM ? Math.min(1.15, ORDM.fan) : 1)); sons.forEach(function (c, i) { c._rd = kR === 1 ? 0 : ORDd * (SR / 2 - i * SR / (kR - 1)); }); }
       sons.slice().sort(function (x, y) { if (isRoot && K.TA && x._rd != null) return (K.TO === 'mid' ? Math.abs(x._rd) - Math.abs(y._rd) : Math.abs(y._rd) - Math.abs(x._rd)) || y.size - x.size; return (K.ORD === 'small' || (K.ORD === 'smallR' && !isRoot)) ? x.size - y.size : K.ORD === 'alt' ? (Math.pow(y.size, 0.5) * (y.depth ? 1 : 1)) - Math.pow(x.size, 0.5) : y.size - x.size; }).forEach(function (c) {
         var best = null, Lmin = r0 + c.pill + 4, grav = K.GRAV;
         function srch(lo, hi, mid, gv) {
@@ -9524,6 +9627,7 @@ if(document.readyState==='loading'){
         if (!best && isRoot && c._rd != null) srch(c._rd - K.RW, c._rd + K.RW, c._rd, 1);
         // أولاً في جهة هذا الابن، ثم في أي جهة، ثم دون شرط الجاذبية
         if (!best) srch(c._s0 - K.ST, c._s1 + K.ST, (c._s0 + c._s1) / 2, grav);
+        if (!best && ORDM) srch(c._s0 - 0.35, c._s1 + 0.35, (c._s0 + c._s1) / 2, 1);   // المرتب: يبقى قرب قطاعه
         if (!best) srch(-A, A, 0, grav);
         if (!best && grav < 1) srch(-A, A, 0, 1);
         if (!best) srch(-Math.PI * 0.95, Math.PI * 0.95, 0, 1);
@@ -10600,7 +10704,10 @@ if(document.readyState==='loading'){
       if (!opts.lineage) { IT.lit = null; IT.litT = 0; } else IT.litT = 1;
       palette(true);
       var areaW = (mmW - M * 2) * pxmm, areaH = (mmH - TOP - BOT) * pxmm, s = Math.min(areaW / tw, areaH / th);
-      IT.s = s; IT.ox = M * pxmm + (areaW - tw * s) / 2 - b.x0 * s; IT.oy = TOP * pxmm + (areaH - th * s) / 2 - b.y0 * s;
+      // V90: موضع الشجرة وتكبيرها من لوحة التحكم — إزاحة ±50٪ من مساحة الطباعة، وتكبير حتى 150٪
+      var PO = opts.pos || {}, pz = clamp(+PO.z || 100, 50, 150) / 100, pxs = clamp(+PO.x || 0, -50, 50) / 100, pys = clamp(+PO.y || 0, -50, 50) / 100;
+      s *= pz;
+      IT.s = s; IT.ox = M * pxmm + (areaW - tw * s) / 2 - b.x0 * s + pxs * areaW; IT.oy = TOP * pxmm + (areaH - th * s) / 2 - b.y0 * s - pys * areaH;
       var pox = IT.ox, poy = IT.oy;
       render();
     } finally {
@@ -10651,6 +10758,31 @@ if(document.readyState==='loading'){
   // V88: صفحة إضافية في «طباعة معلومات العضو»: الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته
   // V89: إظهار الشعار أعلى طباعة الشجرة (A0 وصفحة العضو) — خيار في لوحة التحكم
   function printLogoOn() { return !(typeof siteSettings !== 'undefined' && siteSettings && siteSettings.printLogo === false); }
+  // V90: موضع الشجرة في الطباعة (A0 أو صفحة العضو) من إعدادات المدير
+  function printPos(kind) {
+    var S = (typeof siteSettings !== 'undefined' && siteSettings) || {}, k = kind === 'mem' ? 'printMem' : 'printA0';
+    return { x: +S[k + 'X'] || 0, y: +S[k + 'Y'] || 0, z: +S[k + 'Z'] || 100 };
+  }
+  // معاينة سريعة (دقة منخفضة) في لوحة التحكم قبل الحفظ
+  W.itreePrintPreview = function (kind, o) {
+    o = o || {};
+    return Promise.all([logoLoad(), (!PBG.tried && hasDb()) ? pbgLoad() : Promise.resolve()]).then(function () {
+      var prevScope = IT.scope, prevPin = IT.pinned, switched = false;
+      if (IT.scope) { IT.scope = null; loadLocalPin(); IT.dirty = true; switched = true; }
+      var kL = IT.lit, kS = IT.sel, kT = IT.litT, kG = IT.gen;
+      try {
+        if (!IT.built || IT.dirty) prepare();
+        if (!IT.root) return null;
+        IT.lit = null; IT.sel = null; IT.gen = null;
+        var mem = kind === 'mem', or = mem && o.orient === 'l' ? 'l' : 'p';
+        var job = renderPrint({ orient: or, bgs: PBG.img, title: o.logo !== false, logo: PLOGO.img, scale: mem ? 1.75 : 1.75, paper: mem ? A4 : A0, dpi: mem ? 90 : 24, pos: o.pos });
+        return job.canvas.toDataURL('image/jpeg', 0.8);
+      } finally {
+        IT.lit = kL; IT.sel = kS; IT.litT = kT; IT.gen = kG;
+        if (switched) { IT.scope = prevScope; IT.pinned = prevPin; IT.dirty = true; if (W.active === 'itree') safe(W.itreeRefresh); }
+      }
+    });
+  };
   W.itreeMemberPage = function (id, orient) {
     return Promise.all([logoLoad(), (!PBG.tried && hasDb()) ? pbgLoad() : Promise.resolve()]).then(function () {
       var prevScope = IT.scope, prevPin = IT.pinned, switched = false;
@@ -10665,7 +10797,7 @@ if(document.readyState==='loading'){
         // V89: تبقى الشجرة كاملة بألوانها، وتُنار سلالة العضو فقط — والأوراق والأغصان أكبر ٧٥٪
         IT.lit = lit; IT.sel = id; IT.gen = null; IT.litDim = 0; IT.litGW = 26; IT.litGK = 2.2; IT.litGA = 0.95;
         var job;
-        try { job = renderPrint({ lineage: true, orient: orient === 'l' ? 'l' : 'p', bgs: PBG.img, title: printLogoOn(), logo: PLOGO.img, scale: 1.75, paper: A4, dpi: 220 }); }
+        try { job = renderPrint({ lineage: true, orient: orient === 'l' ? 'l' : 'p', bgs: PBG.img, title: printLogoOn(), logo: PLOGO.img, scale: 1.75, paper: A4, dpi: 220, pos: printPos('mem') }); }
         finally { IT.lit = kL; IT.sel = kS; IT.litT = kT; IT.gen = kG; IT.litDim = kD; IT.litGW = kW; IT.litGK = kK; IT.litGA = kA; }
         return job.canvas.toDataURL('image/jpeg', 0.9);
       } finally {
@@ -10804,7 +10936,7 @@ if(document.readyState==='loading'){
         var lin = byId('ip-lin'), orient = 'p';   // طباعة A0 عمودية فقط
         var bgOn = !!(byId('ip-bg') && byId('ip-bg').checked);
         var sc = +((D.querySelector('input[name="ip-sz"]:checked') || {}).value || 1.75);
-        printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: printLogoOn(), logo: PLOGO.img, scale: sc });
+        printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: printLogoOn(), logo: PLOGO.img, scale: sc, pos: printPos('a0') });
         var img = byId('ip-img'); if (img) img.src = printJob.canvas.toDataURL('image/jpeg', 0.6);
         pStatus('A0 ' + (printJob.orient === 'l' ? 'أفقي' : 'عمودي') + (printJob.bg ? ' · مع الخلفية ' + OR_AR[printJob.orient] : (bgOn ? ' · لا توجد خلفية ' + OR_AR[printJob.orient] : '')) + ' · ' + printJob.canvas.width + '×' + printJob.canvas.height + ' بكسل (' + printJob.dpi + ' نقطة/إنش) · ارتفاع الأسماء ≈ ' + printJob.nameMM + ' مم' + (sc >= 1.75 ? ' · ⚠️ بهذا الحجم قد تتداخل بعض الأسماء والأوراق المتقاربة — راجع المعاينة' : ''));
         ['ip-print', 'ip-pdf', 'ip-png'].forEach(function (id) { var b = byId(id); if (b) b.disabled = false; });
@@ -11091,6 +11223,75 @@ if(document.readyState==='loading'){
     IT.needFinish = true;
   }
   function applySnap(d) { if (applyCache(d)) { IT.needFinish = true; draw(); } }
+  // V90: ترتيب تلقائي بخيارات المدير — يُحسب في جلسة التعديل (معاينة) ولا يُحفظ إلا بزر «حفظ»
+  function arrangeRun(o) {
+    o = o || {};
+    ORDM = o.mode === 'pack' ? null : { dir: o.dir === 'L' ? 'L' : 'R', fan: +o.fan || 1 };
+    GAP = GAP0 * (+o.gap || 1);
+    var t0 = performance.now();
+    try { layoutPack(IT.root); } finally { ORDM = null; GAP = GAP0; }
+    IT.layoutMs = Math.round(performance.now() - t0);
+    IT.needFinish = true; IT.vbc = null;
+  }
+  W._itArr = function (o) { arrangeRun(o); draw(); return IT.layoutMs; };
+  // نافذة الخيارات — تظهر كل مرة، ومعبأة بآخر اختيار
+  var ARR_DEF = { mode: 'ordered', dir: 'R', fan: '1', gap: '1' };
+  function arrOpts() { var o = {}; try { o = JSON.parse(localStorage.getItem('itreeArrOpts') || '{}') || {}; } catch (e) {} return Object.assign({}, ARR_DEF, o); }
+  function arrRead() { var o = {}; ['mode', 'dir', 'fan', 'gap'].forEach(function (k) { var r = D.querySelector('input[name="arr-' + k + '"]:checked'); o[k] = r ? r.value : ARR_DEF[k]; }); return o; }
+  function arrUi() {
+    var o = arrRead(); D.querySelectorAll('#ov-itree-arr [data-arr-ord]').forEach(function (g) { g.classList.toggle('off', o.mode === 'pack'); });
+  }
+  function prevDoc() { return 'treeLayoutPrev' + sfx(); }
+  function prevLoad() {
+    if (!hasDb()) { try { return Promise.resolve(JSON.parse(localStorage.getItem('itreePrevDemo' + sfx()) || 'null')); } catch (e) { return Promise.resolve(null); } }
+    return db.collection('siteConfig').doc(prevDoc()).get().then(function (d) { var dt = d.exists ? d.data() : null; return dt && dt.json ? JSON.parse(dt.json) : null; }).catch(function () { return null; });
+  }
+  function prevSave(p) {
+    if (!p || !p.d) return Promise.resolve(false);
+    var json = JSON.stringify(p);
+    if (!hasDb()) { try { localStorage.setItem('itreePrevDemo' + sfx(), json); } catch (e) {} return Promise.resolve(true); }
+    return db.collection('siteConfig').doc(prevDoc()).set({ json: json, updated: new Date().toISOString(), count: p.n || 0 }).then(function () { return true; }, function (e) { try { console.warn('treeLayoutPrev:', e && e.message); } catch (e2) {} return false; });
+  }
+  function arrStatus(t) { var e = byId('arr-status'); if (e) e.textContent = t || ''; }
+  W.itreeArrange = function () {
+    if (!isAdm()) { if (typeof toast === 'function') toast('⛔ للمدير فقط', true); return; }
+    if (!IT.edit) W.itreeEdit();
+    if (!IT.edit) return;
+    var o = arrOpts();
+    ['mode', 'dir', 'fan', 'gap'].forEach(function (k) { D.querySelectorAll('input[name="arr-' + k + '"]').forEach(function (r) { r.checked = String(r.value) === String(o[k]); if (!r._arrB) { r._arrB = 1; r.addEventListener('change', arrUi); } }); });
+    arrUi(); arrStatus('');
+    var pb = byId('arr-prev'); if (pb) pb.disabled = true;
+    IT._prevPin = null;
+    prevLoad().then(function (p) { IT._prevPin = p && p.d ? p : null; if (pb) { pb.disabled = !IT._prevPin; if (IT._prevPin && IT._prevPin.at) pb.title = 'محفوظة في ' + new Date(IT._prevPin.at).toLocaleString('ar'); } });
+    if (typeof W.openOv === 'function') W.openOv('ov-itree-arr');
+  };
+  W.itreeArrangeGo = function () {
+    if (!IT.edit || !IT.root) return;
+    var o = arrRead(); try { localStorage.setItem('itreeArrOpts', JSON.stringify(o)); } catch (e) {}
+    var b = byId('arr-go'); if (b) b.disabled = true; arrStatus('جاري ترتيب ' + IT.nodes.length + ' عضو…');
+    setTimeout(function () {
+      try {
+        IT.undo.push(saveCache());
+        if (!IT._autoBase) IT._autoBase = IT.pinned && IT.pinned.d ? IT.pinned : { v: 1, d: IT.editBase || saveCache(), p: bkParents(), at: new Date().toISOString(), n: IT.nodes.length };
+        arrangeRun(o); IT.edited = true; IT._autoDone = true;
+        editBar(); draw(); safe(W.itreeFit);
+        if (typeof W.closeOv === 'function') W.closeOv('ov-itree-arr');
+        if (typeof toast === 'function') toast('✨ هذه معاينة الترتيب — اضغط «حفظ» لاعتماده، أو «↶ تراجع» للرجوع');
+      } catch (e) { console.error(e); arrStatus('تعذّر الترتيب — حاول مرة أخرى'); }
+      if (b) b.disabled = false;
+    }, 40);
+  };
+  // الرجوع للنسخة المحفوظة قبل آخر ترتيب تلقائي (تُحمَّل كمعاينة ثم تُحفظ)
+  W.itreeArrangePrev = function () {
+    var p = IT._prevPin; if (!IT.edit || !p || !p.d) return;
+    IT.undo.push(saveCache());
+    try { layout(IT.root, p); } catch (e) { console.error(e); arrStatus('تعذّر تحميل النسخة السابقة'); return; }
+    IT.needFinish = true; IT.vbc = null; IT.edited = true; IT._autoDone = false;
+    editBar(); draw(); safe(W.itreeFit);
+    if (typeof W.closeOv === 'function') W.closeOv('ov-itree-arr');
+    if (typeof toast === 'function') toast('↩️ هذه النسخة السابقة — اضغط «حفظ» لاعتمادها');
+  };
+  W.itreeArrangeReset = function () { if (typeof W.closeOv === 'function') W.closeOv('ov-itree-arr'); resetAuto(); };
   function editBar() {
     var bar = byId('itree-editbar'); if (!bar) return;
     bar.classList.toggle('on', !!IT.edit);
@@ -11107,20 +11308,20 @@ if(document.readyState==='loading'){
       '<div class="ie-hint">اسحب اسم أي غصن لنقله مع عائلته، أو اسحب ورقة لنقلها وحدها</div>' +
       '<div class="ie-btns"><button type="button" id="ie-undo" title="تراجع عن آخر سحب">↶ تراجع</button>' +
       '<button type="button" id="ie-trunk" title="الأسماء المكتوبة داخل الجذع تحت اسم الجد الأكبر">📝 أسماء الجذع</button>' +
-      '<button type="button" id="ie-auto" title="حذف الترتيب المحفوظ والعودة للترتيب التلقائي">⟲ تلقائي</button>' +
+      '<button type="button" id="ie-auto" title="ترتيب تلقائي بخيارات تختارها، مع معاينة قبل الحفظ">✨ ترتيب تلقائي</button>' +
       '<button type="button" id="ie-cancel">إلغاء</button>' +
       '<button type="button" id="ie-save" class="ie-save">حفظ</button></div>';
     wrap.appendChild(bar);
     byId('ie-undo').addEventListener('click', function () { var d = IT.undo.pop(); if (d) { applySnap(d); IT.edited = true; } editBar(); });
     byId('ie-cancel').addEventListener('click', function () { exitEdit(false); });
     byId('ie-save').addEventListener('click', function () { saveEdit(); });
-    byId('ie-auto').addEventListener('click', function () { resetAuto(); });
+    byId('ie-auto').addEventListener('click', function () { W.itreeArrange(); });
     byId('ie-trunk').addEventListener('click', function () { W.itreeTrunkEdit(); });
   }
   function exitEdit(discard) {
     if (!IT.edit) return;
     if (discard !== true && IT.edited && IT.editBase) applySnap(IT.editBase);
-    IT.edit = false; IT.drag = null; IT.undo = []; IT.edited = false; IT.editBase = null;
+    IT.edit = false; IT.drag = null; IT.undo = []; IT.edited = false; IT.editBase = null; IT._autoBase = null; IT._autoDone = false;
     editBar();
     if (IT._pendingPin) { setPinned(IT._pendingPin.p); IT._pendingPin = null; IT.dirty = true; }
     if (IT._deferred || IT.dirty) { IT._deferred = false; safe(W.itreeRefresh); }
@@ -11131,6 +11332,8 @@ if(document.readyState==='loading'){
     IT._saving = true; editBar();
     var prev = IT.pinned && IT.pinned.d ? IT.pinned : (IT.editBase ? { v: 1, d: IT.editBase, p: bkParents(), at: new Date().toISOString(), n: IT.nodes.length } : null);
     var data = pinData();
+    // V90: بعد ترتيب تلقائي نحفظ النسخة السابقة ليرجع إليها المدير متى شاء
+    if (IT._autoDone && IT._autoBase) { var ab = IT._autoBase; IT._autoBase = null; IT._autoDone = false; prevSave(Object.assign({}, ab, { savedAt: new Date().toISOString() })); }
     bkSaveCloud('presave', prev).catch(function (e) { try { console.warn('itree pre-save backup:', e && e.message); } catch (e2) {} }).then(function () { return savePin(data, false); }).then(function (ok) {
       IT._saving = false;
       if (ok) {
