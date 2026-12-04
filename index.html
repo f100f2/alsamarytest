@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V88 «الأرشيف»
+   شجرة العائلة — V89 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -137,22 +137,24 @@ html:not(.gsap-on) .orb-b{animation:orbB 58s ease-in-out infinite alternate}
 .loader-star{width:86px;height:86px;position:relative}
 .loader-star svg{width:100%;height:100%;overflow:visible}
 .loader-star .ls-outer{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:120;stroke-dashoffset:120;animation:lsDraw 1.6s var(--spring) infinite alternate;transform-origin:center}
-/* V88: شجرة تنمو أثناء التحميل — جذع ثم ثلاثة أغصان ثم أغصان أصغر ثم أوراق */
-.loader-tree{width:110px;height:110px}
-.loader-tree path{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.loader-tree .lt-trunk{stroke-width:7;animation:ltT 2.4s ease-out infinite}
-.loader-tree .lt-b1{stroke-width:3.6;animation:ltB1 2.4s ease-out infinite}
-.loader-tree .lt-b2{stroke-width:2;animation:ltB2 2.4s ease-out infinite}
-.loader-tree .lt-leaves ellipse{fill:#5f9a45;opacity:0;transform-box:fill-box;transform-origin:center;animation:ltL 2.4s ease-out infinite}
-.loader-tree .lt-leaves ellipse:nth-child(even){fill:#79ad4f}
-.loader-tree .lt-leaves ellipse:nth-child(3n){animation-delay:.06s}.loader-tree .lt-leaves ellipse:nth-child(3n+1){animation-delay:.12s}
-@keyframes ltT{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}18%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltB1{0%,15%{stroke-dashoffset:1;opacity:0}17%{opacity:1}36%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltB2{0%,32%{stroke-dashoffset:1;opacity:0}34%{opacity:1}52%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltL{0%,50%{opacity:0;transform:scale(0)}64%{opacity:1;transform:scale(1.15)}70%{transform:scale(1)}88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.loader-tree path{stroke-dashoffset:0;animation:none}.loader-tree .lt-leaves ellipse{opacity:1;animation:none}}
+/* V89: شاشة التحميل — شجرة ذهبية بسيطة تنمو من الجذع إلى الأوراق */
+.loader-tree{width:118px;height:125px}
+.loader-tree path{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.loader-tree .lt-root{stroke-width:2.4;animation:ltT 2.6s ease-out infinite}
+.loader-tree .lt-trunk{stroke-width:4;animation:ltT 2.6s ease-out infinite}
+.loader-tree .lt-b1{stroke-width:2.5;animation:ltB1 2.6s ease-out infinite}
+.loader-tree .lt-b2{stroke-width:1.6;animation:ltB2 2.6s ease-out infinite}
+.loader-tree .lt-drop{fill:var(--gold);stroke:none;stroke-dasharray:none;opacity:0;animation:ltD 2.6s ease-out infinite}
+.loader-tree .lt-lf{fill:var(--gold);transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:ltL 2.6s ease-out infinite}
+.loader-tree .lt-leaves g:nth-child(even) .lt-lf{fill:var(--gold2)}
+@keyframes ltT{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}20%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltD{0%,4%{opacity:0}14%{opacity:1}88%{opacity:1}100%{opacity:0}}
+@keyframes ltB1{0%,17%{stroke-dashoffset:1;opacity:0}19%{opacity:1}38%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltB2{0%,28%{stroke-dashoffset:1;opacity:0}30%{opacity:1}46%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltL{0%,40%{opacity:0;transform:scale(0)}54%{opacity:1;transform:scale(1.12)}60%{transform:scale(1)}88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.loader-tree path{stroke-dashoffset:0;animation:none}.loader-tree .lt-lf,.loader-tree .lt-drop{opacity:1;animation:none}}
 .loader-star .ls-inner{fill:var(--gold);opacity:.9;transform-origin:12px 12px;animation:lsSpin 6s linear infinite}
-.loader-star svg>g{transform-origin:12px 12px;animation:lsSpin 14s linear infinite reverse}
+.loader-star:not(.loader-tree) svg>g{transform-origin:12px 12px;animation:lsSpin 14s linear infinite reverse}
 @keyframes lsDraw{to{stroke-dashoffset:0}}
 @keyframes lsSpin{to{transform:rotate(360deg)}}
 .loader-txt{font-size:.82rem;color:var(--ink3);animation:pulse 1.6s ease-in-out infinite}
@@ -424,7 +426,7 @@ html:not(.gsap-on) .overlay.on .modal{animation:sheetUp .36s var(--spring)}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .75rem}
 .field{margin-bottom:.75rem;min-width:0}
 .field label{display:block;font-size:.78rem;color:var(--ink3);margin-bottom:.3rem;font-weight:700}
-.field input,.field select,.field textarea,.lst-add input,#ov-settings input:not([type=color]):not([type=file]){width:100%;background:var(--sand2);border:1px solid var(--sand3);color:var(--ink);font-family:inherit;font-size:16px;min-height:46px;padding:.6rem .9rem;border-radius:13px;outline:none;transition:border-color .2s,background .2s,box-shadow .25s;direction:rtl;-webkit-appearance:none;appearance:none}
+.field input,.field select,.field textarea,.lst-add input,#ov-settings input:not([type=color]):not([type=file]):not([type=checkbox]):not([type=radio]){width:100%;background:var(--sand2);border:1px solid var(--sand3);color:var(--ink);font-family:inherit;font-size:16px;min-height:46px;padding:.6rem .9rem;border-radius:13px;outline:none;transition:border-color .2s,background .2s,box-shadow .25s;direction:rtl;-webkit-appearance:none;appearance:none}
 .field textarea{min-height:90px;line-height:1.8}
 .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238a8078'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left .6rem center;background-size:18px;padding-left:2rem}
 .field input:focus,.field select:focus,.field textarea:focus,.lst-add input:focus,#ov-settings input:focus{border-color:var(--gold);background:var(--surface2);box-shadow:0 0 0 4px var(--gold-dim)}
@@ -821,8 +823,19 @@ a.ftree-img:hover{transform:translateY(-4px) rotate(-.6deg)}
 .settings-section{background:var(--sand2);border:1px solid var(--line);border-radius:var(--r);padding:1.05rem 1.1rem;margin-bottom:.85rem}
 .settings-sec-title{font-size:.84rem;color:var(--gold);font-weight:800;margin-bottom:.85rem}
 .set-check{display:flex;align-items:center;gap:.55rem;font-size:.88rem;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:.4rem}
-.set-check input{width:20px;height:20px;accent-color:var(--gold)}
-.settings-section .field input,.settings-section .field select,.settings-section .field textarea,#ov-settings .settings-section input:not([type=color]):not([type=file]){background:var(--surface2)}
+.set-check{position:relative;padding:.35rem 0;line-height:1.5}
+.set-check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.set-check .sw{flex:0 0 46px;width:46px;height:26px;border-radius:99px;background:var(--sand3);position:relative;transition:background .25s}
+.set-check .sw::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .25s var(--spring,ease)}
+.set-check input:checked+.sw{background:var(--gold)}
+.set-check input:checked+.sw::after{transform:translateX(-20px)}
+.set-check input:focus-visible+.sw{box-shadow:0 0 0 3px var(--gold-dim)}
+.set-sub{font-size:.82rem;font-weight:700;color:var(--gold);margin:.9rem 0 .35rem}
+.set-radios{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--ink);margin-bottom:.45rem;flex-wrap:wrap}
+.set-radios span{color:var(--ink2)}
+.set-radios label{display:flex;align-items:center;gap:.35rem;cursor:pointer;font-weight:600}
+.set-radios input{width:18px;height:18px;accent-color:var(--gold)}
+.settings-section .field input,.settings-section .field select,.settings-section .field textarea,#ov-settings .settings-section input:not([type=color]):not([type=file]):not([type=checkbox]):not([type=radio]){background:var(--surface2)}
 
 /* ══ ترويسة أقسام متفرقة ══ */
 .section-header{margin-bottom:1rem}
@@ -1033,7 +1046,6 @@ input:focus,select:focus,textarea:focus{outline:none}
 .ip-bg-row{display:flex;align-items:center;gap:.45rem;width:100%;flex-wrap:wrap}
 .ip-bg-row .ip-lbl{min-width:3.6rem}
 .ip-bg-row .ip-lbl small{font-weight:500;color:var(--ink3);font-size:.68rem}
-#ov-mprint .ip-opts{margin-bottom:.7rem}
 #ip-or-note small{color:var(--gold);font-weight:700}
 /* V79: ترتيب الشجرة يدوياً (للمدير) */
 #itree-editbar{position:absolute;top:.8rem;left:50%;transform:translateX(-50%);display:none;flex-direction:column;gap:.35rem;align-items:stretch;background:var(--glass);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:18px;padding:.55rem .65rem;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:4;width:min(440px,calc(100% - 8.5rem));color:var(--ink)}
@@ -1069,19 +1081,43 @@ input:focus,select:focus,textarea:focus{outline:none}
 <div id="aurora"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="pattern"></div></div>
 <div id="app">
 <div id="loader">
-  <div class="loader-star loader-tree" aria-hidden="true"><svg viewBox="0 0 100 100">
-    <path class="lt-trunk" d="M50 97 C49 86 51 76 50 62" pathLength="1"/>
-    <path class="lt-b1" d="M50 64 C45 56 38 50 29 45" pathLength="1"/><path class="lt-b1" d="M50 62 C50 52 50 44 50 33" pathLength="1"/><path class="lt-b1" d="M50 64 C55 56 62 50 71 45" pathLength="1"/>
-    <path class="lt-b2" d="M37 50 C32 49 27 50 21 53" pathLength="1"/><path class="lt-b2" d="M34 48 C32 42 32 37 34 31" pathLength="1"/>
-    <path class="lt-b2" d="M50 44 C46 39 43 35 39 30" pathLength="1"/><path class="lt-b2" d="M50 42 C54 37 57 33 61 28" pathLength="1"/>
-    <path class="lt-b2" d="M63 50 C68 49 73 50 79 53" pathLength="1"/><path class="lt-b2" d="M66 48 C68 42 68 37 66 31" pathLength="1"/>
+  <div class="loader-star loader-tree" aria-hidden="true"><svg viewBox="0 0 100 106">
+    <defs><path id="lt-leaf" d="M0 0C3.4-2.6 4-7.6 0-12.5C-4-7.6-3.4-2.6 0 0Z"/></defs>
+    <g class="lt-wood">
+      <path class="lt-root" d="M50 93C43 95 37 96.5 29 97" pathLength="1"/><path class="lt-root" d="M50 93C57 95 63 96.5 71 97" pathLength="1"/>
+      <path class="lt-trunk" d="M45 95C53 85 43 73 51 60" pathLength="1"/><path class="lt-trunk" d="M55 95C47 85 57 73 49 60" pathLength="1"/>
+      <path class="lt-b1" d="M50 61C40 57 29 54 23 44C19 37 25 31 31 35" pathLength="1"/>
+      <path class="lt-b1" d="M50 61C60 57 71 54 77 44C81 37 75 31 69 35" pathLength="1"/>
+      <path class="lt-b1" d="M50 61C46 52 54 45 50 36" pathLength="1"/>
+      <path class="lt-b2" d="M47 58C38 49 39 38 44 30" pathLength="1"/><path class="lt-b2" d="M53 58C62 49 61 38 56 30" pathLength="1"/>
+      <path class="lt-b2" d="M47 62C38 65 28 63 19 56" pathLength="1"/><path class="lt-b2" d="M53 62C62 65 72 63 81 56" pathLength="1"/>
+    </g>
+    <path class="lt-drop" d="M50 98.5l2 3-2 3-2-3z"/>
     <g class="lt-leaves">
-      <ellipse cx="20" cy="53" rx="4.6" ry="3" transform="rotate(-25 20 53)"/><ellipse cx="34" cy="29" rx="3" ry="4.6" transform="rotate(10 34 29)"/>
-      <ellipse cx="38" cy="28" rx="3" ry="4.4" transform="rotate(-30 38 28)"/><ellipse cx="50" cy="30" rx="3.2" ry="4.8"/>
-      <ellipse cx="62" cy="26" rx="3" ry="4.4" transform="rotate(30 62 26)"/><ellipse cx="66" cy="29" rx="3" ry="4.6" transform="rotate(-10 66 29)"/>
-      <ellipse cx="80" cy="53" rx="4.6" ry="3" transform="rotate(25 80 53)"/><ellipse cx="28" cy="44" rx="4" ry="2.8" transform="rotate(-35 28 44)"/>
-      <ellipse cx="72" cy="44" rx="4" ry="2.8" transform="rotate(35 72 44)"/><ellipse cx="44" cy="36" rx="2.6" ry="3.8" transform="rotate(-25 44 36)"/>
-      <ellipse cx="56" cy="35" rx="2.6" ry="3.8" transform="rotate(25 56 35)"/>
+      <g transform="translate(19.7 55.5) rotate(-89) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.28s"/></g>
+      <g transform="translate(15.9 48.0) rotate(-77) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.30s"/></g>
+      <g transform="translate(15.1 40.0) rotate(-65) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.32s"/></g>
+      <g transform="translate(17.4 32.1) rotate(-54) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
+      <g transform="translate(22.6 25.2) rotate(-42) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
+      <g transform="translate(30.3 19.7) rotate(-29) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
+      <g transform="translate(39.7 16.2) rotate(-15) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
+      <g transform="translate(50.0 15.0) rotate(-0) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
+      <g transform="translate(60.3 16.2) rotate(15) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
+      <g transform="translate(69.7 19.7) rotate(29) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.35s"/></g>
+      <g transform="translate(77.4 25.2) rotate(42) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
+      <g transform="translate(82.6 32.1) rotate(54) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.34s"/></g>
+      <g transform="translate(84.9 40.0) rotate(65) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.32s"/></g>
+      <g transform="translate(84.1 48.0) rotate(77) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.30s"/></g>
+      <g transform="translate(80.3 55.5) rotate(89) scale(1.00)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.28s"/></g>
+      <g transform="translate(29.3 46.6) rotate(-66) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.18s"/></g>
+      <g transform="translate(29.7 40.1) rotate(-52) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(33.9 34.4) rotate(-37) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(41.1 30.4) rotate(-19) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(50.0 29.0) rotate(-0) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(58.9 30.4) rotate(19) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(66.1 34.4) rotate(37) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(70.3 40.1) rotate(52) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.20s"/></g>
+      <g transform="translate(70.7 46.6) rotate(66) scale(0.85)"><use class="lt-lf" href="#lt-leaf" style="animation-delay:0.18s"/></g>
     </g>
   </svg></div>
   <div class="loader-txt">جاري التحميل…</div>
@@ -1101,7 +1137,7 @@ input:focus,select:focus,textarea:focus{outline:none}
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
         <span id="admin-req-count" class="req-badge" style="display:none">0</span>
       </button>
-      <button id="settings-btn" class="top-action-btn" style="display:none" onclick="initListEditors();resetTreePending();openOv('ov-settings');drawAppIcon(180,false).then(function(d){var p=byId('appicon-preview');if(p)p.src=d;})" title="الإعدادات">
+      <button id="settings-btn" class="top-action-btn" style="display:none" onclick="initListEditors();resetTreePending();fillPrintSettings();openOv('ov-settings');drawAppIcon(180,false).then(function(d){var p=byId('appicon-preview');if(p)p.src=d;})" title="الإعدادات">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
       </button>
       <button id="theme-btn" class="top-action-btn" onclick="toggleTheme()" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">
@@ -1344,7 +1380,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V88 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V89 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1367,7 +1403,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V88'); } catch (e) { f.setAttribute('data-v', 'V88'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V89'); } catch (e) { f.setAttribute('data-v', 'V89'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -1463,7 +1499,6 @@ input:focus,select:focus,textarea:focus{outline:none}
         <button type="button" class="btn btn-ghost btn-sm" id="ip-bg-l-del" onclick="itreePrintBg('del-l')" style="display:none">🗑️</button></div>
       <input type="file" id="ip-bg-file" accept="image/jpeg,image/png,image/webp" hidden onchange="itreePrintBg('file',this)">
     </div>
-    <label class="ip-opts"><input type="checkbox" id="ip-title" checked onchange="itreePrintRefresh()"> <span id="ip-title-lbl">شعار الموقع أعلى الورقة</span></label>
     <label class="ip-opts" id="ip-lin-wrap" style="display:none"><input type="checkbox" id="ip-lin" onchange="itreePrintRefresh()"> إبراز السلالة المختارة</label>
     <div id="ip-status" class="ip-status"></div>
     <div class="modal-footer" style="flex-direction:column;gap:.5rem">
@@ -1471,22 +1506,6 @@ input:focus,select:focus,textarea:focus{outline:none}
       <button class="btn btn-outline-gold" style="width:100%" id="ip-print" onclick="itreePrintGo('print')">🖨️ طباعة مباشرة</button>
       <button class="btn btn-ghost" style="width:100%" id="ip-png" onclick="itreePrintGo('png')">🖼️ تنزيل صورة عالية الدقة (PNG)</button>
       <button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-itree-print')">إغلاق</button>
-    </div>
-  </div>
-</div>
-<div class="overlay" id="ov-mprint">
-  <div class="modal" style="max-width:420px">
-    <div class="modal-handle"></div>
-    <div class="modal-title" style="text-align:center">🖨️ طباعة معلومات العضو</div>
-    <div class="ip-opts">
-      <span class="ip-lbl">اتجاه الورقة</span>
-      <label><input type="radio" name="mp-or" value="p" checked> عمودي</label>
-      <label><input type="radio" name="mp-or" value="l"> أفقي</label>
-    </div>
-    <label class="ip-opts"><input type="checkbox" id="mp-itree" checked> صفحة إضافية: الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته</label>
-    <div class="modal-footer" style="flex-direction:column;gap:.5rem">
-      <button class="btn btn-primary" style="width:100%" onclick="printMemberGo()">🖨️ طباعة</button>
-      <button class="btn btn-ghost" style="width:100%" onclick="closeOv('ov-mprint')">إلغاء</button>
     </div>
   </div>
 </div>
@@ -2010,8 +2029,19 @@ input:focus,select:focus,textarea:focus{outline:none}
 
     <div class="settings-section">
       <div class="settings-sec-title">🔒 الخصوصية</div>
-      <label class="set-check"><input type="checkbox" id="settings-show-phones"> إظهار أرقام الجوالات للجميع</label>
+      <label class="set-check"><input type="checkbox" id="settings-show-phones"><span class="sw"></span> إظهار أرقام الجوالات للجميع</label>
       <div class="v53-hint">عند إيقافه تظهر أرقام الجوالات للمدير فقط، ولمحرر الفرع لأفراد فرعه، ولكل شخص رقمه.</div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-sec-title">🖨️ الطباعة</div>
+      <label class="set-check"><input type="checkbox" id="settings-print-logo"><span class="sw"></span> إظهار الشعار أعلى طباعة الشجرة التفاعلية</label>
+      <div class="v53-hint">ينطبق على طباعة A0 وعلى صفحة الشجرة في طباعة معلومات العضو.</div>
+      <div class="set-sub">طباعة معلومات العضو</div>
+      <div class="set-radios"><span>اتجاه الورقة:</span>
+        <label><input type="radio" name="settings-mp-or" value="p"> عمودي</label>
+        <label><input type="radio" name="settings-mp-or" value="l"> أفقي</label></div>
+      <label class="set-check"><input type="checkbox" id="settings-mp-tree"><span class="sw"></span> إضافة صفحة الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته</label>
     </div>
 
     <div class="settings-section">
@@ -2227,7 +2257,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V88';
+const APP_VERSION='V89';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2651,7 +2681,7 @@ var FIELD_AR={name:'الاسم',fullName:'الاسم الكامل',_fullName:'ا
   bio:'النبذة',externalKids:'أبناء من خارج العائلة',photo:'الصورة',parentId:'الأب',order:'ترتيب الميلاد',
   title:'العنوان',cat:'التصنيف',body:'النص',date:'التاريخ',place:'المكان',desc:'الوصف',media:'الوسائط',caption:'الوصف',tags:'الأشخاص',
   eventId:'الفعالية',newsId:'الخبر',albumId:'الألبوم',category:'التصنيف',src:'الصورة',createdAt:'تاريخ الإنشاء',
-  siteName:'اسم الموقع',familyName:'اسم العائلة',aboutText:'نبذة عن الأسرة',lineageText:'نسب الأسرة',treePdf:'ملف شجرة العائلة (PDF)',treeImage:'صورة شجرة العائلة',treePdfUrl:'رابط الشجرة الورقية',treeLinkText:'نص رابط الشجرة',homeSubtitle:'العنوان الفرعي',heroText:'نص الغلاف',
+  siteName:'اسم الموقع',familyName:'اسم العائلة',showPhones:'إظهار الجوالات للجميع',printLogo:'شعار طباعة الشجرة',memberPrintOrient:'اتجاه طباعة العضو',memberPrintTree:'صفحة الشجرة في طباعة العضو',aboutText:'نبذة عن الأسرة',lineageText:'نسب الأسرة',treePdf:'ملف شجرة العائلة (PDF)',treeImage:'صورة شجرة العائلة',treePdfUrl:'رابط الشجرة الورقية',treeLinkText:'نص رابط الشجرة',homeSubtitle:'العنوان الفرعي',heroText:'نص الغلاف',
   heroImages:'صور الغلاف',logo:'الشعار',logoDark:'الشعار الداكن',drawerLogo:'شعار القائمة',drawerLogoDark:'شعار القائمة الداكن',
   primaryColor:'اللون الأساسي',secondaryColor:'اللون الثانوي',bgColor:'لون الخلفية',textColor:'لون النص',textSecondary:'لون النص الثانوي',textMuted:'لون النص الخافت',
   fontFamily:'خط النصوص',displayFont:'خط العناوين',positions:'المناصب',newsCategories:'تصنيفات الأخبار',albumCategories:'تصنيفات الألبومات'};
@@ -5064,6 +5094,14 @@ function applyTopLogo(){
     if(old2)old2.style.display='none';
   }
 }
+// V89: خيارات الخصوصية والطباعة في الإعدادات — تُعبّأ عند كل فتح فلا يبقى تعديل أُلغي
+function fillPrintSettings(){
+  const ssp=byId('settings-show-phones');if(ssp)ssp.checked=siteSettings.showPhones===true;
+  const spl=byId('settings-print-logo');if(spl)spl.checked=siteSettings.printLogo!==false;
+  const smt=byId('settings-mp-tree');if(smt)smt.checked=siteSettings.memberPrintTree!==false;
+  const o=siteSettings.memberPrintOrient==='l'?'l':'p';
+  document.querySelectorAll('input[name="settings-mp-or"]').forEach(function(r){r.checked=r.value===o;});
+}
 function applySettingsRest(){
   // الصفحة الرئيسية
   markDirty('home');
@@ -5076,6 +5114,7 @@ function applySettingsRest(){
   if(sfn)sfn.value=siteSettings.familyName||'';
   const ssp=byId('settings-show-phones');
   if(ssp)ssp.checked=siteSettings.showPhones===true;
+  fillPrintSettings();
   const shs=byId('settings-home-subtitle');
   if(shs)shs.value=siteSettings.homeSubtitle||'';
   const sat=byId('settings-about-text');
@@ -5224,6 +5263,9 @@ window.saveSettings=function(){
   if(sfnIn)siteSettings.familyName=sfnIn.value.trim();
   const sspIn=byId('settings-show-phones');
   if(sspIn)siteSettings.showPhones=!!sspIn.checked;
+  const splIn=byId('settings-print-logo');if(splIn)siteSettings.printLogo=!!splIn.checked;
+  const smtIn=byId('settings-mp-tree');if(smtIn)siteSettings.memberPrintTree=!!smtIn.checked;
+  const smoIn=document.querySelector('input[name="settings-mp-or"]:checked');if(smoIn)siteSettings.memberPrintOrient=smoIn.value==='l'?'l':'p';
   siteSettings.aboutText=about.replace(/\s+$/,'');
   siteSettings.homeSubtitle=homeSubtitle;
   const shtIn=byId('settings-hero-text');
@@ -7492,18 +7534,11 @@ window.saveOrderKids=async function(){
   setTimeout(function(){showDetail(pid);},260);
 };
 
-// V88: اختيار اتجاه الورقة وصفحة الشجرة التفاعلية قبل الطباعة
-var _mprintId=null;
+// V89: اتجاه الورقة وصفحة الشجرة التفاعلية يحددهما المدير من لوحة التحكم — بلا سؤال عند الطباعة
 window.printMember=function(id){
   if(!members.find(function(x){return x.id===id;}))return;
-  _mprintId=id;
-  const it=byId('mp-itree');if(it)it.parentNode.style.display=(typeof window.itreeMemberPage==='function')?'':'none';
-  openOv('ov-mprint');
-};
-window.printMemberGo=function(){
-  const id=_mprintId;closeOv('ov-mprint');
-  const orient=((document.querySelector('input[name="mp-or"]:checked')||{}).value)==='l'?'l':'p';
-  const withTree=!!(byId('mp-itree')&&byId('mp-itree').checked&&typeof window.itreeMemberPage==='function');
+  const orient=siteSettings&&siteSettings.memberPrintOrient==='l'?'l':'p';
+  const withTree=!(siteSettings&&siteSettings.memberPrintTree===false)&&typeof window.itreeMemberPage==='function';
   printMemberRun(id,orient,withTree);
 };
 function printMemberRun(id,orient,withTree){
@@ -9784,7 +9819,8 @@ if(document.readyState==='loading'){
 
 
     // التصفية بالأجيال + إضاءة سلالة العضو المختار
-    var GEN = IT.gen, LIT = IT.lit, LT = LIT ? IT.litT : 0, DIM = 1 - 0.8 * LT;
+    var GEN = IT.gen, LIT = IT.lit, LT = LIT ? IT.litT : 0, DIM = 1 - litDim() * LT;
+    var LGW = IT.litGW || 10, LGK = IT.litGK || 1.2, LGA = IT.litGA || 0.5;   // V89: هالة أوضح في صفحة شجرة العضو
     // تلاشي ناعم عند تغيير عدد الأجيال
     var gTo = GEN == null ? IT.D : GEN, gFrom = IT.gFrom == null ? gTo : IT.gFrom, gP = IT.gP == null ? 1 : IT.gP;
     var gLo = Math.min(gFrom, gTo), gHi = Math.max(gFrom, gTo);
@@ -9804,12 +9840,12 @@ if(document.readyState==='loading'){
     }
     // توهّج ذهبي خلف أغصان السلالة المختارة — يُرسم قبل كل الأغصان والجذع فلا يقطع التحام غصن بأبيه
     if (LIT && LT > 0) {
-      c.strokeStyle = P.glow; c.globalAlpha = 0.5 * LT;
+      c.strokeStyle = P.glow; c.globalAlpha = LGA * LT;
       for (i = 0; i < drawn.length; i++) {
         n = drawn[i]; if (!LIT[n.id]) continue;
-        if (!n.parent.parent && !n.virtual) { var fl = clamp((G * Dm - 1) / 0.7, 0, 1); if (fl < 1) continue; c.lineWidth = Math.min(10 / s, n.wE * 1.2); ribPath(c, n); c.stroke(); continue; }
-        if (n._f < 1) { c.beginPath(); branchLine(c, n, n._f); c.lineWidth = n.wE + Math.min(10 / s, n.wE * 1.2); c.stroke(); }
-        else { c.lineWidth = Math.min(10 / s, n.wE * 1.2); ribPath(c, n); c.stroke(); }   // هالة بعرض ثابت حول الغصن
+        if (!n.parent.parent && !n.virtual) { var fl = clamp((G * Dm - 1) / 0.7, 0, 1); if (fl < 1) continue; c.lineWidth = Math.min(LGW / s, n.wE * LGK); ribPath(c, n); c.stroke(); continue; }
+        if (n._f < 1) { c.beginPath(); branchLine(c, n, n._f); c.lineWidth = n.wE + Math.min(LGW / s, n.wE * LGK); c.stroke(); }
+        else { c.lineWidth = Math.min(LGW / s, n.wE * LGK); ribPath(c, n); c.stroke(); }   // هالة بعرض ثابت حول الغصن
       }
       c.globalAlpha = 1;
     }
@@ -9959,6 +9995,7 @@ if(document.readyState==='loading'){
 
 
 
+  function litDim() { return IT.litDim == null ? 0.8 : IT.litDim; }   // V89: 0 = لا تخفيت لبقية الشجرة
   function hexRgb(h) { h = String(h).replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); var v = parseInt(h, 16); return ((v >> 16) & 255) + ',' + ((v >> 8) & 255) + ',' + (v & 255); }
   function ribPath(c, n) { var R = n.rib; c.beginPath(); c.moveTo(R[0][0], R[0][1]); for (var q = 1; q < R.length; q++) c.lineTo(R[q][0], R[q][1]); c.closePath(); }
   // تعبئة الغصن بتدرج أسطواني (فاتح في الوسط داكن عند الحافتين)
@@ -10082,7 +10119,7 @@ if(document.readyState==='loading'){
       if (n.leaf || n.virtual || !n.rib || (IT.gen != null && IT.gen < 1)) return;
       n._pre = true;      // لا يُرسم الغصن الرئيسي أبداً فوق الجذع (ولا قبل اكتماله)
       var f = clamp((Gd - 1) / 0.7, 0, 1); if (f <= 0) return;   // يبدأ بعد اكتمال الجذع ويكتمل حين يبدأ أبناؤه
-      var al = IT.lit && !IT.lit[n.id] ? 1 - 0.8 * (IT.litT || 0) : 1;
+      var al = IT.lit && !IT.lit[n.id] ? 1 - litDim() * (IT.litT || 0) : 1;
       c.globalAlpha = al;
       if (f < 1) { c.strokeStyle = P.bark1; c.beginPath(); branchLine(c, n, f); c.lineWidth = n.wE; c.stroke(); c.globalAlpha = 1; return; }
       fillBranch(c, n, P, s, true);
@@ -10140,7 +10177,7 @@ if(document.readyState==='loading'){
     grd.addColorStop(0, P.bark3); grd.addColorStop(0.16, P.bark2); grd.addColorStop(0.36, P.barkLight); grd.addColorStop(0.52, P.bark1);
     grd.addColorStop(0.8, P.bark2); grd.addColorStop(1, P.bark3);
     c.fillStyle = grd; outline(); c.fill();
-    if (IT.lit && IT.litT > 0) { c.save(); c.globalAlpha = 0.5 * IT.litT; c.strokeStyle = P.glow; c.lineWidth = Math.min(10 / s, TW * 0.05); c.stroke(); c.restore(); }   // هالة بسيطة مثل الأغصان
+    if (IT.lit && IT.litT > 0) { c.save(); c.globalAlpha = (IT.litGA || 0.5) * IT.litT; c.strokeStyle = P.glow; c.lineWidth = Math.min((IT.litGW || 10) / s, TW * 0.05 * (IT.litGK || 1.2) / 1.2); c.stroke(); c.restore(); }   // هالة بسيطة مثل الأغصان
     c.save(); outline(); c.clip();
     // ظل التاج أعلى الجذع وعتمة عند الأرض
     var sh = c.createLinearGradient(0, ty, 0, TH);
@@ -10210,7 +10247,7 @@ if(document.readyState==='loading'){
       if (qe >= m) return;
       // شريط ناعم فوق موضع خروج الغصن من الجذع يخفي حافة الجذع (يتلاشى قبله وبعده فيبقى لحاء الغصن ظاهراً)
       var E = n.pts[qe], Pq = n.pts[qe - 1], dx = E[0] - Pq[0], dy = E[1] - Pq[1], dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
-      var al = IT.lit && !IT.lit[n.id] ? 1 - 0.8 * (IT.litT || 0) : 1;
+      var al = IT.lit && !IT.lit[n.id] ? 1 - litDim() * (IT.litT || 0) : 1;
       var gq = c.createLinearGradient(E[0] - dx * ws * 1.1, E[1] - dy * ws * 1.1, E[0] + dx * ws * 0.7, E[1] + dy * ws * 0.7);
       var rgb = hexRgb(P.bark1);
       gq.addColorStop(0, 'rgba(' + rgb + ',0)'); gq.addColorStop(0.6, 'rgba(' + rgb + ',.88)'); gq.addColorStop(1, 'rgba(' + rgb + ',0)');
@@ -10612,6 +10649,8 @@ if(document.readyState==='loading'){
   W.__itPrint = renderPrint;
   var A4 = { w: 210, h: 297 };
   // V88: صفحة إضافية في «طباعة معلومات العضو»: الشجرة التفاعلية الكاملة مع إنارة العضو وسلالته
+  // V89: إظهار الشعار أعلى طباعة الشجرة (A0 وصفحة العضو) — خيار في لوحة التحكم
+  function printLogoOn() { return !(typeof siteSettings !== 'undefined' && siteSettings && siteSettings.printLogo === false); }
   W.itreeMemberPage = function (id, orient) {
     return Promise.all([logoLoad(), (!PBG.tried && hasDb()) ? pbgLoad() : Promise.resolve()]).then(function () {
       var prevScope = IT.scope, prevPin = IT.pinned, switched = false;
@@ -10622,11 +10661,12 @@ if(document.readyState==='loading'){
         var lit = {};
         for (var a = n; a; a = a.parent) lit[a.id] = 1;
         (function down(k) { k.ch.forEach(function (c) { lit[c.id] = 1; down(c); }); })(n);
-        var kL = IT.lit, kS = IT.sel, kT = IT.litT, kG = IT.gen;
-        IT.lit = lit; IT.sel = id; IT.gen = null;
+        var kL = IT.lit, kS = IT.sel, kT = IT.litT, kG = IT.gen, kD = IT.litDim, kW = IT.litGW, kK = IT.litGK, kA = IT.litGA;
+        // V89: تبقى الشجرة كاملة بألوانها، وتُنار سلالة العضو فقط — والأوراق والأغصان أكبر ٧٥٪
+        IT.lit = lit; IT.sel = id; IT.gen = null; IT.litDim = 0; IT.litGW = 26; IT.litGK = 2.2; IT.litGA = 0.95;
         var job;
-        try { job = renderPrint({ lineage: true, orient: orient === 'l' ? 'l' : 'p', bgs: PBG.img, title: true, logo: PLOGO.img, scale: 1, paper: A4, dpi: 220 }); }
-        finally { IT.lit = kL; IT.sel = kS; IT.litT = kT; IT.gen = kG; }
+        try { job = renderPrint({ lineage: true, orient: orient === 'l' ? 'l' : 'p', bgs: PBG.img, title: printLogoOn(), logo: PLOGO.img, scale: 1.75, paper: A4, dpi: 220 }); }
+        finally { IT.lit = kL; IT.sel = kS; IT.litT = kT; IT.gen = kG; IT.litDim = kD; IT.litGW = kW; IT.litGK = kK; IT.litGA = kA; }
         return job.canvas.toDataURL('image/jpeg', 0.9);
       } finally {
         if (switched) { IT.scope = prevScope; IT.pinned = prevPin; IT.dirty = true; if (W.active === 'itree') safe(W.itreeRefresh); }
@@ -10762,9 +10802,9 @@ if(document.readyState==='loading'){
       try {
         if ((!IT.built || IT.dirty) && !IT.edit) prepare();
         var lin = byId('ip-lin'), orient = 'p';   // طباعة A0 عمودية فقط
-        var bgOn = !!(byId('ip-bg') && byId('ip-bg').checked), tt = byId('ip-title');
+        var bgOn = !!(byId('ip-bg') && byId('ip-bg').checked);
         var sc = +((D.querySelector('input[name="ip-sz"]:checked') || {}).value || 1.75);
-        printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: !tt || tt.checked, logo: PLOGO.img, scale: sc });
+        printJob = renderPrint({ lineage: !!(lin && lin.checked && IT.lit), orient: orient, bgs: bgOn ? PBG.img : null, title: printLogoOn(), logo: PLOGO.img, scale: sc });
         var img = byId('ip-img'); if (img) img.src = printJob.canvas.toDataURL('image/jpeg', 0.6);
         pStatus('A0 ' + (printJob.orient === 'l' ? 'أفقي' : 'عمودي') + (printJob.bg ? ' · مع الخلفية ' + OR_AR[printJob.orient] : (bgOn ? ' · لا توجد خلفية ' + OR_AR[printJob.orient] : '')) + ' · ' + printJob.canvas.width + '×' + printJob.canvas.height + ' بكسل (' + printJob.dpi + ' نقطة/إنش) · ارتفاع الأسماء ≈ ' + printJob.nameMM + ' مم' + (sc >= 1.75 ? ' · ⚠️ بهذا الحجم قد تتداخل بعض الأسماء والأوراق المتقاربة — راجع المعاينة' : ''));
         ['ip-print', 'ip-pdf', 'ip-png'].forEach(function (id) { var b = byId(id); if (b) b.disabled = false; });
@@ -10775,7 +10815,6 @@ if(document.readyState==='loading'){
     if (typeof W.openOv === 'function') W.openOv('ov-itree-print');
     var lw = byId('ip-lin-wrap'); if (lw) lw.style.display = IT.lit ? '' : 'none';
     pbgUi();
-    var tl = byId('ip-title-lbl'); if (tl) tl.textContent = (typeof siteSettings !== 'undefined' && siteSettings && siteSettings.logo) ? 'شعار الموقع أعلى الورقة' : 'اسم العائلة أعلى الورقة (لا يوجد شعار في الإعدادات)';
     pStatus('جاري تجهيز الطباعة…');
     Promise.all([logoLoad(), (!PBG.tried && hasDb()) ? pbgLoad() : Promise.resolve()]).then(function () {
       var chk = byId('ip-bg'); if ((PBG.img.p || PBG.img.l) && chk && !IT._bgAsked) { chk.checked = true; IT._bgAsked = true; }
