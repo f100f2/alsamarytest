@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V95 «الأرشيف»
+   شجرة العائلة — V96 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -103,10 +103,11 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
   color-scheme:light;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;height:100%;background:var(--sand)}
 body{font-family:var(--body-font);background:var(--sand);color:var(--ink);direction:rtl;font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overscroll-behavior:none;position:fixed;width:100%;height:100%;overflow:hidden;
+  overscroll-behavior:none;position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;overflow:hidden;
+  /* V96: يملأ الشاشة كاملة على الجوال (ومنها وضع «أُضيف للشاشة الرئيسية») بلا فراغ أسفل الصفحة */
   transition:background .45s ease,color .45s ease}
 button{font-family:inherit;color:inherit}
 img{-webkit-user-drag:none;max-width:100%}
@@ -1477,7 +1478,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V95 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V96 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1500,7 +1501,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V95'); } catch (e) { f.setAttribute('data-v', 'V95'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V96'); } catch (e) { f.setAttribute('data-v', 'V96'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -2428,7 +2429,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V95';
+const APP_VERSION='V96';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2595,8 +2596,9 @@ async function init(){
 }
 // V95: ظهور الصفحة الرئيسية متتالياً: مكتبة الحركة تتولاه عادةً، وإن تأخرت نظهره بـ CSS
 function introFallback(){
-  setTimeout(function(){
+  setTimeout(function chk(){
     const de=document.documentElement;if(!de.classList.contains('intro-pending'))return;
+    if(document.querySelector('.overlay.on')){setTimeout(chk,250);return;}   // V96: ننتظر إغلاق النافذة المفتوحة
     de.classList.remove('intro-pending');
     if(window.active==='home'||(byId('page-home')&&byId('page-home').classList.contains('on'))){de.classList.add('intro-css');setTimeout(function(){de.classList.remove('intro-css');},2600);}
   },500);
@@ -12490,7 +12492,21 @@ if (typeof W.toggleTheme === 'function') {
 }
 
 // ── الصفحة الرئيسية: غلاف متحرك + ظهور الأقسام مع التمرير ──
-let homeFlag = true, homeTimer = 0, homeTriggers = [], heroST = null, homeWait = 0;
+let homeFlag = true, homeTimer = 0, homeTriggers = [], heroST = null, homeWait = 0, homeAwaitOv = false, homeTl = null, homeIntroAt = 0;
+function ovOpenNow() { return !!D.querySelector('.overlay.on'); }
+// V96: إن فُتحت نافذة أثناء ظهور الصفحة الرئيسية نعيد الظهور بعد إغلاقها — حتى لا يمر الظهور المتتالي خلفها
+safe(function () {
+  const mo = new MutationObserver(safe(function () {
+    if (W.active !== 'home') return;
+    if (!ovOpenNow()) {
+      if (homeAwaitOv) { homeAwaitOv = false; homeFlag = true; quiet(prehideHome); scheduleHomeIntro(120); }
+    } else if (homeTl && performance.now() - homeIntroAt < 1500) {
+      try { homeTl.kill(); } catch (e) {}
+      homeTl = null; quiet(prehideHome); homeAwaitOv = true;
+    }
+  }));
+  D.querySelectorAll('.overlay').forEach(function (o) { mo.observe(o, { attributes: true, attributeFilter: ['class'] }); });
+})();
 const heroEl = D.getElementById('home-hero'), secsEl = D.getElementById('home-sections');
 function killHomeTriggers() {
   homeTriggers.forEach(t => { try { t.kill(); } catch (e) {} });
@@ -12519,11 +12535,14 @@ const runHomeIntroInner = function () {
   // عند أول تحميل: ننتظر اختفاء شاشة التحميل
   if (loader && !loader.classList.contains('out') && homeWait < 250) { homeWait++; scheduleHomeIntro(120); return; }
   if (W.active !== 'home') { homeFlag = false; return; }
+  // V96: نافذة مفتوحة فوق الصفحة (مثل «أدخل رقم جوالك» عند أول زيارة) — نؤجل الظهور حتى تُغلق
+  if (ovOpenNow()) { homeAwaitOv = true; return; }
   homeFlag = false;
   killHomeTriggers();
   const hc = $('.hero-content', heroEl), h1 = hc && $('h1', hc), p = hc && $('p', hc);
   const bg = $('.hero-bg.on', heroEl) || $('.hero-bg', heroEl), dots = $('.hero-dots', heroEl);
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  homeTl = tl; homeIntroAt = performance.now();
   if (bg) tl.fromTo(bg, { scale: 1.18 }, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0);
   if (hc) {
     gsap.set(hc, { autoAlpha: 1 });
