@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V94 «الأرشيف»
+   شجرة العائلة — V95 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -650,6 +650,16 @@ html:not(.gsap-on) .lightbox.on{animation:overlayIn .2s ease}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;background:#fff;opacity:.05;pointer-events:none;
   -webkit-mask-image:var(--lattice),radial-gradient(ellipse 80% 70% at 50% 30%,#000,transparent);-webkit-mask-composite:source-in;-webkit-mask-size:64px 64px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;
   mask-image:var(--lattice),radial-gradient(ellipse 80% 70% at 50% 30%,#000,transparent);mask-composite:intersect;mask-size:64px 64px,100% 100%;mask-repeat:repeat,no-repeat}
+.intro-pending #home-hero .hero-content,.intro-pending #home-hero .hero-dots,.intro-pending #home-sections>*{opacity:0}
+/* V95: إن لم تصل مكتبة الحركة: ظهور متتالٍ بـ CSS بعد شاشة التحميل */
+@keyframes introUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.intro-css #home-hero .hero-content h1{animation:introUp .8s cubic-bezier(.2,.8,.2,1) both .1s}
+.intro-css #home-hero .hero-content p{animation:introUp .8s cubic-bezier(.2,.8,.2,1) both .35s}
+.intro-css #home-hero .hero-content>*:not(h1):not(p){animation:introUp .7s cubic-bezier(.2,.8,.2,1) both .5s}
+.intro-css #home-hero .hero-dots{animation:introUp .6s ease both .6s}
+.intro-css #home-sections>*{animation:introUp .8s cubic-bezier(.2,.8,.2,1) both}
+.intro-css #home-sections>*:nth-child(1){animation-delay:.55s}.intro-css #home-sections>*:nth-child(2){animation-delay:.68s}.intro-css #home-sections>*:nth-child(3){animation-delay:.8s}.intro-css #home-sections>*:nth-child(n+4){animation-delay:.9s}
+@media (prefers-reduced-motion:reduce){.intro-css #home-hero *,.intro-css #home-sections>*{animation:none!important}}
 .hero-content{position:absolute;bottom:0;left:0;right:0;padding:2rem max(1.4rem,5vw) 3.2rem;color:#fff;z-index:2;max-width:1040px;margin:0 auto}
 .hero-content::before{content:none;display:none}   /* V88: بلا شكل ثماني */
 .hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);padding:.32rem .9rem;border-radius:20px;font-size:.74rem;font-weight:700;margin-bottom:.9rem;position:relative;overflow:hidden}
@@ -1104,6 +1114,7 @@ input:focus,select:focus,textarea:focus{outline:none}
 #itree-hint{bottom:4.7rem}
 @media(max-width:1099px){#itree-wrap{height:calc(100dvh - 385px);min-height:400px}}
 </style>
+<script>document.documentElement.classList.add('intro-pending');</script>
 <script>/* V94: الخطوط من أول لحظة — نقرأ اختيار المدير المحفوظ محلياً ونطبّقه قبل ظهور الصفحة،
    ونحمّل ملفات خط ثمانية من ذاكرة المتصفح (IndexedDB) بدل انتظار قاعدة البيانات — فلا يتبدل الخط أمام الزائر */
 (function(){
@@ -1466,7 +1477,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V94 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V95 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1489,7 +1500,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V94'); } catch (e) { f.setAttribute('data-v', 'V94'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V95'); } catch (e) { f.setAttribute('data-v', 'V95'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -2417,7 +2428,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V94';
+const APP_VERSION='V95';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2582,9 +2593,18 @@ async function init(){
   }
   try{window.Capacitor?.Plugins?.SplashScreen?.hide();}catch(e){}
 }
+// V95: ظهور الصفحة الرئيسية متتالياً: مكتبة الحركة تتولاه عادةً، وإن تأخرت نظهره بـ CSS
+function introFallback(){
+  setTimeout(function(){
+    const de=document.documentElement;if(!de.classList.contains('intro-pending'))return;
+    de.classList.remove('intro-pending');
+    if(window.active==='home'||(byId('page-home')&&byId('page-home').classList.contains('on'))){de.classList.add('intro-css');setTimeout(function(){de.classList.remove('intro-css');},2600);}
+  },500);
+}
+setTimeout(function(){document.documentElement.classList.remove('intro-pending');},26000);
 // V94: لا تختفي شاشة التحميل حتى يجهز الخط المختار (بحد أقصى ٣ ثوانٍ) — فلا يرى الزائر تبدّل الخطوط
 function hideLoader(){
-  let done=false;const go=function(){if(done)return;done=true;setTimeout(()=>byId('loader').classList.add('out'),250);};
+  let done=false;const go=function(){if(done)return;done=true;setTimeout(function(){byId('loader').classList.add('out');introFallback();},250);};
   setTimeout(go,3000);
   try{
     const s=siteSettings||{},b=s.fontFamily||'Tajawal',d=(s.displayFont==='same'||!s.displayFont)?b:s.displayFont;
@@ -3702,22 +3722,27 @@ function appendMemberCards(n){
     }
   }else if(_memObs)_memObs.disconnect();
 }
+// V95: البحث يتجاهل الهمزات والتشكيل والحروف المدموجة (ﻻ) والتاء المربوطة/الألف المقصورة
+function arSearchNorm(s){
+  s=String(s==null?'':s);try{s=s.normalize('NFKC');}catch(e){}
+  return s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+}
 function _renderMembersInner(q){
   q=q||'';
   const g=byId('members-grid');if(!g)return;
   let list=members;
   if(q){
-    const qq=q.trim().toLowerCase();
+    const qq=arSearchNorm(q);
     function matchScore(m){
-      const name=(m.name||'').toLowerCase();
-      const full=((m.fullName||'')+'|'+(m._fullName||'')).toLowerCase();
+      const name=arSearchNorm(m.name);
+      const full=arSearchNorm(m.fullName)+'|'+arSearchNorm(m._fullName);
       if(name.indexOf(qq)===0)return 5;
       if(full.split('|').some(function(f){return f.indexOf(qq)===0;}))return 4;
       if(name.includes(qq))return 3;
       if(full.includes(qq))return 2;
       const fields=[m.role,m.job,m.company,m.city,canSeePhone(m)?m.phone:'',m.email,m.spouse,m.motherName,m.bio,m.birth,m.linkedin,m.gender,m.status].concat(Array.isArray(m.maternalSiblings)?m.maternalSiblings:[]);
-      for(let i=0;i<fields.length;i++){if(fields[i]&&String(fields[i]).toLowerCase().includes(qq))return 1;}
-      if(m.externalKids&&m.externalKids.some(function(k){return String(k).toLowerCase().includes(qq);}))return 1;
+      for(let i=0;i<fields.length;i++){if(fields[i]&&arSearchNorm(fields[i]).includes(qq))return 1;}
+      if(m.externalKids&&m.externalKids.some(function(k){return arSearchNorm(k).includes(qq);}))return 1;
       return 0;
     }
     const scored=members.map(function(m){return{m:m,s:matchScore(m)};}).filter(function(x){return x.s>0;});
@@ -8570,9 +8595,20 @@ async function commitMemberChanges(upserts,deleteIds,opts){
   members.forEach(function(m){if(m.parentId&&del.has(m.parentId)&&map[m.id])st.push(m.id);});
   while(st.length){const id=st.pop();if(affected.has(id))continue;affected.add(id);(kids[id]||[]).forEach(function(c){st.push(c);});}
   const writes=[];
+  // V95: الاسم الكامل يُعاد بناؤه لكل متأثر — فتغيير اسم الأب (أو نقل الفرع) يحدّث أسماء ذريته الكاملة
+  const oldMap={};members.forEach(function(m){oldMap[m.id]=m;});
+  function chainOf(id,M){const chain=[],seen={};let cur=M[id];while(cur&&!seen[cur.id]){seen[cur.id]=1;chain.push(cur.name);cur=cur.parentId?M[cur.parentId]:null;}return chain.join(' ');}
+  function fullFrom(id,m){
+    const now=chainOf(id,map),was=oldMap[id]?chainOf(id,oldMap):'',cur=String(m.fullName||'').replace(/\s+/g,' ').trim();
+    // نحافظ على أي لاحقة بعد سلسلة الآباء (مثل اسم العائلة) — ونترك الاسم كما هو إن كان مكتوباً بصيغة أخرى ولم تتغير السلسلة
+    if(was&&cur.indexOf(was+' ')===0)return now+cur.slice(was.length);
+    if(was&&cur===was)return now;
+    if(was&&was===now&&!(opts&&opts.fixNames))return m.fullName||now;
+    return now;
+  }
   affected.forEach(function(id){
-    const m=map[id],a=ancestorsFrom(id,map);
-    if(upIds.has(id)||!sameArr(a,m.ancestors)){const w=Object.assign({},m,{ancestors:a});map[id]=w;writes.push(w);}
+    const m=map[id],a=ancestorsFrom(id,map),fn=m.name?fullFrom(id,m):(m.fullName||'');
+    if(upIds.has(id)||!sameArr(a,m.ancestors)||fn!==(m.fullName||'')){const w=Object.assign({},m,{ancestors:a,fullName:fn,_fullName:fn});map[id]=w;writes.push(w);}
   });
   writes.sort(function(x,y){return x.ancestors.length-y.ancestors.length;}); // الأب قبل الابن
 
@@ -8661,7 +8697,14 @@ async function commitOpsInChunks(ops){
 // ══ BRANCH INDEX SYNC (Admin) ══
 function branchIndexDrift(){
   const map=memberMap();
-  return members.filter(function(m){return !sameArr(ancestorsFrom(m.id,map),m.ancestors);});
+  return members.filter(function(m){return !sameArr(ancestorsFrom(m.id,map),m.ancestors)||fullNameDrift(m,map);});
+}
+// V95: الاسم الكامل لا يطابق سلسلة الآباء (اسم أب تغيّر سابقاً، حرف «ﻻ» مدموج، مسافة زائدة)
+function fullNameDrift(m,map){
+  if(!m||!m.name)return false;
+  const c=[],seen={};let x=m;while(x&&!seen[x.id]){seen[x.id]=1;c.push(x.name);x=x.parentId?map[x.parentId]:null;}
+  const chain=c.join(' '),f=String(m.fullName||'');
+  return !(f===chain||f.indexOf(chain+' ')===0);
 }
 var _syncing=false,_syncTimer=null;
 // أفراد أُضيفوا من جهاز يعمل بنسخة قديمة من الموقع يُفهرسون تلقائياً عند وجود المدير
@@ -8676,7 +8719,7 @@ window.syncBranchIndex=async function(silent){
   if(!drift.length){if(!silent)toast('فهرس الفروع محدّث ✓');renderPermIndexStatus();return 0;}
   _syncing=true;
   try{
-    await commitMemberChanges(drift.map(function(m){return{id:m.id};}),[],{indexOnly:true});
+    await commitMemberChanges(drift.map(function(m){return{id:m.id};}),[],{indexOnly:true,fixNames:true});
     if(!silent)toast('✓ تم تحديث فهرس الفروع ('+drift.length+' فرد)');
   }catch(e){toast(writeErrMsg(e),true);}
   _syncing=false;
@@ -11242,7 +11285,8 @@ if(document.readyState==='loading'){
     var q = (byId('itree-q') && byId('itree-q').value || '').trim(), box = byId('itree-res');
     if (!box) return;
     if (!q) { box.innerHTML = ''; box.classList.remove('on'); return; }
-    var hits = members.filter(function (m) { return (!IT.scope || IT.byId[m.id]) && ((m.name && m.name.indexOf(q) >= 0) || (m.fullName && m.fullName.indexOf(q) >= 0) || (m._fullName && m._fullName.indexOf(q) >= 0)); })
+    var NZ = typeof W.arSearchNorm === 'function' ? W.arSearchNorm : function (x) { return String(x || ''); }, qn = NZ(q);   // V95: بحث يتجاهل الهمزات والحروف المدموجة
+    var hits = members.filter(function (m) { return (!IT.scope || IT.byId[m.id]) && ((m.name && NZ(m.name).indexOf(qn) >= 0) || (m.fullName && NZ(m.fullName).indexOf(qn) >= 0) || (m._fullName && NZ(m._fullName).indexOf(qn) >= 0)); })
       .sort(function (a, b) { return ((b.name === q) - (a.name === q)) || String(a.fullName || a.name).length - String(b.fullName || b.name).length; }).slice(0, 8);
     var esc2 = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
     box.innerHTML = hits.length ? hits.map(function (m) {
@@ -12462,6 +12506,7 @@ const prehideHome = safe(function () {
   const hc = $('.hero-content', heroEl), dots = $('.hero-dots', heroEl);
   gsap.set([hc, dots].filter(Boolean), { autoAlpha: 0 });
   gsap.set($$(':scope > *', secsEl), { autoAlpha: 0, y: 36 });
+  D.documentElement.classList.remove('intro-pending', 'intro-css');
 });
 function scheduleHomeIntro(delay) {
   clearTimeout(homeTimer);
@@ -12472,7 +12517,7 @@ const runHomeIntroInner = function () {
   if (!ON) return;
   const loader = D.getElementById('loader');
   // عند أول تحميل: ننتظر اختفاء شاشة التحميل
-  if (loader && !loader.classList.contains('out') && homeWait < 40) { homeWait++; scheduleHomeIntro(120); return; }
+  if (loader && !loader.classList.contains('out') && homeWait < 250) { homeWait++; scheduleHomeIntro(120); return; }
   if (W.active !== 'home') { homeFlag = false; return; }
   homeFlag = false;
   killHomeTriggers();
@@ -12573,7 +12618,7 @@ setTimeout(() => moveDock(true), 700);
 // إذا وصلت المكتبة بعد ظهور الصفحة الرئيسية ولم تختفِ شاشة التحميل بعد، نشغّل حركة البداية
 safe(function () {
   const ld = D.getElementById('loader');
-  if (ON && W.active === 'home' && ld && !ld.classList.contains('out') && heroEl && $('.hero-content', heroEl)) {
+  if (ON && W.active === 'home' && ld && (!ld.classList.contains('out') || D.documentElement.classList.contains('intro-pending')) && heroEl && $('.hero-content', heroEl)) {
     homeFlag = true; quiet(prehideHome); scheduleHomeIntro();
   }
 })();
