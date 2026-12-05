@@ -22,7 +22,7 @@ try{var _ai=localStorage.getItem('familyAppIcon180');if(_ai){var _l=document.cre
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════════════════════════════
-   شجرة العائلة — V93 «الأرشيف»
+   شجرة العائلة — V94 «الأرشيف»
    VOICE   دافئ ووقور، أرشيف عائلي حيّ
    IDEA    سجلّ تراثي: نجمة ثمانية، أقواس، ورق ليلي أخضر داكن
    PICTURE غلاف بنقش هندسي + الشجرة نفسها
@@ -1104,6 +1104,36 @@ input:focus,select:focus,textarea:focus{outline:none}
 #itree-hint{bottom:4.7rem}
 @media(max-width:1099px){#itree-wrap{height:calc(100dvh - 385px);min-height:400px}}
 </style>
+<script>/* V94: الخطوط من أول لحظة — نقرأ اختيار المدير المحفوظ محلياً ونطبّقه قبل ظهور الصفحة،
+   ونحمّل ملفات خط ثمانية من ذاكرة المتصفح (IndexedDB) بدل انتظار قاعدة البيانات — فلا يتبدل الخط أمام الزائر */
+(function(){
+  var THM=['Thmanyah Sans','Thmanyah Serif Text','Thmanyah Serif Display'],s=null;
+  try{s=JSON.parse(localStorage.getItem('familySiteSettings')||'null');}catch(e){}
+  window.__thmUrls={};window.__thmEarly=Promise.resolve();
+  if(!s)return;
+  var b=s.fontFamily||'Tajawal',d=(s.displayFont==='same'||!s.displayFont)?b:s.displayFont,r=document.documentElement.style;
+  r.setProperty('--body-font',"'"+b+"',"+(THM.indexOf(b)>=0||b==='Playfair Display'?"'Tajawal',":'')+"sans-serif");
+  r.setProperty('--display-font',"'"+d+"',"+(THM.indexOf(d)>=0?"'Tajawal',":'')+"serif");
+  var g=[b,d].filter(function(f,i,a){return f&&a.indexOf(f)===i&&THM.indexOf(f)<0&&f!=='Tajawal'&&f!=='Playfair Display';});
+  if(g.length){var l=document.createElement('link');l.rel='stylesheet';l.id='dynamic-font-early';l.href='https://fonts.googleapis.com/css2?'+g.map(function(f){return'family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@300;400;500;700';}).join('&')+'&display=swap';document.head.appendChild(l);}
+  var need=[b,d].filter(function(f){return THM.indexOf(f)>=0;});if(!need.length||!window.indexedDB)return;
+  var man=[];try{man=JSON.parse(localStorage.getItem('familyThmFonts')||'[]')||[];}catch(e){}
+  man=man.filter(function(f){return need.indexOf(f.family)>=0;});if(!man.length)return;
+  window.__thmEarly=new Promise(function(res){
+    var done=false,fin=function(){if(!done){done=true;res();}};setTimeout(fin,2500);
+    try{var rq=indexedDB.open('familyFonts',1);
+      rq.onupgradeneeded=function(){rq.result.createObjectStore('f');};
+      rq.onerror=fin;
+      rq.onsuccess=function(){try{var tx=rq.result.transaction('f','readonly'),st=tx.objectStore('f'),css=[],left=man.length;
+        man.forEach(function(f){var q=st.get(f.id);q.onsuccess=function(){var v=q.result;if(v instanceof Blob){var u=URL.createObjectURL(v);window.__thmUrls[f.id]=u;
+          var ext=(String(f.name).split('.').pop()||'').toLowerCase(),fm={otf:'opentype',ttf:'truetype',woff:'woff',woff2:'woff2'}[ext]||'opentype';
+          css.push("@font-face{font-family:'"+f.family+"';src:url("+u+") format('"+fm+"');font-weight:"+(+f.weight||400)+";font-style:normal;font-display:swap}");}
+          if(--left===0){var el=document.createElement('style');el.id='thm-font-faces-early';el.textContent=css.join('\n');document.head.appendChild(el);fin();}};q.onerror=function(){if(--left===0)fin();};});
+      }catch(e){fin();}};
+    }catch(e){fin();}
+  });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -1436,7 +1466,7 @@ input:focus,select:focus,textarea:focus{outline:none}
     </div>
     <button class="btn btn-sm du-pass" id="drawer-chpass" style="display:none" onclick="openChangePass()">🔑 تغيير كلمة المرور</button>
   </div>
-  <div class="drawer-footer" id="drawer-footer">V93 · شجرة العائلة</div>
+  <div class="drawer-footer" id="drawer-footer">V94 · شجرة العائلة</div>
 </div>
 <script>
 // V71: طيّ القائمة الجانبية على الشاشات الواسعة (يُحفظ الاختيار)
@@ -1459,7 +1489,7 @@ input:focus,select:focus,textarea:focus{outline:none}
   function tips() {
     document.querySelectorAll('#drawer .drawer-item').forEach(function (b) { var t = b.textContent.trim(); if (t) b.title = t; });
     var f = document.getElementById('drawer-footer');
-    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V93'); } catch (e) { f.setAttribute('data-v', 'V93'); } }
+    if (f) { try { f.setAttribute('data-v', typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'V94'); } catch (e) { f.setAttribute('data-v', 'V94'); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tips); else tips();
 })();
@@ -2387,7 +2417,7 @@ const firebaseConfig={
 const ADMIN_EMAILS=["f100f2@gmail.com","maas1424@gmail.com"];
 // كلمة مرور الوضع التجريبي فقط (عند تعذّر الاتصال بـ Firebase) — لا تُستخدم مع البيانات الحقيقية
 const ADMIN_PASSWORD="admin123";
-const APP_VERSION='V93';
+const APP_VERSION='V94';
 
 // ══ STATE ══
 var db=null,isAdmin=false,editingId=null,currentId=null;
@@ -2552,7 +2582,18 @@ async function init(){
   }
   try{window.Capacitor?.Plugins?.SplashScreen?.hide();}catch(e){}
 }
-function hideLoader(){setTimeout(()=>byId('loader').classList.add('out'),400);}
+// V94: لا تختفي شاشة التحميل حتى يجهز الخط المختار (بحد أقصى ٣ ثوانٍ) — فلا يرى الزائر تبدّل الخطوط
+function hideLoader(){
+  let done=false;const go=function(){if(done)return;done=true;setTimeout(()=>byId('loader').classList.add('out'),250);};
+  setTimeout(go,3000);
+  try{
+    const s=siteSettings||{},b=s.fontFamily||'Tajawal',d=(s.displayFont==='same'||!s.displayFont)?b:s.displayFont;
+    Promise.resolve(window.__thmEarly).then(function(){return _thmReady;}).then(function(){
+      if(!document.fonts||!document.fonts.load)return;
+      return Promise.all([b,d].map(function(f){return document.fonts.load("400 1em '"+f+"'",'شجرة').catch(function(){});}));
+    }).then(go,go);
+  }catch(e){go();}
+}
 // V73.1: حماية أخيرة — لا يبقى الموقع على شاشة التحميل أكثر من 25 ثانية مهما حدث
 setTimeout(function(){
   var ld=document.getElementById('loader');
@@ -5818,7 +5859,9 @@ function loadSettingsExtras(){
     let arr=[];
     if(doc.exists&&doc.data()&&doc.data().json){try{arr=JSON.parse(doc.data().json)||[];}catch(e){arr=[];}}
     fontFiles=Array.isArray(arr)?arr:[];
-    _thmKey='';applyTheme();
+    try{localStorage.setItem('familyThmFonts',JSON.stringify(fontFiles));}catch(e){}
+    fontCacheKeep(fontFiles.map(function(f){return f.id;}));
+    if(_thmKey!==fontFiles.filter(function(f){return[siteSettings.fontFamily,siteSettings.displayFont].indexOf(f.family)>=0;}).map(function(f){return f.id+':'+f.family+':'+f.weight;}).join('|')){_thmKey='';applyTheme();}
     if(byId('ov-settings')&&!byId('ov-settings').classList.contains('on')){pendingFontFiles=null;renderThmFontList();}
   },function(e){console.warn('fonts:',e&&e.message);});
 }
@@ -5883,7 +5926,23 @@ window.removeDrawerLogoDark=function(){pendingDrawerLogoDark='__remove__';showDr
 var THM_FAMILIES=['Thmanyah Sans','Thmanyah Serif Text','Thmanyah Serif Display'];
 var THM_LABEL={'Thmanyah Sans':'سانس','Thmanyah Serif Text':'سيرف','Thmanyah Serif Display':'سيرف للعناوين'};
 var THM_WEIGHTS=[[300,'خفيف'],[400,'عادي'],[500,'متوسط'],[700,'عريض'],[900,'ثقيل']];
-var fontFiles=[],pendingFontFiles=null,_fontUrlCache={},_demoFontData={},_thmKey='',_thmToken=0;
+var fontFiles=[],pendingFontFiles=null,_fontUrlCache={},_demoFontData={},_thmKey='',_thmToken=0,_thmReady=Promise.resolve();
+// V94: قائمة الخطوط المرفوعة محفوظة محلياً، وملفاتها في IndexedDB — تُستعمل فوراً عند فتح الموقع
+try{fontFiles=JSON.parse(localStorage.getItem('familyThmFonts')||'[]')||[];}catch(e){fontFiles=[];}
+try{Object.keys(window.__thmUrls||{}).forEach(function(k){_fontUrlCache[k]=window.__thmUrls[k];});}catch(e){}
+function fontIdb(mode,fn){
+  return new Promise(function(res){
+    if(!window.indexedDB)return res(null);
+    try{const rq=indexedDB.open('familyFonts',1);
+      rq.onupgradeneeded=function(){rq.result.createObjectStore('f');};
+      rq.onerror=function(){res(null);};
+      rq.onsuccess=function(){try{const tx=rq.result.transaction('f',mode);fn(tx.objectStore('f'),res);tx.onerror=function(){res(null);};}catch(e){res(null);}};
+    }catch(e){res(null);}
+  });
+}
+function fontCacheGet(id){return fontIdb('readonly',function(st,res){const q=st.get(id);q.onsuccess=function(){res(q.result||null);};q.onerror=function(){res(null);};});}
+function fontCachePut(id,data){return fontIdb('readwrite',function(st,res){st.put(data,id);res(true);});}
+function fontCacheKeep(ids){return fontIdb('readwrite',function(st,res){const q=st.getAllKeys();q.onsuccess=function(){(q.result||[]).forEach(function(k){if(ids.indexOf(k)<0)st.delete(k);});res(true);};q.onerror=function(){res(null);};});}
 var FONT_CHUNK=700000,FONT_MAX=4*1024*1024;
 function isThmFont(f){return THM_FAMILIES.indexOf(f)>=0;}
 function guessFontMeta(name){
@@ -5909,12 +5968,20 @@ function fontFmt(name){
 function fontChunkKey(id,i){return'font_'+id+'_'+i;}
 async function readFontData(meta){
   if(!(configured&&db))return _demoFontData[meta.id]||null;
+  const cached=await fontCacheGet(meta.id);
+  if(cached instanceof Blob)return cached;
+  const fresh=await readFontDataDb(meta);
+  if(fresh){try{fontCachePut(meta.id,dataUrlToBlob(fresh));}catch(e){}}
+  return fresh;
+}
+async function readFontDataDb(meta){
   const keys=[];for(let i=0;i<(meta.chunks||0);i++)keys.push(fontChunkKey(meta.id,i));
   const parts=await Promise.all(keys.map(function(k){return db.collection('siteConfig').doc(k).get();}));
   if(parts.some(function(p){return!p.exists||typeof p.data().data!=='string';}))return null;
   return parts.map(function(p){return p.data().data;}).join('');
 }
-function fontObjectUrl(dataUrl){return(typeof dataUrlToObjectUrl==='function')?dataUrlToObjectUrl(dataUrl):dataUrl;}
+function fontObjectUrl(dataUrl){if(dataUrl instanceof Blob)return URL.createObjectURL(dataUrl);return(typeof dataUrlToObjectUrl==='function')?dataUrlToObjectUrl(dataUrl):dataUrl;}
+function dataUrlToBlob(u){const m=/^data:([^;,]*)(;base64)?,(.*)$/.exec(u);const bin=atob(m[3]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:m[1]||'font/otf'});}
 // تُستدعى من applyTheme — رخيصة إذا لم يتغيّر شيء
 function applyThmFonts(families){
   const need=fontFiles.filter(function(f){return families.indexOf(f.family)>=0;});
@@ -5924,7 +5991,7 @@ function applyThmFonts(families){
   const token=++_thmToken;
   let st=byId('thm-font-faces');
   if(!need.length){if(st)st.textContent='';return;}
-  Promise.all(need.map(function(f){
+  _thmReady=Promise.all(need.map(function(f){
     if(_fontUrlCache[f.id])return Promise.resolve(f);
     return readFontData(f).then(function(d){if(d)_fontUrlCache[f.id]=fontObjectUrl(d);return f;}).catch(function(e){console.warn('font load:',e&&e.message);return f;});
   })).then(function(list){
